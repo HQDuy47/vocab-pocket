@@ -26,13 +26,13 @@ function save() {
 
 <template>
   <button class="back" @click="emit('edit')">‹ Bài viết</button>
-  <h2 style="font-size:clamp(22px,4vw,30px);margin-bottom:6px">So sánh với bài mẫu</h2>
-  <p class="mute" style="margin-top:0">{{ countWords(text) }} từ · dùng {{ used }}/{{ w.terms.length }} thuật ngữ gợi ý. Thuật ngữ được tô xanh.</p>
+  <h2 class="page-h">So sánh với bài mẫu</h2>
+  <p class="mute" style="margin-bottom:var(--space-md)">{{ countWords(text) }} từ, dùng {{ used }}/{{ w.terms.length }} thuật ngữ gợi ý. Thuật ngữ được tô vàng.</p>
   <div class="cmp">
-    <div><h3 style="margin-bottom:8px">Bài của bạn</h3><div class="card" v-html="highlight(text, w.terms)"></div></div>
-    <div><h3 style="margin-bottom:8px">Bài mẫu <span class="tag chk">cần kiểm tra</span></h3><div class="card" v-html="highlight(w.model, w.terms)"></div></div>
+    <div><h3>Bài của bạn</h3><div class="card" v-html="highlight(text, w.terms)"></div></div>
+    <div><h3>Bài mẫu <span class="tag chk">cần kiểm tra</span></h3><div class="card" v-html="highlight(w.model, w.terms)"></div></div>
   </div>
-  <h3 style="margin:24px 0 10px">Tự chấm điểm</h3>
+  <h3 class="wrong-h">Tự chấm điểm</h3>
   <div class="rub card">
     <div v-for="(c, k) in crit" :key="k" class="r">
       <span><b>{{ c[0] }}</b> <span class="mute small">{{ c[1] }}</span></span>
@@ -40,7 +40,7 @@ function save() {
         <button v-for="n in 5" :key="n" :aria-pressed="sc[k] === n" :aria-label="`${c[0]} ${n} điểm`" @click="sc[k] = n">{{ n }}</button>
       </div>
     </div>
-    <p style="margin:0">Tổng: <b style="font-size:22px;color:var(--teal)">{{ all ? score : '–' }}</b> <span class="mute">/ 10</span></p>
+    <p style="margin:0">Tổng: <b style="font-size:var(--text-2xl)">{{ all ? score : '–' }}</b> <span class="mute">/ 10</span></p>
   </div>
   <div class="actions">
     <button class="btn" :disabled="!all || saved" @click="save">{{ saved ? 'Đã lưu' : 'Lưu kết quả' }}</button>

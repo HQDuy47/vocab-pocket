@@ -23,13 +23,13 @@ function again() { deck.value = newDeck(); i.value = 0; known.value = 0; }
   <BackButton label="Quay lại" fallback="/luyen-tap" />
   <div v-if="!deck.length" class="card result">
     <h2>Không có từ nào cần ôn</h2>
-    <p class="mute">Từ bạn làm sai trong bài tập hoặc chọn "Chưa nhớ" sẽ xuất hiện ở đây đúng hạn ôn.</p>
+    <p class="mute">Từ bạn làm sai trong bài tập hoặc chọn “Chưa nhớ” sẽ xuất hiện ở đây đúng hạn ôn.</p>
     <button class="btn" @click="router.replace(uid ? `/luyen-tap/flashcard?u=${uid}` : '/luyen-tap/flashcard')">Học flashcard mới</button>
   </div>
   <div v-else-if="i >= deck.length" class="card result">
     <div class="big">{{ known }}/{{ deck.length }}</div>
     <p>từ đã nhớ trong lượt này</p>
-    <div class="actions" style="justify-content:center"><button class="btn" @click="again">Lượt mới</button></div>
+    <div class="actions"><button class="btn" @click="again">Lượt mới</button></div>
   </div>
   <template v-else>
     <ProgressBar :value="i" :total="deck.length" />
@@ -41,7 +41,7 @@ function again() { deck.value = newDeck(); i.value = 0; known.value = 0; }
       </div>
     </div>
     <div class="actions">
-      <button class="btn ghost" @click="speak(c.t)"><SpeakIcon width="18" height="18" style="vertical-align:-3px" /> Nghe</button>
+      <button class="btn ghost" @click="speak(c.t)"><SpeakIcon style="width:18px;height:18px" /> Nghe</button>
       <button class="btn ghost" :disabled="!seen" @click="answer(false)">Chưa nhớ</button>
       <button class="btn" :disabled="!seen" @click="answer(true)">Đã nhớ</button>
     </div>

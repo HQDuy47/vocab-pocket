@@ -13,9 +13,9 @@ const subs = [['vocab', 'Từ vựng'], ['read', 'Bài đọc'], ['ex', 'Bài t�
 <template>
   <BackButton label="Chủ đề" to="/hoc" />
   <template v-if="u">
-    <span class="tag" :style="{ background: u.color, color: '#fff' }">{{ u.src }}</span>
-    <h2 style="font-size:clamp(26px,5vw,36px);margin:10px 0 2px">{{ u.vi }}</h2>
-    <p class="mute" style="margin:0">{{ u.title }}</p>
+    <h2 class="unit-h">{{ u.vi }}</h2>
+    <p class="mute">{{ u.title }}</p>
+    <p class="small mute">{{ u.src }}</p>
     <div class="seg">
       <RouterLink v-for="s in subs" :key="s[0]" :to="`/hoc/${uid}/${s[0]}`" replace custom v-slot="{ navigate }">
         <button :aria-pressed="(sub || 'vocab') === s[0]" @click="navigate">{{ s[1] }}</button>

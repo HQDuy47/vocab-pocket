@@ -65,22 +65,24 @@ const optClass = k => answered.value ? { ok: k === q.value.a, bad: k === picked.
   <template v-if="finished">
     <div class="card result">
       <div class="big">{{ pct }}%</div>
-      <p>Đúng {{ right }}/{{ items.length }} câu · {{ ex.title }}</p>
-      <div class="actions" style="justify-content:center">
+      <p>Đúng {{ right }}/{{ items.length }} câu</p>
+      <p class="mute small">{{ ex.title }}</p>
+      <div class="actions">
         <button class="btn" @click="$emit('again')">Làm lại</button>
         <button class="btn ghost" @click="$router.push(next)">Bài tiếp theo</button>
       </div>
     </div>
     <template v-if="wrongs.length">
-      <h3 style="margin:22px 0 10px">Câu sai cần xem lại</h3>
+      <h3 class="wrong-h">Câu sai cần xem lại</h3>
       <ol class="wrong"><li v-for="(w, k) in wrongs" :key="k" v-html="w"></li></ol>
     </template>
   </template>
 
   <template v-else>
     <ProgressBar :value="i" :total="items.length" />
-    <span class="tag">{{ ex.title }}</span> <span class="mute small">{{ ex.vi }}</span>
-    <div class="qbox" style="margin-top:12px">
+    <span class="tag">{{ ex.title }}</span>
+    <p class="mute small" style="margin-top:var(--space-2xs)">{{ ex.vi }}</p>
+    <div class="qbox" style="margin-top:var(--space-sm)">
       <template v-if="q.kind === 'choice'">
         <div class="q" :class="{ err: q.err }"><span v-html="q.html"></span> <span v-if="q.chk" class="tag chk">cần kiểm tra</span></div>
         <div class="opts">

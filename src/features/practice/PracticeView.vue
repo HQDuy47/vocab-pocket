@@ -13,14 +13,14 @@ const choices = [[null, 'Tất cả chủ đề'], ...UNITS.map(u => [u.id, u.vi
 </script>
 
 <template>
-  <h2 style="font-size:clamp(26px,5vw,36px)">Luyện tập</h2>
+  <h2 class="page-h">Luyện tập</h2>
   <div class="seg">
     <button v-for="[id, n] in choices" :key="id ?? 'all'" :aria-pressed="(uid ?? null) === id" @click="router.replace(id ? `/luyen-tap?u=${id}` : '/luyen-tap')">{{ n }}</button>
   </div>
   <div class="games">
-    <button class="game hot" @click="open('flashcard', 'review=1')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><h3>Ôn tập hôm nay</h3><span class="mute">{{ d ? d + ' từ đến hạn ôn' : 'Chưa có từ nào đến hạn. Làm bài hoặc học flashcard để thêm từ.' }}</span></button>
-    <button class="game" @click="open('flashcard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="14" height="16" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><h3>Flashcard</h3><span class="mute">Lật thẻ, nghe phát âm, tự đánh giá nhớ hay chưa.</span></button>
-    <button class="game" @click="open('ghep-tu')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="8" rx="1.5"/><rect x="16" y="8" width="6" height="8" rx="1.5"/></svg><h3>Ghép từ</h3><span class="mute">Ghép tiền tố, gốc từ, hậu tố thành thuật ngữ đúng.</span></button>
-    <button class="game" @click="open('noi-nhanh')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><h3>Nối nhanh</h3><span class="mute">Nối thuật ngữ với nghĩa tiếng Việt, tính giờ.{{ best ? ' Kỷ lục: ' + best + ' giây.' : '' }}</span></button>
+    <button class="game hot" @click="open('flashcard', 'review=1')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><h3>Ôn tập hôm nay</h3><span class="mute">{{ d ? d + ' từ đến hạn ôn' : 'Chưa có từ nào đến hạn. Làm bài hoặc học flashcard để thêm từ.' }}</span></button>
+    <button class="game" @click="open('flashcard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="14" height="16" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><h3>Flashcard</h3><span class="mute">Lật thẻ, nghe phát âm, tự đánh giá nhớ hay chưa.</span></button>
+    <button class="game" @click="open('ghep-tu')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="8" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="8" rx="1.5"/><rect x="16" y="8" width="6" height="8" rx="1.5"/></svg><h3>Ghép từ</h3><span class="mute">Ghép tiền tố, gốc từ, hậu tố thành thuật ngữ đúng.</span></button>
+    <button class="game" @click="open('noi-nhanh')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><h3>Nối nhanh</h3><span class="mute">Nối thuật ngữ với nghĩa tiếng Việt, tính giờ.{{ best ? ' Kỷ lục: ' + best + ' giây.' : '' }}</span></button>
   </div>
 </template>

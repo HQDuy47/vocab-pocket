@@ -31,21 +31,23 @@ function pickRight(k) {
   <template v-if="pct != null">
     <div class="card result">
       <div class="big">{{ pct }}%</div>
-      <p>Nối đúng ngay lần đầu {{ pairs.length - missed.size }}/{{ pairs.length }} cặp · {{ miss }} lần chọn sai</p>
-      <div class="actions" style="justify-content:center">
+      <p>Nối đúng ngay lần đầu {{ pairs.length - missed.size }}/{{ pairs.length }} cặp</p>
+      <p class="mute small">Chọn sai {{ miss }} lần</p>
+      <div class="actions">
         <button class="btn" @click="$emit('again')">Làm lại</button>
         <button class="btn ghost" @click="$router.push(list)">Về danh sách bài</button>
       </div>
     </div>
     <template v-if="missed.size">
-      <h3 style="margin:22px 0 10px">Cặp cần xem lại</h3>
+      <h3 class="wrong-h">Cặp cần xem lại</h3>
       <ol class="wrong"><li v-for="k in missed" :key="k"><b>{{ pairs[k].l }}</b> → {{ pairs[k].r }}</li></ol>
     </template>
   </template>
   <template v-else>
     <ProgressBar :value="done.size" :total="pairs.length"><span class="small mute">{{ done.size }}/{{ pairs.length }}</span></ProgressBar>
-    <span class="tag">{{ ex.title }}</span> <span class="mute small">{{ ex.vi }}. Chạm một ô bên trái rồi chọn ô tương ứng bên phải.</span>
-    <div class="pairs" style="margin-top:14px">
+    <span class="tag">{{ ex.title }}</span>
+    <p class="mute small" style="margin-top:var(--space-2xs)">{{ ex.vi }}. Chạm một ô bên trái rồi chọn ô tương ứng bên phải.</p>
+    <div class="pairs" style="margin-top:var(--space-md)">
       <div class="col">
         <button v-for="p in L" :key="p.k" class="pc" :class="{ done: done.has(p.k), sel: sel === p.k }" :disabled="done.has(p.k)" @click="sel = p.k">{{ p.l }}</button>
       </div>

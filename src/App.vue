@@ -15,11 +15,11 @@ const active = to => route.path === to || route.path.startsWith(to + '/');
 <template>
   <header><div class="wrap">
     <h1>Tiếng Anh Y khoa<small>English in Medicine · sau đại học</small></h1>
-    <span class="pill" title="Chuỗi ngày học"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>{{ streak() }} ngày</span>
+    <span class="pill" title="Chuỗi ngày học"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>{{ streak() }} ngày</span>
   </div></header>
   <nav class="tabs">
     <RouterLink v-for="t in tabs" :key="t.to" :to="t.to" :aria-current="active(t.to) ? 'page' : null">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="t.icon"></svg>{{ t.label }}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" v-html="t.icon"></svg>{{ t.label }}
     </RouterLink>
   </nav>
   <main class="wrap" aria-live="polite">

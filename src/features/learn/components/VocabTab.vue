@@ -9,7 +9,7 @@ const list = computed(() => props.unit.vocab.filter(v => !q.value || norm(v.join
 </script>
 
 <template>
-  <div v-if="unit.intro" class="card intro" style="margin-bottom:14px">
+  <div v-if="unit.intro" class="card intro">
     <h3>Cấu tạo một thuật ngữ</h3>
     <dl>
       <template v-for="x in unit.intro" :key="x[0]">
@@ -25,9 +25,9 @@ const list = computed(() => props.unit.vocab.filter(v => !q.value || norm(v.join
     <div v-for="v in list" :key="v[0]" class="vrow">
       <button class="spk" :aria-label="'Nghe ' + v[0]" @click="speak(v[0])"><SpeakIcon /></button>
       <span class="t">{{ v[0] }}</span>
-      <span class="m"><span>{{ v[1] }}</span> · <span class="mute">{{ v[2] }}</span></span>
+      <span class="m">{{ v[1] }}<br><span class="mute">{{ v[2] }}</span></span>
     </div>
     <p v-if="!list.length" class="mute">Không tìm thấy.</p>
   </div>
-  <div class="actions"><RouterLink class="btn" :to="`/luyen-tap/flashcard?u=${unit.id}`" style="text-decoration:none;display:inline-flex;align-items:center">Học bằng flashcard</RouterLink></div>
+  <div class="actions"><RouterLink class="btn" :to="`/luyen-tap/flashcard?u=${unit.id}`">Học bằng flashcard</RouterLink></div>
 </template>

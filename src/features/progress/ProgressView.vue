@@ -20,26 +20,26 @@ function reset() { if (sure.value) { resetProgress(); sure.value = false; } else
 </script>
 
 <template>
-  <h2 style="font-size:clamp(26px,5vw,36px)">Tiến độ của bạn</h2>
-  <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:16px 0">
+  <h2 class="page-h">Tiến độ của bạn</h2>
+  <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:var(--space-md) 0">
     <div class="stat"><b>{{ streak() }}</b><span>ngày liên tiếp</span></div>
     <div class="stat"><b>{{ S.days.length }}</b><span>ngày đã học</span></div>
     <div class="stat"><b>{{ cards.filter(([, c]) => c.b >= 2).length }}</b><span>từ đã thuộc / {{ ALLV.length }}</span></div>
     <div class="stat"><b>{{ tot ? Math.round(ok / tot * 100) + '%' : '–' }}</b><span>tỉ lệ nhớ từ</span></div>
   </div>
   <div class="card"><b>14 ngày gần đây</b>
-    <div style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:10px">
-      <div v-for="d in last14" :key="d" :title="d" :style="{ aspectRatio: 1, borderRadius: '6px', background: S.days.includes(d) ? 'var(--teal)' : 'var(--line)' }"></div>
+    <div class="days">
+      <i v-for="d in last14" :key="d" :title="d" :class="{ on: S.days.includes(d) }"></i>
     </div>
   </div>
 
   <div class="sec-h"><h2>Theo chủ đề</h2></div>
-  <div v-for="u in UNITS" :key="u.id" class="card" style="margin-bottom:12px">
-    <div style="display:flex;justify-content:space-between;gap:10px"><b>{{ u.vi }}</b><span class="mute small">{{ unitPct(u) }}% đã làm{{ unitAvg(u) != null ? ' · TB ' + unitAvg(u) + '%' : '' }}</span></div>
-    <div style="margin-top:10px;display:grid;gap:6px">
-      <div v-for="e in u.ex" :key="e.id" style="display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:8px;align-items:center" class="small">
+  <div v-for="u in UNITS" :key="u.id" class="card" style="margin-bottom:var(--space-sm)">
+    <div style="display:flex;justify-content:space-between;gap:var(--space-sm)"><b>{{ u.vi }}</b><span class="mute small">{{ unitPct(u) }}% đã làm{{ unitAvg(u) != null ? ', TB ' + unitAvg(u) + '%' : '' }}</span></div>
+    <div style="margin-top:var(--space-sm);display:grid;gap:var(--space-xs)">
+      <div v-for="e in u.ex" :key="e.id" class="exbar small">
         <span>{{ e.title }}</span>
-        <div class="bar"><i :style="{ width: (S.ex[e.id]?.best ?? 0) + '%', background: S.ex[e.id] && S.ex[e.id].best < 80 ? 'var(--bad)' : 'var(--teal)' }"></i></div>
+        <div class="bar"><i :class="{ low: S.ex[e.id] && S.ex[e.id].best < 80 }" :style="{ width: (S.ex[e.id]?.best ?? 0) + '%' }"></i></div>
         <b style="text-align:right">{{ S.ex[e.id] ? S.ex[e.id].best + '%' : '–' }}</b>
       </div>
     </div>
@@ -50,7 +50,7 @@ function reset() { if (sure.value) { resetProgress(); sure.value = false; } else
     <thead><tr><th>Từ</th><th>Nghĩa</th><th>Sai</th><th>Ôn lại</th></tr></thead>
     <tbody><tr v-for="[t, c] in hard" :key="t">
       <td><b>{{ t }}</b></td><td>{{ VMAP[t].v }}</td><td>{{ c.w }}</td>
-      <td><span v-if="c.due <= today" style="color:var(--acc);font-weight:600">hôm nay</span><template v-else>{{ dm(c.due) }}</template></td>
+      <td><span v-if="c.due <= today" style="color:var(--color-flag);font-weight:600">hôm nay</span><template v-else>{{ dm(c.due) }}</template></td>
     </tr></tbody>
   </table></div>
   <p v-else class="mute">Chưa có. Từ bạn làm sai sẽ được ghi lại ở đây.</p>

@@ -46,15 +46,16 @@ function finish() {
   <BackButton label="Luyện tập" fallback="/luyen-tap" />
   <div v-if="result" class="card result">
     <div class="big">{{ result.s }}s</div>
-    <p>{{ result.rec ? 'Kỷ lục mới!' : 'Kỷ lục: ' + S.best[key] + ' giây' }} · {{ errs }} lần sai</p>
-    <div class="actions" style="justify-content:center"><button class="btn" @click="start">Chơi lại</button></div>
+    <p>{{ result.rec ? 'Kỷ lục mới!' : 'Kỷ lục: ' + S.best[key] + ' giây' }}</p>
+    <p class="mute small">Sai {{ errs }} lần</p>
+    <div class="actions"><button class="btn" @click="start">Chơi lại</button></div>
   </div>
   <template v-else>
     <ProgressBar :value="done.size" :total="items.length">
       <span class="tag">Nối nhanh</span>
       <template #end><span class="timer">{{ secs() }}s</span></template>
     </ProgressBar>
-    <p class="mute small" style="margin:0 0 12px">Chọn thuật ngữ, rồi chọn nghĩa tiếng Việt. Mỗi lần sai cộng 3 giây.</p>
+    <p class="mute small" style="margin-bottom:var(--space-sm)">Chọn thuật ngữ, rồi chọn nghĩa tiếng Việt. Mỗi lần sai cộng 3 giây.</p>
     <div class="pairs">
       <div class="col">
         <button v-for="v in items" :key="v.t" class="pc" :class="{ done: done.has(v.t), sel: sel === v.t }" :disabled="done.has(v.t)" @click="pickLeft(v.t)"><b>{{ v.t }}</b></button>

@@ -40,12 +40,12 @@ function check() {
   <div v-if="i >= rounds.length" class="card result">
     <div class="big">{{ right }}/{{ rounds.length }}</div>
     <p>thuật ngữ ghép đúng</p>
-    <div class="actions" style="justify-content:center"><button class="btn" @click="start">Chơi lại</button></div>
+    <div class="actions"><button class="btn" @click="start">Chơi lại</button></div>
   </div>
   <template v-else>
     <ProgressBar :value="i" :total="rounds.length" />
     <span class="tag">Ghép từ</span>
-    <div class="q" style="margin-top:12px"><b>{{ round[2] }}</b><br><span class="mute">{{ round[3] }}</span></div>
+    <div class="q" style="margin-top:var(--space-sm)"><b>{{ round[2] }}</b><br><span class="mute">{{ round[3] }}</span></div>
     <div class="slot">
       <button v-for="(c, n) in picked" :key="c.k" class="chip" :disabled="result != null" @click="picked.splice(n, 1)">{{ c.p }}</button>
       <span v-if="!picked.length" class="mute small">Chọn các phần theo đúng thứ tự…</span>
@@ -54,7 +54,7 @@ function check() {
       <button v-for="c in chips" :key="c.k" class="chip" :class="{ used: picked.includes(c) }" :disabled="result != null" @click="!picked.includes(c) && picked.push(c)">{{ c.p }}</button>
     </div>
     <div v-if="result != null" class="fb" :class="result ? 'ok' : 'bad'">
-      <b>{{ result ? 'Chính xác!' : 'Chưa đúng.' }}</b><span style="font-size:22px;font-weight:800">{{ round[0] }}</span> = {{ round[1].join(' + ') }}
+      <b>{{ result ? 'Chính xác!' : 'Chưa đúng.' }}</b><span style="font-size:var(--text-2xl);font-weight:600">{{ round[0] }}</span> = {{ round[1].join(' + ') }}
       <button class="spk" style="display:inline-grid;vertical-align:middle;width:36px;height:36px" aria-label="Nghe" @click="speak(round[0])"><SpeakIcon /></button>
     </div>
     <div class="actions">
