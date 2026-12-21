@@ -4,6 +4,7 @@ export const practiceRoutes = [
   { path: '/luyen-tap', component: () => import('./PracticeView.vue'), props: unitProp },
   { path: '/luyen-tap/flashcard', component: () => import('./FlashcardsView.vue'), props: r => ({ ...unitProp(r), review: r.query.review === '1' }) },
   { path: '/luyen-tap/ghep-tu', component: () => import('./BuilderView.vue'), props: unitProp },
+  { path: '/luyen-tap/phau-thuat', component: () => import('./DissectView.vue'), props: unitProp },
   { path: '/luyen-tap/giai-phau', component: () => import('./AnatomyView.vue'), props: unitProp },
   { path: '/luyen-tap/noi-nhanh', component: () => import('./SpeedMatchView.vue'), props: unitProp },
 ];

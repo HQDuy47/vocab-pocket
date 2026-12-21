@@ -340,6 +340,38 @@ details.note p { margin: var(--space-xs) 0; }
 .legend button:hover b { text-decoration: underline; }
 .legend .miss b { color: var(--color-bad); }
 
+/* ---------- term dissection ---------- */
+.op { margin-top: var(--space-sm); padding: var(--space-md) var(--space-sm); text-align: center; }
+.op .clue { margin-bottom: var(--space-sm); font-weight: 600; }
+.op .left { margin-top: var(--space-sm); }
+.word { display: flex; justify-content: center; align-items: stretch; font-size: clamp(20px, 6.4vw, 34px); font-weight: 600; line-height: 1; -webkit-user-select: none; user-select: none; }
+.word .ch { display: grid; place-items: center; min-width: .55em; padding: .35em 0; border-radius: 6px; transition: background-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out); }
+.word .cut { position: relative; z-index: 1; flex: none; width: 20px; margin: 0 -8px; padding: 0; border: 0; background: none; cursor: crosshair; transition: margin var(--dur-long) var(--ease-spring); }
+.word .cut::after { content: ""; position: absolute; inset: 4px 9px; border-left: 2px dashed color-mix(in oklab, var(--color-muted) 45%, transparent); transition: border-color var(--dur-micro); }
+.word .cut:hover::after, .word .cut:focus-visible::after { border-left-color: var(--color-accent-2); }
+.word .cut:focus-visible { outline: none; }
+.word .cut:disabled { cursor: default; }
+.word .cut:disabled:not(.on)::after { border-left-color: transparent; }
+.word .cut.on { margin: 0 2px; }
+.word .cut.on::after { inset: -2px 9px; border-left: 2px solid var(--color-bad); animation: incise var(--dur-long) var(--ease-out); }
+.word .cut.bad::after { border-left: 2px solid var(--color-bad); }
+.word .cut.bad { animation: sh .3s var(--ease-snap); }
+@keyframes incise { from { clip-path: inset(0 0 100% 0); } }
+.word.open .cut.on::after { border-left-color: transparent; }
+.word.open .cut:not(.on) { width: 0; margin: 0; }
+.word.open .ch { border-radius: 0; }
+.word.open .cut.on { margin: 0 4px; }
+.word .ch.pre { background: var(--color-sugar); color: var(--color-accent-2); }
+.word .ch.root { background: color-mix(in oklab, var(--color-accent) 70%, var(--color-card)); }
+.word .ch.suf { background: var(--color-ok-bg); color: var(--color-ok); }
+.dx { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
+.dx .pt { flex: 1 1 140px; display: grid; gap: var(--space-3xs); padding: var(--space-sm); border-radius: var(--radius-stock); animation: rise var(--dur-long) var(--ease-spring) both; }
+.dx .pt:nth-child(2) { animation-delay: 80ms; } .dx .pt:nth-child(3) { animation-delay: 160ms; }
+.dx .pt b { font-size: var(--text-xl); }
+.dx .pt.pre { background: var(--color-sugar); } .dx .pt.pre b { color: var(--color-accent-2); }
+.dx .pt.root { background: color-mix(in oklab, var(--color-accent) 55%, var(--color-card)); }
+.dx .pt.suf { background: var(--color-ok-bg); } .dx .pt.suf b { color: var(--color-ok); }
+
 /* touch screens keep :hover after a tap; drop the lift there so cards don't stay floating */
 @media (hover: none) {
   .unit:hover:not(:active), .game:hover:not(:active), .wcard:hover:not(:active), .btn:hover:not(:active):not(:disabled), .seg button:hover:not(:active), .spk:hover:not(:active), .chip:hover:not(:active):not(:disabled), .pc:hover:not(:active):not(:disabled) { translate: none; }
