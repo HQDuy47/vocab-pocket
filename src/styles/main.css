@@ -7,12 +7,12 @@
 @import url("./tokens.css");
 @import url("./base.css");
 
-/* ---------- shell: one phone-width app frame on every screen ---------- */
+/* ---------- shell: phone frame below 60rem, web layout (top bar + sidebar) above; see end of file ---------- */
 html { background: var(--color-paper-3); -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
 body { background: none; font-weight: 500; }
 #app { --frame: 480px; position: relative; max-width: var(--frame); min-height: 100dvh; margin: 0 auto; background: var(--grain), var(--fibre), var(--color-paper);
   padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-@media (min-width: 31rem) { #app { box-shadow: 0 0 0 1px var(--color-rule), 0 24px 64px -24px oklch(20% 0.014 255 / 0.3); } }
+@media (min-width: 31rem) and (max-width: 59.99rem) { #app { box-shadow: 0 0 0 1px var(--color-rule), 0 24px 64px -24px oklch(20% 0.014 255 / 0.3); } }
 .wrap { margin: 0 auto; padding: 0 var(--space-md); }
 .mute { color: var(--color-muted); }
 .small { font-size: var(--text-sm); }
@@ -310,4 +310,30 @@ details.note p { margin: var(--space-xs) 0; }
   .btn:hover:not(:active):not(:disabled) { --edge: 5px; }
   .opt:hover:not(:active):not(:disabled) { translate: none; box-shadow: inset 0 0 0 1px var(--color-rule), 0 4px 0 0 var(--color-edge); }
   .exrow:hover:not(:active) { background: none; }
+}
+
+/* ---------- web layout: top bar, sticky sidebar, wide content ---------- */
+@media (min-width: 60rem) {
+  html { background: none; }
+  #app { max-width: none; padding-bottom: 0; display: grid; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  header { grid-column: 1 / -1; }
+  header .wrap { min-height: 64px; padding: 0 var(--space-lg); }
+  header h1 { font-size: var(--text-xl); }
+  nav.tabs { grid-column: 1; grid-row: 2; position: sticky; inset: 80px auto auto auto; align-self: start; translate: none; width: auto; will-change: auto;
+    display: flex; flex-direction: column; gap: var(--space-2xs); padding: var(--space-lg) var(--space-md); background: none; border: 0; }
+  nav.tabs a { flex-direction: row; justify-content: flex-start; gap: var(--space-sm); min-height: 48px; padding: 0 var(--space-md); border-radius: var(--radius-stock);
+    font-size: var(--text-md); transition: background-color var(--dur-micro) var(--ease-snap), color var(--dur-micro) var(--ease-snap); }
+  nav.tabs a svg, nav.tabs a[aria-current=page] svg, nav.tabs a:active svg { padding: 0; background: none; animation: none; scale: none; }
+  nav.tabs a:hover { background: var(--color-paper-2); color: var(--color-ink); }
+  nav.tabs a[aria-current=page] { background: var(--grain), var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 3px 0 0 var(--color-accent-deep); }
+  main.wrap { grid-column: 2; grid-row: 2; width: 100%; max-width: 1040px; margin: 0 auto; padding: var(--space-lg) var(--space-xl) var(--space-2xl); }
+  .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .cmp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-h, .unit-h { font-size: var(--text-3xl); }
+  .today h2 { font-size: 2.488rem; }
+}
+@media (min-width: 80rem) {
+  .games { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
