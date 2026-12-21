@@ -2,6 +2,8 @@
 import { ref, reactive } from 'vue';
 import { shuffle } from '../../../shared/utils.js';
 import { flagWrong, flagRight, saveExResult } from '../../../shared/store.js';
+import { fx } from '../../../shared/fx.js';
+import CountUp from '../../../shared/components/CountUp.vue';
 import ProgressBar from '../../../shared/components/ProgressBar.vue';
 
 const props = defineProps({ ex: Object, list: String });
@@ -16,13 +18,14 @@ const wobble = k => { shake.value = k; setTimeout(() => { if (shake.value === k)
 function pickRight(k) {
   if (sel.value == null) return wobble(k);
   if (k === sel.value) {
-    done.add(k); if (!missed.has(k)) flagRight(pairs[k].l); sel.value = null;
+    done.add(k); if (done.size < pairs.length) fx.ok(); if (!missed.has(k)) flagRight(pairs[k].l); sel.value = null;
     if (done.size === pairs.length) {
       pct.value = Math.round((pairs.length - missed.size) / pairs.length * 100);
       saveExResult(props.ex.id, pct.value);
+      fx.finish(pct.value);
     }
   } else {
-    miss.value++; missed.add(sel.value); flagWrong(pairs[sel.value].l + ' ' + pairs[sel.value].r); wobble(k);
+    miss.value++; missed.add(sel.value); flagWrong(pairs[sel.value].l + ' ' + pairs[sel.value].r); wobble(k); fx.bad();
   }
 }
 </script>
@@ -30,7 +33,7 @@ function pickRight(k) {
 <template>
   <template v-if="pct != null">
     <div class="card result">
-      <div class="big">{{ pct }}%</div>
+      <div class="big"><CountUp :to="pct" suffix="%" /></div>
       <p>Nối đúng ngay lần đầu {{ pairs.length - missed.size }}/{{ pairs.length }} cặp</p>
       <p class="mute small">Chọn sai {{ miss }} lần</p>
       <div class="actions">

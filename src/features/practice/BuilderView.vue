@@ -3,6 +3,8 @@ import { ref, computed, watch } from 'vue';
 import { UNITS } from '../../data/units.js';
 import { shuffle, speak } from '../../shared/utils.js';
 import { VMAP, grade, markDay } from '../../shared/store.js';
+import { fx } from '../../shared/fx.js';
+import CountUp from '../../shared/components/CountUp.vue';
 import BackButton from '../../shared/components/BackButton.vue';
 import ProgressBar from '../../shared/components/ProgressBar.vue';
 import SpeakIcon from '../../shared/components/SpeakIcon.vue';
@@ -23,7 +25,7 @@ function deal() {
   const extra = shuffle(allParts.filter(p => !parts.includes(p))).slice(0, Math.max(4, 7 - parts.length));
   chips.value = shuffle([...parts, ...extra]).map((p, k) => ({ p, k }));
 }
-watch(i, deal);
+watch(i, () => { deal(); if (i.value === rounds.value.length) fx.finish(right.value / rounds.value.length * 100); });
 start();
 
 function check() {
@@ -31,6 +33,7 @@ function check() {
   const [term, parts] = round.value;
   const ok = picked.value.map(c => c.p).join('|') === parts.join('|');
   result.value = ok; if (ok) right.value++;
+  ok ? fx.ok() : fx.bad();
   if (VMAP[term]) grade(term, ok); else markDay();
 }
 </script>
@@ -38,7 +41,7 @@ function check() {
 <template>
   <BackButton label="Luyện tập" fallback="/luyen-tap" />
   <div v-if="i >= rounds.length" class="card result">
-    <div class="big">{{ right }}/{{ rounds.length }}</div>
+    <div class="big"><CountUp :to="right" suffix="" />/{{ rounds.length }}</div>
     <p>thuật ngữ ghép đúng</p>
     <div class="actions"><button class="btn" @click="start">Chơi lại</button></div>
   </div>

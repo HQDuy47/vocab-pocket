@@ -3,6 +3,8 @@ import { ref, computed, watch, nextTick } from 'vue';
 import { esc, shuffle, norm } from '../../../shared/utils.js';
 import { flagWrong, flagRight, saveExResult } from '../../../shared/store.js';
 import ProgressBar from '../../../shared/components/ProgressBar.vue';
+import { fx } from '../../../shared/fx.js';
+import CountUp from '../../../shared/components/CountUp.vue';
 import { toQuestion } from '../lib/questions.js';
 
 const props = defineProps({ ex: Object, next: String });
@@ -27,7 +29,7 @@ watch(i, reset, { immediate: true });
 
 function done(ok, explain, wrongText) {
   answered.value = true;
-  if (ok) right.value++; else wrongs.value.push(wrongText);
+  if (ok) { right.value++; fx.ok(); } else { wrongs.value.push(wrongText); fx.bad(); }
   fb.value = { ok, html: explain };
   nextTick(() => nx.value?.focus());
 }
@@ -57,6 +59,7 @@ function goNext() {
   if (i.value + 1 < items.length) return i.value++;
   saveExResult(props.ex.id, pct.value);
   finished.value = true;
+  fx.finish(pct.value);
 }
 const optClass = k => answered.value ? { ok: k === q.value.a, bad: k === picked.value && k !== q.value.a } : {};
 </script>
@@ -64,7 +67,7 @@ const optClass = k => answered.value ? { ok: k === q.value.a, bad: k === picked.
 <template>
   <template v-if="finished">
     <div class="card result">
-      <div class="big">{{ pct }}%</div>
+      <div class="big"><CountUp :to="pct" suffix="%" /></div>
       <p>Đúng {{ right }}/{{ items.length }} câu</p>
       <p class="mute small">{{ ex.title }}</p>
       <div class="actions">

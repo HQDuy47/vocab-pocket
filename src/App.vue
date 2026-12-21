@@ -1,7 +1,8 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { streak } from './shared/store.js';
+import { fx } from './shared/fx.js';
 
 const route = useRoute();
 const tabs = [
@@ -25,13 +26,16 @@ async function install() {
     installPrompt.value = null; // a prompt can only be used once
   } else iosHelp.value.showModal();
 }
+// the first finished item of a day grows the streak: pop the flame, after that item's own sound
+const days = computed(streak), bump = ref(false);
+watch(days, (n, o) => { if (n > o) { bump.value = true; setTimeout(fx.streak, 350); } });
 const active = to => route.path === to || route.path.startsWith(to + '/');
 </script>
 
 <template>
   <header><div class="wrap">
     <h1>Tiếng Anh Y khoa<small>English in Medicine · sau đại học</small></h1>
-    <span class="pill" title="Chuỗi ngày học"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>{{ streak() }} ngày</span>
+    <span class="pill" :class="{ bump }" title="Chuỗi ngày học" @animationend="bump = false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>{{ days }} ngày</span>
     <button v-if="!standalone && (installPrompt || ios)" class="install" type="button" @click="install" aria-label="Thêm vào màn hình chính">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Cài app</span>
     </button>

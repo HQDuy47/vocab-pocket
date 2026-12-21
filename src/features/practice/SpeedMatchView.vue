@@ -2,6 +2,8 @@
 import { ref, reactive, onUnmounted } from 'vue';
 import { shuffle, speak } from '../../shared/utils.js';
 import { S, vocabOf, grade, markDay } from '../../shared/store.js';
+import { fx } from '../../shared/fx.js';
+import CountUp from '../../shared/components/CountUp.vue';
 import BackButton from '../../shared/components/BackButton.vue';
 import ProgressBar from '../../shared/components/ProgressBar.vue';
 
@@ -27,9 +29,10 @@ function pickRight(v) {
   if (!sel.value) return;
   if (v.t === sel.value) {
     done.add(sel.value); sel.value = null;
+    if (done.size < items.value.length) fx.ok();
     if (done.size === items.value.length) finish();
   } else {
-    errs.value++; grade(sel.value, false);
+    errs.value++; grade(sel.value, false); fx.bad();
     shake.value = v.t; setTimeout(() => { if (shake.value === v.t) shake.value = null; }, 350);
   }
 }
@@ -39,13 +42,14 @@ function finish() {
   if (rec) S.best[key] = s;
   markDay();
   result.value = { s, rec };
+  fx.finish(rec || !errs.value ? 100 : 60);
 }
 </script>
 
 <template>
   <BackButton label="Luyện tập" fallback="/luyen-tap" />
   <div v-if="result" class="card result">
-    <div class="big">{{ result.s }}s</div>
+    <div class="big"><CountUp :to="result.s" suffix="s" /></div>
     <p>{{ result.rec ? 'Kỷ lục mới!' : 'Kỷ lục: ' + S.best[key] + ' giây' }}</p>
     <p class="mute small">Sai {{ errs }} lần</p>
     <div class="actions"><button class="btn" @click="start">Chơi lại</button></div>
