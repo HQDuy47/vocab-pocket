@@ -1,4 +1,5 @@
 <script setup>
+import { ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { streak } from './shared/store.js';
 
@@ -9,6 +10,21 @@ const tabs = [
   { to: '/viet', label: 'Viết', icon: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>' },
   { to: '/tien-do', label: 'Tiến độ', icon: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' },
 ];
+
+// install: Chrome/Edge/Android hand us a prompt; iOS Safari has no API, so we show the steps
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const installPrompt = ref(null);
+const iosHelp = ref(null);
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt.value = e; });
+addEventListener('appinstalled', () => { installPrompt.value = null; });
+async function install() {
+  if (installPrompt.value) {
+    installPrompt.value.prompt();
+    await installPrompt.value.userChoice;
+    installPrompt.value = null; // a prompt can only be used once
+  } else iosHelp.value.showModal();
+}
 const active = to => route.path === to || route.path.startsWith(to + '/');
 </script>
 
@@ -16,12 +32,25 @@ const active = to => route.path === to || route.path.startsWith(to + '/');
   <header><div class="wrap">
     <h1>Tiếng Anh Y khoa<small>English in Medicine · sau đại học</small></h1>
     <span class="pill" title="Chuỗi ngày học"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>{{ streak() }} ngày</span>
+    <button v-if="!standalone && (installPrompt || ios)" class="install" type="button" @click="install" aria-label="Thêm vào màn hình chính">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Cài app</span>
+    </button>
   </div></header>
   <nav class="tabs">
     <RouterLink v-for="t in tabs" :key="t.to" :to="t.to" :aria-current="active(t.to) ? 'page' : null">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" v-html="t.icon"></svg>{{ t.label }}
     </RouterLink>
   </nav>
+  <dialog ref="iosHelp" class="sheet" @click.self="iosHelp.close()">
+    <h2>Thêm vào màn hình chính</h2>
+    <ol>
+      <li>Nhấn nút <b>Chia sẻ</b> <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="biểu tượng Chia sẻ"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> ở thanh dưới của Safari.</li>
+      <li>Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li>
+      <li>Nhấn <b>Thêm</b> ở góc trên bên phải.</li>
+    </ol>
+    <p class="mute small">Chỉ làm được trong Safari. Nếu bạn đang mở bằng Chrome hay Zalo, hãy mở link này bằng Safari trước.</p>
+    <form method="dialog"><button class="btn">Đã hiểu</button></form>
+  </dialog>
   <main class="wrap" aria-live="polite">
     <RouterView :key="route.fullPath" />
   </main>
