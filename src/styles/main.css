@@ -319,7 +319,7 @@ details.note p { margin: var(--space-xs) 0; }
 .pin .dot { fill: var(--color-ink); }
 .pin .hit { fill: transparent; }
 .pin .c { fill: var(--color-card); stroke: var(--color-ink); stroke-width: 1.4; transition: fill var(--dur-short) var(--ease-out); }
-.pin text { font-size: 9px; font-weight: 700; text-anchor: middle; dominant-baseline: central; fill: var(--color-ink); pointer-events: none; }
+.pin text { font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; fill: var(--color-ink); pointer-events: none; }
 .pin:hover .c { fill: var(--color-paper-3); }
 .pin:focus-visible .c { stroke: var(--color-focus); stroke-width: 2.6; }
 .pin.done .c { fill: var(--color-mint-deep); stroke: var(--color-mint-deep); }

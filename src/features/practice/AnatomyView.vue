@@ -42,7 +42,7 @@ function tap(p) {
   fx.finish(pct.value);
 }
 
-const W = 260, R = 9;
+const W = 260, R = 12;
 const pinX = p => p.side === 'L' ? R + 3 : W - R - 3;
 const pinNo = computed(() => Object.fromEntries(dg.value.pins.map((p, k) => [p.t, k + 1])));
 </script>
@@ -70,7 +70,7 @@ const pinNo = computed(() => Object.fromEntries(dg.value.pins.map((p, k) => [p.t
         :class="{ done: found.has(p.t), bad: shake === p.t, sel: sel === p.t }" @click="tap(p)" @keydown.enter.prevent="tap(p)">
         <line :x1="pinX(p)" :y1="p.y" :x2="p.at[0]" :y2="p.at[1]" />
         <circle class="dot" :cx="p.at[0]" :cy="p.at[1]" r="1.8" />
-        <circle class="hit" :cx="pinX(p)" :cy="p.y" r="14" />
+        <circle class="hit" :cx="pinX(p)" :cy="p.y" r="21" />
         <circle class="c" :cx="pinX(p)" :cy="p.y" :r="R" />
         <text :x="pinX(p)" :y="p.y">{{ pinNo[p.t] }}</text>
       </g>
