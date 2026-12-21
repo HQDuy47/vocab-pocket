@@ -303,6 +303,43 @@ details.note summary { cursor: pointer; min-height: 44px; display: inline-flex; 
 details.note summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 details.note p { margin: var(--space-xs) 0; }
 
+/* ---------- anatomy labelling ---------- */
+.ana { display: grid; gap: var(--space-md); }
+/* phone: question first, diagram fills the rest of the screen */
+.ana-side { order: -1; }
+.ana > svg { display: block; width: 100%; max-height: calc(100dvh - 380px); min-height: 300px; margin: 0 auto; -webkit-user-select: none; user-select: none; overflow: visible; }
+.ana .b { fill: var(--f, #fbf7ec); stroke: var(--color-ink-2); stroke-width: 1; stroke-linejoin: round; transition: fill var(--dur-long) var(--ease-out); }
+.ana .bo { fill: none; stroke: var(--color-ink-2); stroke-linecap: round; stroke-linejoin: round; }
+.ana .bi { fill: none; stroke: var(--f, #fbf7ec); stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-long) var(--ease-out); }
+.ana .dark { fill: var(--color-ink-2); }
+.ana .lit .b { fill: var(--color-accent); }
+.ana .lit .bi { stroke: var(--color-accent); }
+.pin { cursor: pointer; outline: none; }
+.pin line { stroke: var(--color-ink-2); stroke-width: .8; opacity: .55; }
+.pin .dot { fill: var(--color-ink); }
+.pin .hit { fill: transparent; }
+.pin .c { fill: var(--color-card); stroke: var(--color-ink); stroke-width: 1.4; transition: fill var(--dur-short) var(--ease-out); }
+.pin text { font-size: 9px; font-weight: 700; text-anchor: middle; dominant-baseline: central; fill: var(--color-ink); pointer-events: none; }
+.pin:hover .c { fill: var(--color-paper-3); }
+.pin:focus-visible .c { stroke: var(--color-focus); stroke-width: 2.6; }
+.pin.done .c { fill: var(--color-mint-deep); stroke: var(--color-mint-deep); }
+.pin.done text { fill: var(--color-paper); }
+.pin.done line { stroke: var(--color-mint-deep); opacity: .9; }
+.pin.sel .c { fill: var(--color-accent); stroke: var(--color-ink); }
+.pin.sel text { fill: var(--color-ink); }
+.pin.bad .c { fill: var(--color-bad-bg); stroke: var(--color-bad); stroke-width: 2; }
+.pin.bad { animation: sh .3s var(--ease-snap); transform-box: fill-box; }
+.ask { display: grid; gap: var(--space-3xs); text-align: center; padding: var(--space-md); }
+.ask .term { font-size: var(--text-2xl); font-weight: 600; letter-spacing: var(--tracking-display); line-height: 1.15; overflow-wrap: anywhere; }
+.ask .term { animation: page-in var(--dur-short) var(--ease-out); }
+.ana .fb { margin-top: var(--space-xs); padding: var(--space-xs) var(--space-sm); font-size: var(--text-sm); }
+.ana .fb > b:first-child { display: inline; margin-right: var(--space-xs); }
+.ana .prog { margin-bottom: var(--space-xs); }
+.legend { margin: var(--space-md) 0 0; padding-left: var(--space-lg); display: grid; gap: var(--space-3xs); }
+.legend button { min-height: 36px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.legend button:hover b { text-decoration: underline; }
+.legend .miss b { color: var(--color-bad); }
+
 /* touch screens keep :hover after a tap; drop the lift there so cards don't stay floating */
 @media (hover: none) {
   .unit:hover:not(:active), .game:hover:not(:active), .wcard:hover:not(:active), .btn:hover:not(:active):not(:disabled), .seg button:hover:not(:active), .spk:hover:not(:active), .chip:hover:not(:active):not(:disabled), .pc:hover:not(:active):not(:disabled) { translate: none; }
@@ -331,9 +368,12 @@ details.note p { margin: var(--space-xs) 0; }
   .cmp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ana { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+  .ana-side { order: 0; position: sticky; top: 96px; }
+  .ana > svg { max-height: calc(100dvh - 140px); }
   .page-h, .unit-h { font-size: var(--text-3xl); }
   .today h2 { font-size: 2.488rem; }
 }
 @media (min-width: 80rem) {
-  .games { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
