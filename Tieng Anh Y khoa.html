@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiếng Anh Y khoa</title>
+<meta name="claude:search" content="Ứng dụng học tiếng Anh y khoa cho học viên sau đại học, soạn từ hai giáo trình English in Medicine. Người học xem từ vựng song ngữ, làm trắc nghiệm theo Unit, chơi flashcard, ghép tiền tố – gốc từ – hậu tố, nối từ tính giờ, luyện viết với bài mẫu và ôn lại từ hay sai theo lặp lại ngắt quãng. Giao diện màu xanh teal, dùng tốt trên điện thoại, giống Duolingo hoặc Anki cho thuật ngữ y khoa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f6,#0c1514);--card:light-dark(#ffffff,#13201e);--ink:light-dark(#11201e,#e6efed);--mute:light-dark(#5b6d6a,#93a8a4);--line:light-dark(#dde6e4,#223330);--teal:light-dark(#0f766e,#2bb3a3);--teal2:light-dark(#e3f3f0,#123430);--acc:light-dark(#e2573a,#ff8a6b);--ok:light-dark(#15803d,#4ade80);--okbg:light-dark(#e6f6ea,#123220);--bad:light-dark(#c2410c,#fb923c);--badbg:light-dark(#fdeee6,#3a1d10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;background:var(--teal);color:#fff;font-weight:600}
+.btn.ghost{background:var(--teal2);color:var(--teal)}
+.btn:disabled{opacity:.45;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mute{color:var(--mute)}.small{font-size:14px}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--teal2);color:var(--teal);font-weight:600}
+.chk{background:var(--badbg);color:var(--bad)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--teal);color:#fff}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+header h1{font-size:19px;font-weight:800;flex:1}
+header h1 small{display:block;font-size:12px;font-weight:500;opacity:.8}
+.pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600;min-height:60px}
+nav.tabs a svg{width:24px;height:24px}
+nav.tabs a[aria-current=page]{color:var(--teal)}
+@media(min-width:760px){body{padding-bottom:0}nav.tabs{position:sticky;top:0;bottom:auto;border:0;border-bottom:1px solid var(--line)}nav.tabs a{flex-direction:row;justify-content:center;gap:8px;font-size:15px;min-height:52px}}
+</style>
+<header><div class="wrap">
+  <h1>Tiếng Anh Y khoa<small>English in Medicine · sau đại học</small></h1>
+  <span class="pill" title="Chuỗi ngày học"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg><span id="streak">0</span> ngày</span>
+</div></header>
+<nav class="tabs" id="tabs">
+  <a href="#hoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Học</a>
+  <a href="#luyen-tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M8 10v4M6 12h4M15 11h.01M18 13h.01"/></svg>Luyện tập</a>
+  <a href="#viet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Viết</a>
+  <a href="#tien-do"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tiến độ</a>
+</nav>
+
+<style>
+main{padding:20px 0 32px}
+.hero{display:grid;gap:16px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:stretch;margin-bottom:22px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
+.today{background:var(--teal);color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.today h2{font-size:clamp(26px,5vw,38px);font-weight:800}
+.today .btn{background:#fff;color:var(--teal);align-self:flex-start}
+.today svg.deco{position:absolute;right:-20px;bottom:-30px;width:190px;opacity:.16}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:28px;font-weight:800;color:var(--teal);line-height:1.1}
+.stat span{font-size:14px;color:var(--mute)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.sec-h h2{font-size:22px;font-weight:800}
+.unit{display:flex;flex-direction:column;gap:10px;text-align:left;border-top:6px solid var(--u)}
+.unit h3{font-size:19px}
+.unit .n{font-size:13px;font-weight:700;color:var(--u);letter-spacing:.02em}
+</style>
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--teal);font-weight:600;min-height:44px;margin-bottom:6px}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:14px 0}
+.seg button{flex:none;min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.vrow .t{font-weight:700;font-size:17px}
+.vrow .m{grid-column:2}
+.spk{width:44px;height:44px;border-radius:50%;background:var(--teal2);color:var(--teal);display:grid;place-items:center;grid-row:span 2}
+.spk svg{width:20px;height:20px}
+.search{width:100%;min-height:46px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.exrow{display:flex;align-items:center;gap:12px;padding:14px;text-align:left;width:100%}
+.exrow .ti{flex:1}
+.score{font-weight:800;font-size:15px;min-width:52px;text-align:right}
+.reading p{margin:0 0 14px;font-size:17px;line-height:1.7}
+.intro dt{font-weight:700;margin-top:10px}.intro dd{margin:2px 0 0}
+</style>
+
+<style>
+.q{font-size:19px;line-height:1.5;margin:6px 0 16px;font-weight:500}
+.q u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--acc)}
+.opts{display:grid;gap:10px}
+.opt{min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);text-align:left;display:flex;gap:12px;align-items:center;font-size:16px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;background:var(--teal2);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.sel{border-color:var(--teal)}
+.fb{margin-top:14px;padding:14px;border-radius:14px;font-size:15px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb>b:first-child{display:block;margin-bottom:2px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}.prog .bar{flex:1}
+.input{width:100%;min-height:52px;font:inherit;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.input.ok{border-color:var(--ok)}.input.bad{border-color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.err u{position:relative;text-decoration:underline 2px var(--acc);text-underline-offset:4px}
+.err sup{font-size:12px;font-weight:700;color:var(--acc);margin-left:1px}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:start}
+.pairs .col{display:grid;gap:8px}
+.pc{min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);text-align:left;font-size:15px;line-height:1.35}
+.pc.sel{border-color:var(--teal);background:var(--teal2)}
+.pc.done{opacity:.35;border-style:dashed;cursor:default}
+.pc.shake{border-color:var(--bad);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:16px}
+.chip.used{visibility:hidden}
+.slot{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.slot .chip{border-color:var(--teal);background:var(--teal2)}
+.result{text-align:center;padding:26px 16px}
+.result .big{font-size:64px;font-weight:800;color:var(--teal);line-height:1}
+.wrong li{margin-bottom:10px}
+</style>
+
+<style>
+.fc{perspective:1200px;margin:8px 0 16px}
+.fc .in{position:relative;min-height:260px;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;background:var(--card);border:1px solid var(--line)}
+.fc .bk2{transform:rotateY(180deg);background:var(--teal);color:#fff;border:0}
+.fc .term{font-size:clamp(28px,7vw,40px);font-weight:800;word-break:break-word}
+.fc .bk2 .vi{font-size:22px;font-weight:700}
+.games{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.game{display:flex;flex-direction:column;gap:8px;text-align:left;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);min-height:150px}
+.game svg{width:40px;height:40px;color:var(--teal)}
+.game h3{font-size:18px}
+.game.hot{background:var(--acc);color:#fff;border:0}.game.hot svg{color:#fff}.game.hot .mute{color:rgba(255,255,255,.85)}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;color:var(--acc)}
+</style>
+
+<style>
+textarea.wr{width:100%;min-height:260px;font:inherit;font-size:16px;line-height:1.6;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.prompt{white-space:pre-line;font-size:16px}
+.terms .tag{margin:0 6px 6px 0;background:var(--line);color:var(--mute)}
+.terms .tag.on{background:var(--okbg);color:var(--ok)}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp .card{white-space:pre-line}
+mark{background:var(--okbg);color:inherit;border-radius:4px;padding:0 2px}
+.rub{display:grid;gap:12px}
+.rub .r{display:grid;gap:6px}
+.rub .sc{display:flex;gap:6px}
+.rub .sc button{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.rub .sc button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+</style>
+
+<script>
+// Dữ liệu bài học – English in Medicine (cuốn hồng) + English in Medicine for Postgraduates (cuốn xanh)
+// Câu hỏi trích từ sách. Đáp án, lời giải thích, nghĩa tiếng Việt và bài mẫu do người biên soạn app soạn: cần giáo viên kiểm tra.
+// Thêm Unit mới: copy một khối trong UNITS và đổi nội dung. Không cần sửa index.html.
+//
+// Dạng bài:
+//  match : pairs [trái, phải]
+//  mcq   : items [câu hỏi, [lựa chọn], chỉ số đáp án đúng (0=A), giải thích]
+//  tf    : items [câu, true/false, giải thích]
+//  fill  : items [câu có ___, [đáp án chấp nhận], gợi ý, giải thích]
+//  split : items [câu, thuật ngữ, "phần/phần", giải thích]
+//  err   : items [câu với {A:từ} {B:từ}..., chỉ số phần sai, sửa lại, giải thích]
+//  order : items [các từ xáo trộn, câu đúng]
+// Thêm chk:true vào mục nào chưa chắc chắn để app hiện nhãn [cần kiểm tra].
+
+window.UNITS = [
+{
+  id: "u1",
+  title: "Building blocks & word formation",
+  vi: "Cấu tạo thuật ngữ y khoa",
+  src: "Cuốn hồng – Unit 1 · Cuốn xanh – Chapter 1",
+  color: "#0f766e",
+  intro: [
+    ["Prefix (tiền tố)", "usually indicates location, time, number, or status. A prefix always comes at the beginning of a word.", "Thường chỉ vị trí, thời gian, số lượng hoặc tình trạng. Luôn đứng đầu từ."],
+    ["Word root (gốc từ)", "acts as the foundation of most medical terms. It usually describes the part of the body or color. A word root cannot stand alone. A suffix must be added to complete the term.", "Nền tảng của thuật ngữ, thường chỉ bộ phận cơ thể hoặc màu sắc. Không đứng một mình, phải thêm hậu tố."],
+    ["Suffix (hậu tố)", "usually indicates the procedure, condition, disorder, or disease. A suffix always comes at the end of a word.", "Thường chỉ thủ thuật, tình trạng, rối loạn hoặc bệnh. Luôn đứng cuối từ."],
+    ["Combining form", "When a suffix beginning with a consonant is added to a root, a vowel (usually an o) is inserted between the root and the suffix to aid in pronunciation.", "Khi hậu tố bắt đầu bằng phụ âm, chèn nguyên âm (thường là o) giữa gốc và hậu tố cho dễ đọc: arthr + o + scopy."]
+  ],
+  examples: [
+    ["anhydrous", "an- (without) + hydr (water) + -ous (adjective ending)", "khan, không có nước"],
+    ["radiographer", "radi/o (radiation) + graph (picture) + -er (job title)", "kỹ thuật viên X-quang"]
+  ],
+  vocab: [
+    ["a-, an-", "without, not", "không, thiếu"],
+    ["dia-", "through, complete", "xuyên qua, hoàn toàn"],
+    ["pro-", "before, forward", "trước"],
+    ["auto-", "self", "tự"],
+    ["hyper-", "above, excessive", "trên, quá mức"],
+    ["hypo-", "below, deficient", "dưới, thiếu"],
+    ["epi-", "upon, above", "trên, bên trên"],
+    ["endo-", "within", "bên trong"],
+    ["retro-", "behind, backward", "phía sau, ngược"],
+    ["trans-", "across, through", "xuyên qua"],
+    ["peri-", "around", "xung quanh"],
+    ["ex-", "out, away from", "ra ngoài"],
+    ["sub-", "under, below", "dưới"],
+    ["re-", "again, back", "lại, trở lại"],
+    ["neo-", "new", "mới"],
+    ["post-", "after", "sau"],
+    ["meta-", "beyond, change", "vượt quá, thay đổi"],
+    ["anti-", "against", "chống"],
+    ["syn-", "together, with", "cùng nhau"],
+    ["-rrhea", "flow, discharge", "chảy, tiết dịch"],
+    ["-scopy", "visual examination", "nội soi, quan sát"],
+    ["-plasty", "surgical repair", "phẫu thuật tạo hình"],
+    ["-otomy", "surgical incision, cutting", "rạch, mở"],
+    ["-ectomy", "surgical removal", "cắt bỏ"],
+    ["-itis", "inflammation", "viêm"],
+    ["-ology", "the study of", "môn học, khoa"],
+    ["-algia, -dynia", "pain, suffering", "đau"],
+    ["-megaly", "enlargement", "to, phì đại"],
+    ["-pathy", "disease", "bệnh"],
+    ["appendectomy", "surgical removal of the appendix", "cắt ruột thừa"],
+    ["arthralgia", "pain in a joint or joints", "đau khớp"],
+    ["gastroenteritis", "inflammation of the stomach and small intestine", "viêm dạ dày – ruột"],
+    ["arthroscopy", "visual examination of the inside of a joint", "nội soi khớp"],
+    ["myoplasty", "surgical repair of a muscle", "phẫu thuật tạo hình cơ"],
+    ["myelopathy", "any disease of the spinal cord", "bệnh tủy sống"],
+    ["diarrhea", "frequent flow of loose or watery stools", "tiêu chảy"],
+    ["hepatomegaly", "enlargement of the liver", "gan to"],
+    ["stomatology", "the study of the mouth", "răng hàm mặt (khoa miệng)"],
+    ["tonsillectomy", "surgical removal of the tonsils", "cắt amiđan"],
+    ["otorhinolaryngology", "study of the ears, nose and throat", "tai mũi họng"],
+    ["dermatitis", "inflammation of the skin", "viêm da"],
+    ["diagnosis", "a decision about the nature of the patient's condition after tests", "chẩn đoán"],
+    ["prognosis", "a prediction about the outcome of treatment", "tiên lượng"],
+    ["hyperglycemia", "excessive sugar in the blood", "tăng đường huyết"],
+    ["hypoglycemia", "deficient (low) sugar in the blood", "hạ đường huyết"],
+    ["anemia", "low red blood cells or hemoglobin", "thiếu máu"],
+    ["pericardium", "the membrane surrounding the heart", "màng ngoài tim"],
+    ["syndrome", "group of symptoms that occur together", "hội chứng"],
+    ["antibiotic", "a chemical that works against bacteria", "kháng sinh"],
+    ["nucleus", "the cell's control centre", "nhân tế bào"],
+    ["organelle", "a small part inside a cell", "bào quan"],
+    ["cytoplasm", "watery material inside the cell", "tế bào chất"],
+    ["mitochondria", "organelles that turn food and oxygen into energy", "ty thể"],
+    ["ribosomes", "organelles that make new proteins", "ribosome"],
+    ["cell membrane", "outer layer that protects the cell", "màng tế bào"]
+  ],
+  build: [
+    ["gastralgia", ["gastr/o", "-algia"], "pain in the stomach", "đau dạ dày"],
+    ["arthralgia", ["arthr/o", "-algia"], "pain in a joint", "đau khớp"],
+    ["arthroscopy", ["arthr/o", "-scopy"], "visual examination of a joint", "nội soi khớp"],
+    ["myoplasty", ["my/o", "-plasty"], "surgical repair of a muscle", "tạo hình cơ"],
+    ["myopathy", ["my/o", "-pathy"], "disease of a muscle", "bệnh cơ"],
+    ["myelopathy", ["myel/o", "-pathy"], "disease of the spinal cord", "bệnh tủy sống"],
+    ["hepatomegaly", ["hepat/o", "-megaly"], "enlargement of the liver", "gan to"],
+    ["neuroplasty", ["neur/o", "-plasty"], "surgical repair of a nerve", "tạo hình thần kinh"],
+    ["tonsillectomy", ["tonsill/o", "-ectomy"], "surgical removal of the tonsils", "cắt amiđan"],
+    ["appendectomy", ["append/o", "-ectomy"], "surgical removal of the appendix", "cắt ruột thừa"],
+    ["gastroenteritis", ["gastr/o", "enter/o", "-itis"], "inflammation of the stomach and small intestine", "viêm dạ dày – ruột"],
+    ["dermatitis", ["dermat/o", "-itis"], "inflammation of the skin", "viêm da"],
+    ["cardiology", ["cardi/o", "-ology"], "study of the heart", "tim mạch học"],
+    ["hyperglycemia", ["hyper-", "glyc/o", "-emia"], "excessive sugar in the blood", "tăng đường huyết"],
+    ["hypoglycemia", ["hypo-", "glyc/o", "-emia"], "deficient sugar in the blood", "hạ đường huyết"],
+    ["epigastric", ["epi-", "gastr/o", "-ic"], "pertaining to above the stomach", "thuộc vùng thượng vị"],
+    ["subhepatic", ["sub-", "hepat/o", "-ic"], "pertaining to below the liver", "dưới gan"]
+  ],
+  reading: {
+    title: "Molecules and cells",
+    src: "Cuốn xanh – Chapter 1, Section 1",
+    text: [
+      "The human body has five basic building blocks, from the smallest, molecules, to the largest, organ systems: molecules, cells, tissues, organs and organ systems. Molecules form cells, cells form tissues, tissues form organs and organs form organ systems.",
+      "Everything living and non-living is comprised of molecules. They are the basic building blocks of all materials. Fat, sugar, water, carbon dioxide and oxygen are examples of molecules located in the human body.",
+      "Although body cells can look very different from each other, most of them have the same parts. All cells have a central control unit, or nucleus. They also contain a variety of small parts called organelles.",
+      "Cells produce proteins, which help to produce new cells or are used by the body for a variety of other tasks. Proteins are made up of simpler chemicals called amino acids. By combining amino acids in different ways, cells can make thousands of different kinds of proteins.",
+      "The human body contains over 200 kinds of cells, including muscle cells, blood cells, nerve cells, liver cells and skin cells. All of these cells perform different tasks. For example, nerve cells carry messages around the brain to other parts of the body. Women's egg cells are some of the biggest human cells. They are just big enough to be seen with the naked eye."
+    ]
+  },
+  ex: [
+    { id: "u1a", title: "I. Suffixes and meanings", vi: "Nối hậu tố với nghĩa", type: "match", pairs: [
+      ["flow or discharge", "-rrhea"], ["visual examination", "-scopy"], ["surgical repair", "-plasty"],
+      ["surgical incision or cutting", "-otomy"], ["surgical removal", "-ectomy"], ["inflammation", "-itis"],
+      ["the study of", "-ology"], ["pain, suffering", "-algia, -dynia"], ["enlargement", "-megaly"], ["disease", "-pathy"]
+    ]},
+    { id: "u1b", title: "II. Meanings of prefixes", vi: "Nối tiền tố với nghĩa", type: "match", pairs: [
+      ["dia-", "through, complete"], ["pro-", "before, forward"], ["auto-", "self"], ["a-, an-", "without, not"],
+      ["hyper-", "above, excessive"], ["hypo-", "below, deficient"], ["epi-", "upon, above"], ["endo-", "within"],
+      ["retro-", "behind, backward"], ["trans-", "across, through"], ["peri-", "around"], ["ex-", "out, away from"],
+      ["sub-", "under, below"], ["re-", "again, back"]
+    ]},
+    { id: "u1c", title: "III. Divide the terms into word parts", vi: "Tách thuật ngữ thành các phần, dùng dấu /", type: "split", items: [
+      ["An appendectomy is the surgical removal of the appendix.", "appendectomy", "append/ectomy", "append (ruột thừa) + -ectomy (cắt bỏ)"],
+      ["The term arthralgia means pain in a joint or joints.", "arthralgia", "arthr/algia", "arthr (khớp) + -algia (đau)"],
+      ["The term gastroenteritis describes an inflammation of the stomach and small intestine.", "gastroenteritis", "gastr/o/enter/itis", "gastr (dạ dày) + o + enter (ruột non) + -itis (viêm)"],
+      ["Arthroscopy is the visual examination of the internal structure of a joint.", "arthroscopy", "arthr/o/scopy", "arthr (khớp) + o + -scopy (soi)"],
+      ["Myoplasty is the surgical repair of a muscle.", "myoplasty", "my/o/plasty", "my (cơ) + o + -plasty (tạo hình)"]
+    ]},
+    { id: "u1d", title: "IV. Select the correct answer", vi: "Chọn đáp án đúng", type: "mcq", items: [
+      ["In the term myopathy, the suffix -pathy means ___.", ["abnormal condition", "disease", "inflammation", "swelling"], 1, "-pathy = bệnh. Myopathy: bệnh cơ."],
+      ["The term ___ means pain in the stomach.", ["appendicitis", "gastrectomy", "gastralgia", "gastrostomy"], 2, "gastr (dạ dày) + -algia (đau)."],
+      ["The term ___ describes any pathologic change or disease in the spinal cord.", ["myelopathy", "myopathy", "pyelitis", "pyrosis"], 0, "myel/o = tủy sống; my/o = cơ. Đừng nhầm hai gốc này."],
+      ["The term ___ is the frequent flow of loose or watery stools.", ["hemorrhage", "diarrhea", "otorrhea", "otorrhagia"], 1, "dia- (xuyên qua) + -rrhea (chảy) = tiêu chảy."],
+      ["In the term hepatomegaly, hepat(o)- means liver and -megaly means ___.", ["enlargement", "softening", "disease", "pain"], 0, "-megaly = to ra. Hepatomegaly: gan to."],
+      ["Which of the following terms means the study of the mouth?", ["Gastralgia", "Stomatology", "Stomatomycosis", "Gastritis"], 1, "stomat/o = miệng; -ology = môn học."],
+      ["In the term neuroplasty, neur/o means nerve and -plasty means ___.", ["surgical removal", "surgical incision", "surgical repair", "softening"], 2, "-plasty = phẫu thuật tạo hình, sửa chữa."],
+      ["The term tonsillectomy means ___ of the tonsils.", ["surgical removal", "surgical incision", "surgical repair", "softening"], 0, "-ectomy = cắt bỏ."],
+      ["The term ___ is the study of the ears, nose and throat.", ["cardiology", "otorhinolaryngology", "neonatology", "dermatology"], 1, "ot/o (tai) + rhin/o (mũi) + laryng/o (họng) + -ology."],
+      ["___ is the inflammation of the skin.", ["Arthritis", "Gastritis", "Dermatitis", "Rhinitis"], 2, "dermat/o = da; -itis = viêm."]
+    ]},
+    { id: "u1e", title: "V. Terms and meanings", vi: "Nối thuật ngữ với nghĩa", type: "match", pairs: [
+      ["diagnosis", "complete knowledge; a decision about the nature of the patient's condition after the appropriate tests are done"],
+      ["prognosis", "before knowledge; a prediction about the outcome of treatment, given after the diagnosis"],
+      ["subhepatic", "pertaining to below the liver"],
+      ["pericardium", "the membrane surrounding the heart"],
+      ["hyperglycemia", "condition of excessive sugar in the blood"],
+      ["hypodermic", "pertaining to under the skin"],
+      ["epigastric", "pertaining to above the stomach"],
+      ["resection", "process of cutting back (in the sense of cutting out)"],
+      ["hypoglycemia", "condition of deficient (low) sugar in the blood"],
+      ["anemia", "blood condition of low numbers of erythrocytes or deficient hemoglobin in the red blood cells"]
+    ]},
+    { id: "u1f", title: "VI. Areas of medicine", vi: "Viết tên chuyên khoa theo nghĩa", type: "fill", items: [
+      ["study of urinary tract → ___", ["urology"], "ur/o", "Chuyên gia: urologist (bác sĩ tiết niệu)"],
+      ["study of women and women's diseases → ___", ["gynecology", "gynaecology"], "gynec/o", "Chuyên gia: gynecologist (bác sĩ phụ khoa)"],
+      ["study of blood → ___", ["hematology", "haematology"], "hemat/o", "Chuyên gia: hematologist (bác sĩ huyết học)"],
+      ["study of tumors → ___", ["oncology"], "onc/o", "Chuyên gia: oncologist (bác sĩ ung bướu)"],
+      ["study of the kidneys → ___", ["nephrology"], "nephr/o", "Chuyên gia: nephrologist (bác sĩ thận học)"],
+      ["study of nerves → ___", ["neurology"], "neur/o", "Chuyên gia: neurologist (bác sĩ thần kinh)"],
+      ["treatment of children → ___", ["pediatrics", "paediatrics"], "ped/o, -iatrics", "Chuyên gia: pediatrician (bác sĩ nhi)"],
+      ["study of x-rays → ___", ["radiology"], "radi/o", "Chuyên gia: radiologist (bác sĩ chẩn đoán hình ảnh)"],
+      ["study of the eyes → ___", ["ophthalmology"], "ophthalm/o", "Chuyên gia: ophthalmologist (bác sĩ nhãn khoa)"],
+      ["study of the stomach and intestines → ___", ["gastroenterology"], "gastr/o + enter/o", "Chuyên gia: gastroenterologist (bác sĩ tiêu hóa)"],
+      ["study of glands that secrete hormones → ___", ["endocrinology"], "endo- + crin/o", "Chuyên gia: endocrinologist (bác sĩ nội tiết)"],
+      ["treatment of the mind → ___", ["psychiatry"], "psych/o, -iatry", "Chuyên gia: psychiatrist (bác sĩ tâm thần)"],
+      ["study of disease → ___", ["pathology"], "path/o", "Chuyên gia: pathologist (bác sĩ giải phẫu bệnh)"],
+      ["study of the heart → ___", ["cardiology"], "cardi/o", "Chuyên gia: cardiologist (bác sĩ tim mạch)"]
+    ]},
+    { id: "u1g", title: "VII. Complete the terms with a prefix", vi: "Điền tiền tố: post- meta- hyper- epi- anti- (x2) syn neo", type: "fill", items: [
+      ["pertaining to new birth: ___natal", ["neo"], "mới", "neonatal: sơ sinh"],
+      ["after death: ___mortem", ["post"], "sau", "postmortem: sau khi chết (khám nghiệm tử thi)"],
+      ["increase in development (size of cells): ___trophy", ["hyper"], "quá mức", "hypertrophy: phì đại"],
+      ["pertaining to a chemical that works against bacterial life: ___biotic", ["anti"], "chống", "antibiotic: kháng sinh"],
+      ["hand bones (beyond the wrist): ___carpals", ["meta"], "vượt quá", "metacarpals: xương bàn tay"],
+      ["protein produced by leukocytes to fight foreign organism: ___body", ["anti"], "chống", "antibody: kháng thể"],
+      ["group of symptoms that occur together: ___drome", ["syn"], "cùng nhau", "syndrome: hội chứng"],
+      ["surface of skin tissue of the body: ___thelium", ["epi"], "trên", "epithelium: biểu mô"]
+    ]},
+    { id: "u1h", title: "VIII. Word forms", vi: "Điền dạng đúng của từ trong ngoặc", type: "fill", items: [
+      ["Although you may be studying anatomy and physiology in separate courses, the two are truly ___, because structure supports function. (separable)", ["inseparable"], "phủ định", "Cần tính từ nghĩa ngược: inseparable (không thể tách rời)."],
+      ["Gross anatomy is the study of body structures that can be ___ by the naked eye – the bones, lungs, and muscles, for example. (examine)", ["examined"], "bị động", "can be + V3: examined."],
+      ["A knowledge of ___ anatomy is important because physiological and disease processes occur at the cellular level. (microscope)", ["microscopic"], "tính từ", "Tính từ đứng trước danh từ anatomy: microscopic (vi thể)."],
+      ["Tissues are groups of cells and the materials ___ them that work together to perform a particular function. (surround)", ["surrounding"], "V-ing", "Rút gọn mệnh đề quan hệ chủ động: surrounding."],
+      ["___ tissue covers the body surface and lines its cavities. (epithelial)", ["epithelial"], "tính từ", "Epithelial tissue: mô biểu mô. Từ giữ nguyên, chỉ viết hoa đầu câu."],
+      ["One phase of metabolism is catabolism, the breakdown of complex chemical substances into ___ components. (simple)", ["simpler"], "so sánh hơn", "Có ý so sánh với complex: simpler."],
+      ["___ is the development of a cell from an unspecialized to a specialized state. (different)", ["differentiation"], "danh từ", "Differentiation: sự biệt hóa."],
+      ["Homeostasis is the condition of equilibrium in the body's internal environment due to the constant interaction of the body's many ___ processes. (regulate)", ["regulatory"], "tính từ", "regulatory processes: các quá trình điều hòa."],
+      ["Nerve impulses typically cause rapid changes, but hormones usually work ___. (slow)", ["more slowly", "slowly"], "trạng từ", "Bổ nghĩa cho động từ work, so sánh với rapid: more slowly."],
+      ["Many diseases are the result of years of poor health ___ that interfere with the body's natural drive to maintain homeostasis. (behave)", ["behaviors", "behaviours"], "danh từ số nhiều", "health behaviors: hành vi sức khỏe."]
+    ]},
+    { id: "u1i", title: "Reading: parts of a cell", vi: "Cuốn xanh – nối bộ phận tế bào với mô tả", type: "match", pairs: [
+      ["Lysosomes", "These destroy old, damaged organelles and any dangerous substances which get into the cell."],
+      ["Cell membrane", "This protects the cell and holds it together. It also controls the way substances pass into and out of the cell."],
+      ["Cytoplasm", "This is mostly made of water with thin strands of protein running through it."],
+      ["Golgi complex", "This stores proteins made by the ribosomes. It may also prepare the proteins for different uses."],
+      ["Cytoskeleton", "This is made of tiny tubes and threads that help to give the cell its shape."],
+      ["Endoplasmic reticulum", "This transports proteins made by ribosomes to other parts of the cell."],
+      ["Cilia", "These finger-like shapes help the cell to move things like food particles towards it."],
+      ["Nucleus", "This controls everything that happens in the cell, using chemical signals. It also contains the instructions for making new cells."],
+      ["Mitochondria", "These turn food particles and oxygen into energy, so that the cell can keep working."],
+      ["Ribosomes", "These are organelles that make new proteins."]
+    ]}
+  ],
+  writing: [
+    { id: "u1w1", kind: "Trả lời câu hỏi", title: "Molecules and cells – answer the questions", src: "Cuốn xanh – Chapter 1, Task 1",
+      prompt: "Answer the questions in full sentences:\n1. Give some examples of molecules found in the body.\n2. What do all cells have?\n3. What are proteins made up of?\n4. What is the function of nerve cells?\n5. Which cells are some of the largest in the body?",
+      min: 50, max: 120, terms: ["molecules", "nucleus", "organelles", "amino acids", "nerve cells", "egg cells"],
+      model: "1. Fat, sugar, water, carbon dioxide and oxygen are examples of molecules found in the body.\n2. All cells have a central control unit, or nucleus, and a variety of small parts called organelles.\n3. Proteins are made up of simpler chemicals called amino acids.\n4. Nerve cells carry messages around the brain to other parts of the body.\n5. Women's egg cells are some of the largest human cells; they are just big enough to be seen with the naked eye." },
+    { id: "u1w2", kind: "Định nghĩa thuật ngữ", title: "Define the specialized terms", src: "Cuốn xanh – Chapter 1, Task 3",
+      prompt: "Without looking at the definitions, write one sentence to define each term:\n1. Cell membrane\n2. Nucleus\n3. Ribosomes\n4. Cytoplasm\n5. Cilia",
+      min: 40, max: 120, terms: ["cell membrane", "nucleus", "ribosomes", "cytoplasm", "cilia", "protects", "controls", "proteins"],
+      model: "1. The cell membrane protects the cell, holds it together and controls the way substances pass into and out of the cell.\n2. The nucleus controls everything that happens in the cell using chemical signals and contains the instructions for making new cells.\n3. Ribosomes are organelles that make new proteins.\n4. Cytoplasm is mostly made of water with thin strands of protein running through it.\n5. Cilia are finger-like shapes that help the cell to move things like food particles towards it." },
+    { id: "u1w3", kind: "Viết tóm tắt", title: "Summary: the building blocks of the body", src: "Dựa trên bài đọc Chapter 1",
+      prompt: "Write a summary (80–120 words) of the reading 'Molecules and cells'. Explain the five building blocks of the body, what all cells have in common, and how cells make proteins.",
+      min: 80, max: 120, terms: ["molecules", "cells", "tissues", "organs", "organ systems", "nucleus", "organelles", "proteins", "amino acids"],
+      model: "The human body is built from five basic building blocks: molecules, cells, tissues, organs and organ systems. Molecules such as fat, sugar, water and oxygen form cells, cells form tissues, tissues form organs and organs form organ systems. Although body cells can look very different, most of them have the same parts: a central control unit called the nucleus and small parts called organelles. Cells produce proteins, which are made up of simpler chemicals called amino acids; by combining amino acids in different ways, cells can make thousands of different proteins. The body contains over 200 kinds of cells, each performing a different task." }
+  ]
+},
+{
+  id: "u2",
+  title: "The integumentary system",
+  vi: "Hệ da (hệ vỏ bọc)",
+  src: "Cuốn hồng – Unit 2 · Cuốn xanh – Chapter 2",
+  color: "#b45309",
+  vocab: [
+    ["dermat/o, derm/o", "skin", "da"],
+    ["trich/o, pil/o", "hair", "lông, tóc"],
+    ["urtic/o", "rash", "mày đay, phát ban"],
+    ["seb/o", "sebum, sebaceous gland", "bã nhờn, tuyến bã"],
+    ["kerat/o", "keratin, horny layer", "chất sừng"],
+    ["hidr/o", "sweat, perspiration", "mồ hôi"],
+    ["onych/o", "nail", "móng"],
+    ["rhytid/o", "wrinkle", "nếp nhăn"],
+    ["xer/o", "dry", "khô"],
+    ["melan/o", "dark, black", "đen, sắc tố"],
+    ["myc/o", "fungus", "nấm"],
+    ["py/o", "pus", "mủ"],
+    ["rhin/o", "nose", "mũi"],
+    ["-malacia", "softening", "nhuyễn, mềm"],
+    ["-oma", "tumor", "u, khối u"],
+    ["-osis", "abnormal condition", "tình trạng bất thường"],
+    ["-derma", "skin", "da"],
+    ["integument", "the skin; outer covering of the body", "da, lớp vỏ bọc"],
+    ["epidermis", "the thin, outermost layer of the skin", "biểu bì"],
+    ["dermis", "the middle layer of the skin", "trung bì"],
+    ["hypodermis", "the fat layer under the skin", "hạ bì"],
+    ["sudoriferous gland", "a gland that produces sweat", "tuyến mồ hôi"],
+    ["sebaceous gland", "a gland that secretes oil (sebum)", "tuyến bã nhờn"],
+    ["hair follicle", "the root (pocket) of each hair", "nang lông"],
+    ["melanocyte", "cell that produces melanin", "tế bào hắc tố"],
+    ["xeroderma", "excessive dry skin", "khô da"],
+    ["dermatoma", "a tumor of the skin", "u da"],
+    ["onychoplasty", "surgical repair of a nail", "tạo hình móng"],
+    ["pruritus", "itching", "ngứa"],
+    ["onychomalacia", "abnormal softening of the nails", "nhuyễn móng"],
+    ["hypohidrosis", "diminished flow of perspiration", "giảm tiết mồ hôi"],
+    ["rhinoplasty", "surgery to change the shape or size of the nose", "phẫu thuật tạo hình mũi"],
+    ["onychoma", "a tumor arising from the nail bed", "u móng"],
+    ["onychectomy", "surgical removal of a nail", "cắt bỏ móng"],
+    ["anonychia", "absence of finger or toenails", "không có móng"],
+    ["dermatopathy", "any disease of the skin", "bệnh da"],
+    ["mycosis", "any disease caused by a fungus", "bệnh nấm"],
+    ["ecchymosis", "a bruise", "vết bầm"],
+    ["alopecia", "baldness", "hói, rụng tóc"],
+    ["comedones", "blackheads", "mụn đầu đen"],
+    ["decubitus ulcer", "bedsore", "loét tì đè"],
+    ["exanthema", "rash", "ban, phát ban"],
+    ["nevi", "moles", "nốt ruồi"],
+    ["seborrheic dermatitis", "dandruff", "viêm da tiết bã (gàu)"],
+    ["urticaria", "hives", "mày đay"],
+    ["verrucae", "warts", "mụn cóc"],
+    ["vesicles", "blisters", "mụn nước"],
+    ["cicatrix", "scar", "sẹo"],
+    ["callus", "hard, thickened area of skin", "chai da"],
+    ["albinism", "lack of melanin in skin, eyes and hair", "bệnh bạch tạng"],
+    ["vitiligo", "light spots due to loss of melanocytes", "bạch biến"],
+    ["metastasize", "to spread to the rest of the body", "di căn"]
+  ],
+  build: [
+    ["onychomalacia", ["onych/o", "-malacia"], "abnormal softening of the nails", "nhuyễn móng"],
+    ["hypohidrosis", ["hypo-", "hidr/o", "-osis"], "diminished flow of perspiration", "giảm tiết mồ hôi"],
+    ["rhinoplasty", ["rhin/o", "-plasty"], "surgery to change the shape or size of the nose", "tạo hình mũi"],
+    ["onychoma", ["onych/o", "-oma"], "a tumor arising from the nail bed", "u móng"],
+    ["onychectomy", ["onych/o", "-ectomy"], "surgical removal of a nail", "cắt bỏ móng"],
+    ["anonychia", ["an-", "onych/o", "-ia"], "absence of finger or toenails", "không có móng"],
+    ["dermatopathy", ["dermat/o", "-pathy"], "any disease of the skin", "bệnh da"],
+    ["mycosis", ["myc/o", "-osis"], "any disease caused by a fungus", "bệnh nấm"],
+    ["xeroderma", ["xer/o", "-derma"], "excessive dry skin", "khô da"],
+    ["melanoderma", ["melan/o", "-derma"], "abnormal darkening of the skin", "sạm da"],
+    ["pyoderma", ["py/o", "-derma"], "skin infection with pus", "viêm da mủ"],
+    ["rhytidectomy", ["rhytid/o", "-ectomy"], "surgical removal of wrinkles (face-lift)", "căng da mặt"],
+    ["onychoplasty", ["onych/o", "-plasty"], "surgical repair of a nail", "tạo hình móng"],
+    ["trichology", ["trich/o", "-ology"], "the study of hair", "khoa học về tóc"],
+    ["dermatoma", ["dermat/o", "-oma"], "a tumor of the skin", "u da"],
+    ["dermatitis", ["dermat/o", "-itis"], "inflammation of the skin", "viêm da"]
+  ],
+  reading: {
+    title: "The skin / integument",
+    src: "Cuốn xanh – Chapter 2, Section 1",
+    text: [
+      "Integument is the word used within the medical profession for skin. The integument is the outer covering of the body, which holds all of the parts of the body inside and prevents unwanted things from entering the body from outside.",
+      "The integument has three layers or regions. The epidermis is the top layer, the dermis is the middle layer and the hypodermis (fat) is the lowermost layer. The integumentary system also contains accessory structures such as blood vessels, nerves, nails, hair, oil glands and sweat glands.",
+      "The integument is the body's largest organ. If an average adult's skin was spread out, it would cover an area of about 1.8 m². It would also be heavy as skin makes up eight to ten percent of a person's whole body weight."
+    ]
+  },
+  ex: [
+    { id: "u2a", title: "I. Word parts and meanings", vi: "Nối gốc từ với nghĩa", type: "match", pairs: [
+      ["hair", "trich/o, pil/o"], ["rash", "urtic/o"], ["sebum, sebaceous gland", "seb/o"], ["keratin, horny layer of", "kerat/o"],
+      ["sweat, perspiration", "hidr/o"], ["nail", "onych/o"], ["wrinkle", "rhytid/o"], ["dry", "xer/o"], ["skin", "dermat/o"], ["dark, black", "melan/o"]
+    ]},
+    { id: "u2b", title: "II. True or False", vi: "Đúng hay sai?", type: "tf", items: [
+      ["Dermatitis is an inflammation of the skin.", true, "dermat/o (da) + -itis (viêm)."],
+      ["Excessive dry skin is known as xeroderma.", true, "xer/o (khô) + -derma (da)."],
+      ["A sudoriferous gland produces sweat.", true, "Sudoriferous gland = tuyến mồ hôi."],
+      ["Dermatoma is a fungus infection of the skin.", false, "-oma = khối u. Dermatoma là u da; bệnh nấm da là dermatomycosis."],
+      ["Onychoplasty is the study of the nail.", false, "-plasty = tạo hình. Onychoplasty là phẫu thuật tạo hình móng."]
+    ]},
+    { id: "u2c", title: "III. Select the correct answer", vi: "Chọn đáp án đúng", type: "mcq", items: [
+      ["___, which is commonly known as itching, is associated with most forms of dermatitis.", ["Pruritus", "Warts", "Verrucae", "Macule"], 0, "Pruritus = ngứa."],
+      ["Abnormal softening of the nails is known as ___.", ["onychomycosis", "onychectomy", "onychoplasty", "onychomalacia"], 3, "onych/o (móng) + -malacia (nhuyễn)."],
+      ["An abnormal condition resulting in the diminished flow of perspiration is known as ___.", ["hypohidrosis", "trichology", "scabies", "psoriasis"], 0, "hypo- (giảm) + hidr/o (mồ hôi) + -osis."],
+      ["The plastic surgery procedure to change the shape or size of the nose is a/an ___.", ["rhinitis", "rhinoplasty", "rhytidectomy", "rhinology"], 1, "rhin/o (mũi) + -plasty (tạo hình)."],
+      ["A tumor arising from the nail bed is known as ___.", ["albinism", "onychoma", "onychectomy", "trichology"], 1, "onych/o + -oma (khối u)."],
+      ["The surgical removal of a finger or toenail is a/an ___.", ["alopecia", "onychomycosis", "onychectomy", "albinism"], 2, "-ectomy = cắt bỏ."],
+      ["The term meaning pertaining to the absence of finger or toenails is ___.", ["anonychia", "psoriasis", "alopecia", "trichology"], 0, "an- (không) + onych/o + -ia."],
+      ["The term meaning any disease of the skin is ___.", ["onychectomy", "hypohidrosis", "rhytidectomy", "dermatopathy"], 3, "dermat/o + -pathy (bệnh)."],
+      ["Any disease caused by a fungus is ___.", ["mycosis", "abscess", "vitiligo", "alopecia"], 0, "myc/o (nấm) + -osis."],
+      ["A/An ___ is commonly known as a bruise.", ["scar", "cicatrix", "birthmark", "ecchymosis"], 3, "Ecchymosis = vết bầm; cicatrix = sẹo."]
+    ]},
+    { id: "u2d", title: "IV. Create the terms", vi: "Tạo thuật ngữ từ: an-, hypo- / dermat/o hidr/o melan/o myc/o onych/o py/o rhin/o / -ia -ectomy -itis -malacia -oma -derma -osis -pathy -plasty", type: "fill", items: [
+      ["Abnormal softening of the nails is known as ___.", ["onychomalacia"], "onych/o + ...", "onych/o + -malacia"],
+      ["An abnormal condition resulting in the diminished flow of perspiration is known as ___.", ["hypohidrosis"], "hypo- + ...", "hypo- + hidr/o + -osis"],
+      ["The plastic surgery procedure to change the shape or size of the nose is a/an ___.", ["rhinoplasty"], "rhin/o + ...", "rhin/o + -plasty"],
+      ["A tumor arising from the nail bed is known as ___.", ["onychoma"], "onych/o + ...", "onych/o + -oma"],
+      ["The term meaning any disease marked by abnormal pigmentation of the skin is ___.", ["melanopathy", "melanosis", "melanodermatopathy"], "melan/o + ...", "melan/o + -pathy (bệnh do sắc tố bất thường).", true],
+      ["The surgical removal of a finger or toenail is a/an ___.", ["onychectomy"], "onych/o + ...", "onych/o + -ectomy"],
+      ["The term meaning pertaining to the absence of finger or toenails is ___.", ["anonychia"], "an- + ...", "an- + onych/o + -ia"],
+      ["The term meaning any disease of the skin is ___.", ["dermatopathy"], "dermat/o + ...", "dermat/o + -pathy"],
+      ["Any disease caused by a fungus is ___.", ["mycosis"], "myc/o + ...", "myc/o + -osis"],
+      ["An excess of melanin present in an area of inflammation of the skin is known as ___.", ["melanoderma"], "melan/o + ...", "melan/o + -derma", true]
+    ]},
+    { id: "u2e", title: "V. Medical terms and common meanings", vi: "Nối thuật ngữ y khoa với tên thông thường", type: "match", pairs: [
+      ["Alopecia", "Baldness"], ["Comedones", "Blackheads"], ["Decubitus ulcer", "Bedsore"], ["Ecchymosis", "\"Black-and-blue\" mark"],
+      ["Exanthema", "Rash"], ["Nevi", "Moles"], ["Pruritus", "Itching"], ["Seborrheic dermatitis", "Dandruff"],
+      ["Urticaria", "Hives"], ["Verrucae", "Warts"], ["Vesicles", "Blisters"], ["Cicatrix", "Scar"]
+    ]},
+    { id: "u2f", title: "B-I. Practice in medical context", vi: "Chọn từ phù hợp nhất để hoàn thành câu", type: "mcq", items: [
+      ["If a particular area of the skin is constantly rubbed against a hard object, like a shoe or garden tool, it can cause that area of the epidermis to thicken over time and become hard. This is called a ___.", ["callus", "blister", "burn", "bruise"], 0, "Callus = chai da."],
+      ["___ fibers act like a net to hold connective tissue together.", ["Elastin", "Collagen", "Reticular", "Keratin"], 2, "Reticular (dạng lưới) fibers tạo mạng giữ mô liên kết."],
+      ["___ fibers give the skin strength, make it flexible, and hold water to moisturize the skin.", ["Elastin", "Collagen", "Reticular", "Keratin"], 1, "Collagen giúp da chắc, dẻo và giữ nước."],
+      ["The tips of nerves that come closest to the surface of the skin are called ___.", ["blood pressure", "nutrients", "sensory organs", "sensory receptors"], 3, "Sensory receptors = thụ thể cảm giác."],
+      ["Hair begins its growth in the dermis inside little pockets called ___.", ["flakes", "follicles", "pimples", "mycosis"], 1, "Follicles = nang lông."],
+      ["When the body temperature rises, sensory receptors that measure temperature send messages to a part of the brain called the ___.", ["thalamus", "brainstem", "hypothalamus", "pons"], 2, "Vùng dưới đồi (hypothalamus) điều hòa thân nhiệt."],
+      ["The ___ caused by a fungus can be very difficult to cure because it is hard to get the medication to the place where the fungus is growing underneath the nails.", ["damage", "fracture", "injury", "infection"], 3, "Nấm gây nhiễm trùng (infection)."],
+      ["The ___ have the job of excreting waste molecules.", ["hair follicles", "sweat glands", "sebaceous glands", "nails"], 1, "Tuyến mồ hôi bài tiết chất thải."],
+      ["The skin stays soft and moist because of ___.", ["the secretion of the sweat glands", "keratin in the epidermis", "the secretions of the sebaceous glands", "melanin in the epidermis"], 2, "Bã nhờn (sebum) giữ da mềm ẩm."],
+      ["Pores are most plentiful on the palms, soles, forehead, and ___.", ["axillae", "albinism", "armpits", "Both A and C"], 3, "Axillae = armpits (nách), nên chọn cả hai."]
+    ]},
+    { id: "u2g", title: "B-II. Synonyms", vi: "Chọn từ đồng nghĩa với phần gạch chân", type: "mcq", items: [
+      ["The <u>epi</u>dermis is the outer region of the integument.", ["under", "behind", "within", "upon"], 3, "epi- = upon (trên)."],
+      ["The integument has three layers, or regions: epi<u>dermis</u>, dermis, and hypodermis.", ["skin", "tissue", "cell", "gland"], 0, "dermis = da."],
+      ["Skin cancer occurs when something causes the cells in the skin to <u>multiply</u> too fast.", ["increase too much in number", "develop at an incredible speed", "put on weight", "change its shape"], 0, "multiply = tăng số lượng."],
+      ["Some people whose ancestors came from colder regions have more <u>fat</u> than people whose ancestors came from tropical regions.", ["fiber", "adipose", "epithelium", "muscle"], 1, "adipose = mỡ."],
+      ["The integument has several important <u>accessory</u> structures within its layers.", ["extra", "helpless", "abundant", "unnecessary"], 0, "accessory = phụ, bổ sung."],
+      ["Accessory structures can be <u>located</u> in one or more regions of the skin.", ["situated", "surrounded", "protected", "insulated"], 0, "located = situated (nằm ở)."],
+      ["<u>Sebaceous</u> glands secrete an oily substance which is called sebum.", ["Sweat", "Oil", "Pituitary", "Sudoriferous"], 1, "sebaceous gland = oil gland."],
+      ["A mild fever is actually a good thing because it helps the body <u>get rid of</u> harmful bacteria and viruses.", ["remove", "eliminate", "take away", "All are correct."], 3, "Cả ba đều mang nghĩa loại bỏ."],
+      ["Acne which is an active inflammation of the sebaceous glands <u>results in</u> pimples on the skin.", ["leads to", "causes", "breaks out", "Both A and B"], 3, "results in = leads to = causes."],
+      ["If skin cancer is detected early, it can be treated. If not, it can <u>spread to the rest of the body</u> and may cause death.", ["be untreated", "detect", "metastasize", "exchange"], 2, "metastasize = di căn."]
+    ]},
+    { id: "u2h", title: "B-III. Find the error", vi: "Chọn phần gạch chân bị sai", type: "err", items: [
+      ["Skin cancer is the most {A:common} type of human cancer and {B:their} rate has been increasing in recent years, mainly {C:because of} the {D:mutation-causing} effects of the ultraviolet rays in sunlight.", 1, "its", "Skin cancer là số ít → its rate."],
+      ["In the {A:basal} layer of the epidermis, {B:specialized} epithelial cells called melanocytes {C:produces} a dark pigment {D:called} melanin.", 2, "produce", "Chủ ngữ cells số nhiều → produce."],
+      ["An {A:absent} of pigment in the skin, eyes, and hair is most likely {B:due to} an inherited inability to produce melanin. This lack of melanin results {C:in} the condition {D:known as} albinism.", 0, "absence", "Sau mạo từ an cần danh từ: absence."],
+      ["Two important glands {A:are} located in the dermis {B:produce} secretions: the {C:sudoriferous} glands produce sweat, and the {D:sebaceous} glands produce oil.", 0, "(bỏ are) located", "Rút gọn mệnh đề: glands located in the dermis produce...", true],
+      ["The {A:loss} of sebum, {B:which} lubricates the skin, may be one of the reasons {C:for} the formation of wrinkles that {D:accompanies} old age.", 3, "accompany", "that thay cho wrinkles (số nhiều) → accompany.", true],
+      ["{A:Cancer} treatment {B:including} surgery, chemotherapy, {C:immunotherapy}, and {D:radiation} therapy.", 1, "includes", "Câu thiếu động từ chính → includes."],
+      ["Immunotherapy, also {A:called} biotherapy, is a {B:recently} treatment approach {C:that} stimulates the body's own immune defenses {D:to} fight tumor cells.", 1, "recent", "Trước danh từ cần tính từ: recent."],
+      ["When {A:combine} with surgery, chemotherapy, or radiation, {B:immunotherapy} may be most {C:effective} in {D:early} cancer stages.", 0, "combined", "When (it is) combined with..."],
+      ["Vitiligo is an abnormality of skin pigmentation {A:due to} a loss of melanocytes, {B:characterized} by light spots {C:surround} by areas of normally {D:pigmented} skin.", 2, "surrounded", "Bị động: spots surrounded by..."],
+      ["{A:Avoid} fungal infections, {B:it} is very important {C:to use} very clean tools when {D:doing} a manicure and to keep nails clean.", 0, "To avoid", "Chỉ mục đích: To avoid ..."]
+    ]},
+    { id: "u2i", title: "B-IV. Word forms", vi: "Điền dạng đúng của từ trong ngoặc", type: "fill", items: [
+      ["The skin, also known as the cutaneous membrane, covers the external surface of the body and is the ___ organ of the body in weight. (large)", ["largest"], "so sánh nhất", "the largest organ."],
+      ["The combination of collagen and elastic fibers in the reticular region provides the skin with ___, extensibility, and elasticity. (strong)", ["strength"], "danh từ", "Danh từ song song với extensibility, elasticity."],
+      ["Melanocytes secrete a variety of signaling molecules in ___ to ultraviolet radiation. (respond)", ["response"], "in ___ to", "in response to: để đáp ứng với."],
+      ["Three ___ which contribute to skin colour are melanin, carotene, and hemoglobin. (pigmentation)", ["pigments"], "danh từ số nhiều", "Three pigments."],
+      ["Because fat is a poor conductor of heat, it helps prevent heat ___ from the body. (lose)", ["loss"], "danh từ", "heat loss: sự mất nhiệt."],
+      ["The hypodermis ___ markedly with weight gain. (thick)", ["thickens"], "động từ", "Chủ ngữ số ít → thickens."],
+      ["The hair, a ___ strand made of dead cells filled with hard keratin, is present on most skin surfaces. (flexibility)", ["flexible"], "tính từ", "a flexible strand."],
+      ["The secretion of ___ is stimulated by hormones, especially androgens. (sebaceous)", ["sebum"], "danh từ", "Chất được tiết ra: sebum."],
+      ["Most of the nail body appears pink because of blood flowing through the capillaries in the ___ dermis. (underlie)", ["underlying"], "tính từ", "underlying dermis: lớp trung bì bên dưới."],
+      ["The skin contributes to thermoregulation, the ___ regulation of body temperature, in two ways. (homeostasis)", ["homeostatic"], "tính từ", "homeostatic regulation."]
+    ]},
+    { id: "u2j", title: "Reading: structures of the skin", vi: "Cuốn xanh – nối từ với mô tả", type: "match", pairs: [
+      ["Sweat glands", "These are structures deep within the skin that produce water containing dissolved substances such as salt."],
+      ["Epidermis", "This is the thin, outermost layer of the skin."],
+      ["Hair follicle", "This is the root of each hair."],
+      ["Hair", "This is a threadlike structure of dead cells."],
+      ["Nerve ending", "This is the final part of a nerve."],
+      ["Dermis", "This is the middle layer of the skin."],
+      ["Hypodermis", "This is the fat layer under the skin."],
+      ["Blood vessels", "These are tube-like structures that maintain a continuous flow of blood throughout the body."],
+      ["Sweat pores", "These are tiny openings on the surface of the skin."]
+    ]}
+  ],
+  writing: [
+    { id: "u2w1", kind: "Trả lời câu hỏi", title: "The skin – answer the questions", src: "Cuốn xanh – Chapter 2, Task 1",
+      prompt: "Answer the questions in full sentences:\n1. What is the integument?\n2. Name two of its general functions.\n3. What do the following words mean: epidermis, dermis and hypodermis?\n4. What accessory structures does the integumentary system contain?\n5. Describe the size and weight of the skin of an average adult.",
+      min: 60, max: 140, terms: ["integument", "epidermis", "dermis", "hypodermis", "accessory structures", "largest organ"],
+      model: "1. The integument is the word used in the medical profession for skin; it is the outer covering of the body.\n2. It holds all of the parts of the body inside and prevents unwanted things from entering the body from outside.\n3. The epidermis is the top layer of the skin, the dermis is the middle layer and the hypodermis (fat) is the lowermost layer.\n4. It contains accessory structures such as blood vessels, nerves, nails, hair, oil glands and sweat glands.\n5. The skin is the body's largest organ: spread out, an adult's skin would cover about 1.8 m², and it makes up eight to ten percent of a person's body weight." },
+    { id: "u2w2", kind: "Định nghĩa thuật ngữ", title: "Define skin terms", src: "Dựa trên Unit 2 cuốn hồng",
+      prompt: "Write one sentence to define each term, using the word parts you have learnt:\n1. Onychomalacia\n2. Hypohidrosis\n3. Xeroderma\n4. Mycosis\n5. Rhinoplasty",
+      min: 40, max: 120, terms: ["softening", "nails", "perspiration", "dry", "fungus", "nose"],
+      model: "1. Onychomalacia is the abnormal softening of the nails.\n2. Hypohidrosis is an abnormal condition resulting in the diminished flow of perspiration.\n3. Xeroderma is excessive dryness of the skin.\n4. Mycosis is any disease caused by a fungus.\n5. Rhinoplasty is a plastic surgery procedure to change the shape or size of the nose." },
+    { id: "u2w3", kind: "Viết tóm tắt", title: "Summary: the integumentary system", src: "Dựa trên bài đọc Chapter 2",
+      prompt: "Write a paragraph (80–120 words) describing the integumentary system: its layers, its accessory structures and at least two of its functions (protection, temperature regulation, keeping the skin soft and moist…).",
+      min: 80, max: 120, terms: ["integument", "epidermis", "dermis", "hypodermis", "sweat glands", "sebaceous glands", "hair follicles", "melanin", "largest organ"],
+      model: "The integumentary system consists of the skin and its accessory structures. The skin, or integument, is the body's largest organ and has three layers: the thin outer epidermis, the middle dermis and the fatty hypodermis. Within these layers are accessory structures such as hair follicles, nails, nerves, blood vessels, sweat glands and sebaceous glands. The skin protects the body by holding its parts inside and preventing harmful things from entering. It also helps to regulate body temperature by releasing sweat and adjusting blood flow in the dermis. Sebum from the sebaceous glands keeps the skin soft and moist, while melanocytes produce melanin, which gives the skin its colour." }
+  ]
+},
+{
+  id: "u3",
+  title: "The skeletal system",
+  vi: "Hệ xương",
+  src: "Cuốn hồng – Unit 3 · Cuốn xanh – Chapter 3",
+  color: "#4338ca",
+  vocab: [
+    ["oss/e, oss/i, oste/o, ost/o", "bone", "xương"],
+    ["chondr/o", "cartilage", "sụn"],
+    ["myel/o", "bone marrow; spinal cord", "tủy xương; tủy sống"],
+    ["arthr/o", "joint", "khớp"],
+    ["cost/o", "rib", "xương sườn"],
+    ["synovi/o, synov/o", "synovial membrane, synovial fluid", "màng hoạt dịch, hoạt dịch"],
+    ["crani/o", "skull", "hộp sọ"],
+    ["burs/o", "bursa", "túi hoạt dịch"],
+    ["-necrosis", "tissue death", "hoại tử"],
+    ["-sclerosis", "abnormal hardening", "xơ cứng"],
+    ["-stenosis", "narrowing", "hẹp"],
+    ["-penia", "deficiency", "giảm, thiếu"],
+    ["-desis", "binding, fusion", "làm dính, cứng khớp"],
+    ["podiatrist", "specialist in disorders of the feet", "bác sĩ chuyên khoa bàn chân"],
+    ["osteonecrosis", "death of bone tissue", "hoại tử xương"],
+    ["osteomalacia", "abnormal softening of bones in adults", "nhuyễn xương"],
+    ["rickets", "defective bone growth in children", "còi xương"],
+    ["arthrodesis", "surgical fusion of two bones to stiffen a joint", "làm cứng khớp"],
+    ["arthrolysis", "surgical loosening of an ankylosed joint", "giải phóng khớp"],
+    ["bursectomy", "surgical removal of a bursa", "cắt bỏ túi hoạt dịch"],
+    ["osteochondroma", "benign bony projection covered with cartilage", "u xương sụn"],
+    ["costectomy", "surgical removal of a rib", "cắt bỏ xương sườn"],
+    ["lordosis", "abnormal forward curvature of the lumbar spine", "ưỡn cột sống"],
+    ["kyphosis", "abnormal outward curvature of the upper spine", "gù cột sống"],
+    ["scoliosis", "abnormal sideways curvature of the spine", "vẹo cột sống"],
+    ["arthrostenosis", "narrowing of a joint", "hẹp khớp"],
+    ["osteopenia", "deficiency of bone tissue", "thiếu xương"],
+    ["chondropathy", "any disease of cartilage", "bệnh sụn"],
+    ["costotomy", "surgical incision of a rib", "mở xương sườn"],
+    ["osteosclerosis", "abnormal hardening of bone", "xơ cứng xương"],
+    ["polyarthritis", "inflammation of more than one joint", "viêm đa khớp"],
+    ["craniomalacia", "abnormal softening of the skull", "nhuyễn sọ"],
+    ["mandible", "lower jaw bone", "xương hàm dưới"],
+    ["maxilla", "upper jaw bone", "xương hàm trên"],
+    ["humerus", "upper arm bone", "xương cánh tay"],
+    ["radius", "forearm bone (thumb side)", "xương quay"],
+    ["ulna", "forearm bone (little finger side)", "xương trụ"],
+    ["femur", "thigh bone", "xương đùi"],
+    ["tibia", "shin bone", "xương chày"],
+    ["fibula", "slender lower leg bone", "xương mác"],
+    ["patella", "kneecap", "xương bánh chè"],
+    ["clavicle", "collarbone", "xương đòn"],
+    ["scapula", "shoulder blade", "xương bả vai"],
+    ["sternum", "breastbone", "xương ức"],
+    ["costae", "ribs", "xương sườn"],
+    ["carpals", "bones of the wrist", "xương cổ tay"],
+    ["metacarpals", "main long bones of the hand", "xương bàn tay"],
+    ["tarsals", "bones of the ankle", "xương cổ chân"],
+    ["metatarsals", "long bones of the foot", "xương bàn chân"],
+    ["phalanges", "bones of fingers and toes", "xương đốt ngón"],
+    ["zygomatic bone", "cheekbone", "xương gò má"],
+    ["fracture", "a break in a bone", "gãy xương"],
+    ["dislocation", "bone moved out of its normal position in a joint", "trật khớp"],
+    ["periosteum", "membrane covering the outer surface of bone", "màng xương"],
+    ["calcitonin", "thyroid hormone that lowers blood calcium", "calcitonin"]
+  ],
+  build: [
+    ["osteosclerosis", ["oste/o", "-sclerosis"], "abnormal hardening of bone", "xơ cứng xương"],
+    ["costectomy", ["cost/o", "-ectomy"], "surgical removal of a rib", "cắt bỏ xương sườn"],
+    ["chondropathy", ["chondr/o", "-pathy"], "any disease of cartilage", "bệnh sụn"],
+    ["arthrotomy", ["arthr/o", "-otomy"], "surgical incision into a joint", "mở khớp"],
+    ["chondritis", ["chondr/o", "-itis"], "inflammation of cartilage", "viêm sụn"],
+    ["arthrectomy", ["arthr/o", "-ectomy"], "surgical removal of a joint", "cắt bỏ khớp"],
+    ["polyarthritis", ["poly-", "arthr/o", "-itis"], "inflammation of more than one joint", "viêm đa khớp"],
+    ["osteoarthropathy", ["oste/o", "arthr/o", "-pathy"], "any disease involving the bones and joints", "bệnh xương khớp"],
+    ["costotomy", ["cost/o", "-otomy"], "surgical incision of a rib", "mở xương sườn"],
+    ["craniomalacia", ["crani/o", "-malacia"], "abnormal softening of the skull", "nhuyễn sọ"],
+    ["osteomalacia", ["oste/o", "-malacia"], "abnormal softening of bones", "nhuyễn xương"],
+    ["osteonecrosis", ["oste/o", "-necrosis"], "death of bone tissue", "hoại tử xương"],
+    ["osteopenia", ["oste/o", "-penia"], "deficiency of bone tissue", "thiếu xương"],
+    ["arthrostenosis", ["arthr/o", "-stenosis"], "narrowing of a joint", "hẹp khớp"],
+    ["arthrodesis", ["arthr/o", "-desis"], "surgical fusion of a joint", "làm cứng khớp"],
+    ["osteochondroma", ["oste/o", "chondr/o", "-oma"], "bony tumor covered with cartilage", "u xương sụn"],
+    ["bursectomy", ["burs/o", "-ectomy"], "surgical removal of a bursa", "cắt túi hoạt dịch"]
+  ],
+  reading: {
+    title: "The skeleton",
+    src: "Cuốn xanh – Chapter 3, Section 1",
+    text: [
+      "The skeleton is constructed of bones, which are important in five ways. Firstly, bones are the main support for the body and give it shape. Without bones, the body would lie flat, like a pool of liquid. For example, the bones that form the spine allow a person to sit up straight. The leg bones support the weight of the body so that standing up is possible.",
+      "Another function of the skeleton is movement. Muscles are attached to bones and when muscles move, so do bones. Thirdly, bones protect the organs beneath them. The ribs provide protection for the lungs and heart and the skull protects the brain. Bone is also a storage place for calcium and fat. Finally, bones are the location where blood cells are made."
+    ]
+  },
+  ex: [
+    { id: "u3a", title: "I. Word parts and meanings", vi: "Nối gốc từ với nghĩa", type: "match", pairs: [
+      ["bone", "oss/e, oss/i, oste/o, ost/o"], ["tissue death", "-necrosis"], ["cartilage", "chondr/o"], ["bone marrow; spinal cord", "myel/o"],
+      ["joints", "arthr/o"], ["rib", "cost/o"], ["synovial membrane, synovial fluid", "synovi/o, synov/o"], ["abnormal hardening", "-sclerosis"],
+      ["narrowing", "-stenosis"], ["deficiency", "-penia"]
+    ]},
+    { id: "u3b", title: "II. True or False", vi: "Đúng hay sai?", type: "tf", items: [
+      ["A podiatrist specializes in diagnosing and treating disorders of the feet.", true, "pod/o = bàn chân."],
+      ["The death of bone tissue due to a lack of sufficient blood supply is known as osteomalacia.", false, "Hoại tử xương là osteonecrosis; osteomalacia là nhuyễn xương."],
+      ["The term arthritis describes the surgical loosening of an ankylosed joint.", false, "Đó là arthrolysis; arthritis là viêm khớp."],
+      ["The condition in children that is characterized by defective bone growth is known as rickets.", true, "Rickets = còi xương."],
+      ["Arthrodesis is the surgical fusion of two bones to stiffen a joint.", true, "-desis = làm dính, cố định."]
+    ]},
+    { id: "u3c", title: "III. Select the correct answer", vi: "Chọn đáp án đúng", type: "mcq", items: [
+      ["A bursectomy is the surgical removal of a ___.", ["bone marrow", "joint", "bursa", "periosteum"], 2, "burs/o + -ectomy."],
+      ["An osteochondroma is a benign bony projection covered with ___.", ["bone", "rib", "joint", "cartilage"], 3, "chondr/o = sụn."],
+      ["Osteomalacia, also known as adult rickets, is abnormal ___ of bones in adults.", ["hardening", "softening", "narrowing", "enlarging"], 1, "-malacia = nhuyễn, mềm."],
+      ["The surgical removal of a rib or ribs is a/an ___.", ["costotomy", "costectomy", "chondropathy", "osteopenia"], 1, "-ectomy = cắt bỏ; -otomy = rạch mở."],
+      ["An abnormal increase in the forward curvature of the lower or lumbar spine is known as ___.", ["kyphosis", "scoliosis", "spondylosis", "lordosis"], 3, "Lordosis = ưỡn; kyphosis = gù; scoliosis = vẹo."],
+      ["The term known as ___ is narrowing of a joint.", ["arthropathy", "arthrolysis", "arthrostenosis", "arthrodesis"], 2, "-stenosis = hẹp."],
+      ["Deficiency of bone tissue is known as ___.", ["osteopenia", "osteosclerosis", "arthrodesis", "osteoarthritis"], 0, "-penia = thiếu."],
+      ["Any disease of cartilage is known as ___.", ["chondritis", "arthritis", "chondromalacia", "chondropathy"], 3, "chondr/o + -pathy."],
+      ["A surgical incision or division of a rib or ribs is a/an ___.", ["osteitis", "costotomy", "vertebroplasty", "chondropathy"], 1, "cost/o + -otomy."],
+      ["Abnormal hardening of bone is known as ___.", ["osteosclerosis", "arthrectomy", "osteoporosis", "osterrhaphy"], 0, "-sclerosis = xơ cứng."]
+    ]},
+    { id: "u3d", title: "IV. Create the terms", vi: "Tạo thuật ngữ từ: poly- / arthr/o chondr/o cost/o crani/o oste/o / -ectomy -itis -malacia -otomy -pathy -sclerosis", type: "fill", items: [
+      ["Abnormal hardening of bone is known as ___.", ["osteosclerosis"], "oste/o + ...", "oste/o + -sclerosis"],
+      ["The surgical removal of a rib or ribs is a/an ___.", ["costectomy"], "cost/o + ...", "cost/o + -ectomy"],
+      ["Any disease of cartilage is known as ___.", ["chondropathy"], "chondr/o + ...", "chondr/o + -pathy"],
+      ["A surgical incision into a joint is a/an ___.", ["arthrotomy"], "arthr/o + ...", "arthr/o + -otomy"],
+      ["Inflammation of cartilage is known as ___.", ["chondritis"], "chondr/o + ...", "chondr/o + -itis"],
+      ["The surgical removal of a joint is a/an ___.", ["arthrectomy"], "arthr/o + ...", "arthr/o + -ectomy"],
+      ["Inflammation of more than one joint is known as ___.", ["polyarthritis"], "poly- + ...", "poly- + arthr/o + -itis"],
+      ["Any disease involving the bones and joints is known as ___.", ["osteoarthropathy"], "oste/o + arthr/o + ...", "oste/o + arthr/o + -pathy"],
+      ["A surgical incision or division of a rib or ribs is a/an ___.", ["costotomy"], "cost/o + ...", "cost/o + -otomy"],
+      ["Abnormal softening of the skull is known as ___.", ["craniomalacia"], "crani/o + ...", "crani/o + -malacia"]
+    ]},
+    { id: "u3e", title: "B-I. Practice in medical context", vi: "Chọn từ phù hợp nhất để hoàn thành câu", type: "mcq", items: [
+      ["The tissue in compact bone is ___ in circular layers around a blood vessel.", ["made", "done", "arranged", "classified"], 2, "arranged in layers: được sắp xếp thành lớp."],
+      ["The ___ are the two bones that form the lower jaw.", ["mandibles", "maxilla", "humerus", "femur"], 0, "Mandible = xương hàm dưới; maxilla = hàm trên.", true],
+      ["The maxilla are the two bones that form the upper jaw ___ are found between the nose and mouth.", ["when", "where", "who", "that"], 3, "Đại từ quan hệ thay cho vật, không có dấu phẩy: that."],
+      ["Each arm has three bones: the ___, the radius, and the ulna.", ["humerus", "tibia", "pubis", "sacrum"], 0, "Humerus = xương cánh tay."],
+      ["The humerus makes up the upper arm, and the ___ and ulna connect it to the hand.", ["radius", "tibia", "femur", "fibula"], 0, "Radius và ulna là hai xương cẳng tay."],
+      ["A ___ occurs when a bone is moved out of its normal position within a joint.", ["osteoporosis", "arthritis", "dislocation", "fracture"], 2, "Dislocation = trật khớp."],
+      ["The bones of the lower limb are attached to the pelvic girdle, ___ consists of two hip bones or coxae.", ["who", "what", "that", "which"], 3, "Sau dấu phẩy dùng which, không dùng that."],
+      ["There are seven ___ in the ankle, five ___ in the middle of each foot, two phalanges in each big toe, and three phalanges in each other toe.", ["tarsal/ metatarsal", "tarsals/ metatarsals", "metatarsal/ tarsal", "metatarsals/ tarsals"], 1, "Cổ chân: tarsals; bàn chân: metatarsals; số nhiều."],
+      ["The humerus attaches to two bones in the shoulder region: the clavicle in the front and the ___ in the back.", ["collarbone", "scapula", "radius", "mandible"], 1, "Scapula = xương bả vai."],
+      ["While the ___ is the larger of the lower leg bones, the fibula is more slender and delicate.", ["patella", "scapula", "tibia", "ischium"], 2, "Tibia = xương chày."]
+    ]},
+    { id: "u3f", title: "B-II. Synonyms", vi: "Chọn từ đồng nghĩa với phần gạch chân", type: "mcq", items: [
+      ["You can feel the <u>zygomatic bone</u> if you touch your face under your eye.", ["cheekbone", "humerus", "clavicle", "ischium"], 0, "zygomatic bone = xương gò má."],
+      ["The <u>backbone</u> supports the \"trunk\" (main part) by keeping you upright.", ["ulna", "maxilla", "phalanges", "spine"], 3, "backbone = spine."],
+      ["The radius and ulna connect to <u>the bones of the wrist</u>.", ["carpals", "fibula", "pubis", "collarbone"], 0, "carpals = xương cổ tay."],
+      ["Carpals connect to <u>the main long bones of the hand</u>.", ["carpals", "coccyx", "metacarpals", "radius"], 2, "metacarpals = xương bàn tay."],
+      ["<u>A hormone made in the thyroid gland</u> is released into the bloodstream to take out the extra calcium in the blood.", ["estrogen", "calcitonin", "calcium", "parathyroid hormone"], 1, "Calcitonin do tuyến giáp tiết, làm giảm canxi máu."],
+      ["The <u>bones of the ankle</u> connect to metatarsals, the long bones of the foot.", ["metatarsals", "carpals", "metacarpals", "tarsals"], 3, "tarsals = xương cổ chân."],
+      ["A <u>break in a bone</u> usually heals quite easily because of the good blood supply to the bones.", ["fracture", "dislocation", "osteoporosis", "sprain"], 0, "fracture = gãy xương."],
+      ["The bones of the upper limb include the pectoral (shoulder) girdle composed of two bones: the <u>clavicle</u> and the <u>scapula</u>.", ["collarbone/ shoulder blade", "shoulder blade/ collarbone", "kneecap/ shin bone", "shin bone/ kneecap"], 0, "clavicle = collarbone; scapula = shoulder blade."],
+      ["The bones of the trunk include the vertebral column, <u>the ribs</u> and the sternum.", ["breastbone", "costae", "spine", "kneecap"], 1, "costae = ribs."],
+      ["Each lower limb contains the thigh bone called the femur, the <u>patella</u>, and two leg bones, the <u>tibia</u> and fibula.", ["collarbone/ shoulder blade", "shoulder blade/ collarbone", "kneecap/ shin bone", "shin bone/ kneecap"], 2, "patella = kneecap; tibia = shin bone."]
+    ]},
+    { id: "u3g", title: "B-III. Find the error", vi: "Chọn phần gạch chân bị sai", type: "err", items: [
+      ["The appendicular skeleton {A:are} used {B:for} movement: walking, reaching {C:for} things, sitting {D:down}.", 0, "is", "Chủ ngữ số ít → is."],
+      ["The bones in your legs {A:supports} the weight {B:of} your body {C:so that} you {D:can} stand up.", 0, "support", "Chủ ngữ bones số nhiều → support."],
+      ["Calcium {A:salts} give {B:strong} to bone while the collagen {C:gives} bone some {D:flexibility}.", 1, "strength", "Sau give cần danh từ: strength."],
+      ["The {A:bones} of the arms, hands, legs, and feet, plus the bones {B:where} attach them to the axial skeleton {C:are} included in the {D:appendicular} skeleton.", 1, "that / which", "Cần đại từ quan hệ làm chủ ngữ: that/which."],
+      ["The bones have two {A:other} important {B:functions}: blood cell {C:produce} and {D:storage} of fat and calcium.", 2, "production", "Cần danh từ song song với storage: production."],
+      ["{A:Although} calcium gives the bone matrix {B:their} strength, calcium is also {C:necessary} for proper {D:function} of muscles and nerves.", 1, "its", "bone matrix số ít → its."],
+      ["When we are {A:incapacitated}, as with a broken limb or {B:bedridden} with illness, bone is resorbed {C:because of} it is not needed to {D:support} the body.", 2, "because", "Trước mệnh đề dùng because, không dùng because of."],
+      ["{A:Whereas} periosteum covers the {B:external} surface of bones, internal bone surfaces are {C:covering} by a {D:much} thinner connective tissue membrane called endosteum.", 2, "covered", "Bị động: are covered by."],
+      ["Osteocytes {A:function} to keep the bone matrix {B:healthily}. In fact, {C:if} osteocytes die or are destroyed, the bone matrix is {D:resorbed}.", 1, "healthy", "keep + O + adj: keep the matrix healthy."],
+      ["Destroying old bone tissue and {A:replacing} it with new tissue helps {B:to keep} our bones strong and enables them {C:respond} to {D:changing} stresses.", 2, "to respond", "enable + O + to V."]
+    ]},
+    { id: "u3h", title: "B-IV. Word forms", vi: "Điền dạng đúng của từ trong ngoặc", type: "fill", items: [
+      ["A bone is composed of several different tissues working together: bone or osseous tissue, cartilage, ___ connective tissue, epithelium, adipose tissue, and nervous tissue. (density)", ["dense"], "tính từ", "dense connective tissue: mô liên kết đặc."],
+      ["The entire framework of bones and their cartilages, along with ligaments and tendons, ___ the skeletal system. (constitution)", ["constitutes", "constitute"], "động từ", "framework (số ít) → constitutes.", true],
+      ["The skeleton serves as the ___ framework for the body. (structure)", ["structural"], "tính từ", "structural framework."],
+      ["The articular cartilage covers the part of the epiphysis where the bone forms an ___ or a joint with another bone. (articulate)", ["articulation"], "danh từ", "an articulation: khớp nối."],
+      ["The periosteum protects the bone, assists in fracture repair, helps ___ bone tissue, and serves as an attachment point for ligaments and tendons. (nourishment)", ["nourish"], "động từ", "help + V: nourish."],
+      ["Osteoblasts synthesize and secrete collagen fibers ... and they initiate ___. (calcify)", ["calcification"], "danh từ", "initiate calcification: khởi động quá trình calci hóa."],
+      ["The range in the capacity of the ___ cavity is wide but is not directly proportional to the size of the skull. (cranium)", ["cranial"], "tính từ", "cranial cavity: hộp sọ."],
+      ["Red marrow makes the blood cells and yellow marrow is a site of fat ___. (store)", ["storage"], "danh từ", "fat storage: dự trữ mỡ."],
+      ["After the broken bone is reduced, it is ___ by a cast or traction to allow the healing process to begin. (mobilize)", ["immobilized", "immobilised"], "bị động, phủ định", "immobilized: được cố định."],
+      ["Osteomalacia and rickets are caused by ___ amounts of vitamin D or calcium phosphate in the diet. (adequately)", ["inadequate"], "tính từ, phủ định", "inadequate amounts: lượng không đủ."]
+    ]},
+    { id: "u3i", title: "Reading: word order", vi: "Cuốn xanh – sắp xếp từ thành câu đúng", type: "order", items: [
+      ["human of the body skeleton is the internal the framework", "The skeleton is the internal framework of the human body."],
+      ["which maintains its supports the body the skeleton provides the framework and shape", "The skeleton provides the framework which supports the body and maintains its shape."],
+      ["bones allow movement, some allowing a wider range of movement than others", "Bones allow movement, some allowing a wider range of movement than others."],
+      ["called osteocalcin, which bone cells release a hormone contributes to the sugar and fat regulation of blood deposition", "Bone cells release a hormone called osteocalcin, which contributes to the regulation of blood sugar and fat deposition."]
+    ]}
+  ],
+  writing: [
+    { id: "u3w1", kind: "Trả lời câu hỏi", title: "The skeleton – answer the questions", src: "Cuốn xanh – Chapter 3, Task 1",
+      prompt: "Answer the questions in full sentences:\n1. What would happen if the body did not contain bones?\n2. What is the purpose of the bones that form the spine?\n3. What is one of the functions of the leg bones?\n4. How do bones facilitate movement and what do they provide protection for?\n5. What is stored and produced in bone?",
+      min: 60, max: 140, terms: ["support", "spine", "muscles", "ribs", "skull", "calcium", "blood cells"],
+      model: "1. Without bones, the body would lie flat, like a pool of liquid.\n2. The bones that form the spine allow a person to sit up straight.\n3. The leg bones support the weight of the body so that standing up is possible.\n4. Muscles are attached to bones, so when muscles move, bones move too. Bones protect the organs beneath them: the ribs protect the lungs and heart and the skull protects the brain.\n5. Calcium and fat are stored in bone, and blood cells are made there." },
+    { id: "u3w2", kind: "Định nghĩa thuật ngữ", title: "Define bone and joint terms", src: "Dựa trên Unit 3 cuốn hồng",
+      prompt: "Write one sentence to define each term, using the word parts you have learnt:\n1. Osteoporosis / Osteopenia\n2. Arthrodesis\n3. Chondritis\n4. Costectomy\n5. Lordosis",
+      min: 40, max: 120, terms: ["bone tissue", "joint", "cartilage", "rib", "spine", "inflammation"],
+      model: "1. Osteopenia is a deficiency of bone tissue.\n2. Arthrodesis is the surgical fusion of two bones to stiffen a joint.\n3. Chondritis is inflammation of cartilage.\n4. Costectomy is the surgical removal of a rib or ribs.\n5. Lordosis is an abnormal increase in the forward curvature of the lower or lumbar spine." },
+    { id: "u3w3", kind: "Viết tóm tắt", title: "Summary: the five functions of bones", src: "Dựa trên bài đọc Chapter 3",
+      prompt: "Write a paragraph (80–120 words) summarising the five functions of the skeleton. Give one example for each function.",
+      min: 80, max: 120, terms: ["support", "shape", "movement", "protect", "storage", "calcium", "blood cells", "skull", "ribs"],
+      model: "The skeleton has five main functions. Firstly, bones support the body and give it shape; for example, the spine allows us to sit up straight and the leg bones carry the body's weight. Secondly, they make movement possible, because muscles are attached to bones and pull on them when they contract. Thirdly, bones protect the organs beneath them: the ribs protect the heart and lungs, and the skull protects the brain. Fourthly, bone is a storage place for minerals such as calcium and for fat. Finally, blood cells are produced in the red bone marrow. Together, these functions show that bones are living, active organs." }
+  ]
+}
+];
+
+</script>
+<script>
+{
+const U = window.UNITS || [];
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[.,;:!?"“”()]/g, ' ').replace(/\s+/g, ' ').trim();
+const pad = n => String(n).padStart(2, '0');
+const dayStr = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return dayStr(d); };
+const LETTERS = 'ABCD';
+const INTERVALS = [0, 1, 2, 4, 8, 16, 32];
+
+/* ---------- lưu trữ ---------- */
+const KEY = 'medeng.v1';
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
+S.ex ??= {}; S.cards ??= {}; S.days ??= []; S.writing ??= []; S.drafts ??= {}; S.best ??= {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const markDay = () => { const t = dayStr(); if (!S.days.includes(t)) { S.days.push(t); save(); } drawStreak(); };
+function streak() {
+  const set = new Set(S.days); let n = 0; const d = new Date();
+  if (!set.has(dayStr(d))) d.setDate(d.getDate() - 1);
+  while (set.has(dayStr(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function drawStreak() { $('#streak').textContent = streak(); }
+
+/* ---------- từ vựng & lặp lại ngắt quãng ---------- */
+const ALLV = U.flatMap(u => u.vocab.map(v => ({ t: v[0], m: v[1], v: v[2], u: u.id })));
+const VMAP = Object.fromEntries(ALLV.map(x => [x.t, x]));
+function grade(term, ok) {
+  const c = S.cards[term] ??= { b: 0, due: dayStr(), w: 0, r: 0 };
+  if (ok) { c.b = Math.min(c.b + 1, INTERVALS.length - 1); c.r++; }
+  else { c.b = 0; c.w++; }
+  c.due = addDays(INTERVALS[c.b]);
+  c.last = dayStr();
+  save(); markDay();
+}
+const due = (uid) => Object.entries(S.cards).filter(([t, c]) => c.due <= dayStr() && VMAP[t] && (!uid || VMAP[t].u === uid)).map(([t]) => t);
+const keyWords = t => t.split(/,\s*/).map(s => s.trim().toLowerCase()).filter(Boolean);
+function flagWrong(text) {
+  const n = ' ' + norm(text) + ' ';
+  for (const v of ALLV) {
+    if (/^-|-$|\//.test(v.t)) continue;
+    if (keyWords(v.t).some(k => k.length > 3 && n.includes(' ' + k + ' '))) grade(v.t, false);
+  }
+}
+function speak(text) {
+  try {
+    const s = window.speechSynthesis; if (!s) return;
+    s.cancel();
+    const u = new SpeechSynthesisUtterance(String(text).replace(/^-|-$/g, '').replace(/\//g, ' '));
+    u.lang = 'en-US'; u.rate = .9;
+    const v = s.getVoices().find(v => /en[-_]US/i.test(v.lang)); if (v) u.voice = v;
+    s.speak(u);
+  } catch (e) {}
+}
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+const CHK = '<span class="tag chk">cần kiểm tra</span>';
+
+/* ---------- điều hướng ---------- */
+let view = null; // view con trong tab
+function go(v) { view = v; render(); window.scrollTo(0, 0); }
+function tab() { const h = location.hash.slice(1); return ['hoc', 'luyen-tap', 'viet', 'tien-do'].includes(h) ? h : 'hoc'; }
+addEventListener('hashchange', () => { view = null; render(); window.scrollTo(0, 0); });
+document.querySelectorAll('#tabs a').forEach(a => a.addEventListener('click', () => { if (a.getAttribute('href') === location.hash || (!location.hash && a.getAttribute('href') === '#hoc')) { view = null; render(); window.scrollTo(0, 0); } }));
+function render() {
+  const t = tab();
+  document.querySelectorAll('#tabs a').forEach(a => { if (a.getAttribute('href') === '#' + t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (view) return view();
+  ({ 'hoc': home, 'luyen-tap': practice, 'viet': writingList, 'tien-do': progress })[t]();
+}
+const backBtn = (label, fn) => { const b = document.createElement('button'); b.className = 'back'; b.innerHTML = '‹ ' + esc(label); b.onclick = fn; return b; };
+function setHTML(html, backLabel, backFn) { app.innerHTML = html; if (backFn) app.prepend(backBtn(backLabel, backFn)); }
+
+/* ---------- tab Học ---------- */
+function unitPct(u) { const done = u.ex.filter(e => S.ex[e.id]).length; return Math.round(done / u.ex.length * 100); }
+function unitAvg(u) { const a = u.ex.map(e => S.ex[e.id]?.best).filter(x => x != null); return a.length ? Math.round(a.reduce((p, c) => p + c, 0) / a.length) : null; }
+function home() {
+  const d = due().length, learned = Object.values(S.cards).filter(c => c.b >= 2).length;
+  const next = U.find(u => unitPct(u) < 100) || U[0];
+  setHTML(`
+  <section class="hero">
+    <div class="today">
+      <svg class="deco" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="6"><path d="M0 60h25l8-22 12 44 10-30 6 8h39"/></svg>
+      <span class="small" style="opacity:.85">Hôm nay</span>
+      <h2>${d ? d + ' từ cần ôn' : Object.keys(S.cards).length ? 'Bạn đã ôn xong hôm nay' : 'Bắt đầu học thôi'}</h2>
+      <span>${d ? 'Ôn các từ bạn hay sai để nhớ lâu hơn.' : (Object.keys(S.cards).length ? 'Tiếp tục với ' : 'Mở đầu với chủ đề ') + esc(next.vi) + '.'}</span>
+      <button class="btn" id="go-today">${d ? 'Ôn ngay' : 'Học tiếp'}</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${streak()}</b><span>ngày liên tiếp</span></div>
+      <div class="stat"><b>${learned}</b><span>từ đã thuộc</span></div>
+      <div class="stat"><b>${Object.keys(S.ex).length}</b><span>bài đã làm</span></div>
+      <div class="stat"><b>${S.writing.length}</b><span>bài viết</span></div>
+    </div>
+  </section>
+  <div class="sec-h"><h2>Chủ đề</h2><span class="mute small">${U.length} chủ đề · ghép từ 2 giáo trình</span></div>
+  <div class="grid">${U.map((u, i) => `
+    <button class="card unit" style="--u:${u.color}" data-u="${u.id}">
+      <span class="n">CHỦ ĐỀ ${i + 1}</span>
+      <h3>${esc(u.vi)}</h3>
+      <span class="mute small">${esc(u.title)} · ${u.vocab.length} từ · ${u.ex.length} bài tập</span>
+      <div class="bar"><i style="width:${unitPct(u)}%;background:${u.color}"></i></div>
+      <span class="small mute">${unitPct(u)}% đã làm${unitAvg(u) != null ? ' · điểm TB ' + unitAvg(u) + '%' : ''}</span>
+    </button>`).join('')}
+  </div>
+  <p class="note">Câu hỏi trích từ <i>English in Medicine – A Handbook for Health Professions</i> và <i>English in Medicine for Postgraduates</i> (ĐH Y Dược TP.HCM). Đáp án, lời giải thích, nghĩa tiếng Việt và bài mẫu do người biên soạn app soạn, cần giáo viên kiểm tra. Tiến độ được lưu trên trình duyệt này.</p>`);
+  $('#go-today').onclick = () => d ? go(() => flashcards(null, true)) : go(() => unitView(next.id, 'vocab'));
+  app.querySelectorAll('[data-u]').forEach(b => b.onclick = () => go(() => unitView(b.dataset.u, 'vocab')));
+}
+
+function unitView(uid, sub) {
+  const u = U.find(x => x.id === uid);
+  const subs = [['vocab', 'Từ vựng'], ['read', 'Bài đọc'], ['ex', 'Bài tập']];
+  let body = '';
+  if (sub === 'vocab') {
+    body = (u.intro ? `<div class="card intro" style="margin-bottom:14px"><h3>Cấu tạo một thuật ngữ</h3><dl>${u.intro.map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}<br><span class="mute small">${esc(x[2])}</span></dd>`).join('')}</dl>
+      ${u.examples ? '<p class="small"><b>Ví dụ:</b> ' + u.examples.map(x => `<b>${esc(x[0])}</b> = ${esc(x[1])} (${esc(x[2])})`).join('; ') + '</p>' : ''}</div>` : '')
+      + `<input class="search" id="q" type="search" placeholder="Tìm từ hoặc nghĩa…" aria-label="Tìm từ">
+      <div id="vlist"></div>
+      <div class="actions"><button class="btn" id="fc">Học bằng flashcard</button></div>`;
+  } else if (sub === 'read') {
+    const r = u.reading;
+    body = `<article class="card reading"><span class="tag">${esc(r.src)}</span><h2 style="margin:10px 0 14px">${esc(r.title)}</h2>
+      ${r.text.map(p => `<p>${esc(p)}</p>`).join('')}
+      <div class="actions"><button class="btn ghost" id="readall">${SPK.replace('<svg', '<svg width="18" height="18"')} Nghe cả bài</button></div></article>
+      <p class="mute small">Bài tập đi kèm bài đọc nằm ở mục Bài tập (dòng bắt đầu bằng "Reading"). Câu hỏi tự luận nằm ở tab Viết.</p>`;
+  } else {
+    body = `<div class="card" style="padding:4px 0">${u.ex.map(e => {
+      const r = S.ex[e.id];
+      return `<button class="exrow" data-e="${e.id}"><span class="ti"><b>${esc(e.title)}</b><br><span class="mute small">${esc(e.vi)}</span></span><span class="score" style="color:${r ? (r.best >= 80 ? 'var(--ok)' : 'var(--bad)') : 'var(--mute)'}">${r ? r.best + '%' : '–'}</span></button>`;
+    }).join('<div style="border-top:1px solid var(--line);margin:0 14px"></div>')}</div>`;
+  }
+  setHTML(`<span class="tag" style="background:${u.color};color:#fff">${esc(u.src)}</span>
+    <h2 style="font-size:clamp(26px,5vw,36px);margin:10px 0 2px">${esc(u.vi)}</h2><p class="mute" style="margin:0">${esc(u.title)}</p>
+    <div class="seg">${subs.map(s => `<button aria-pressed="${s[0] === sub}" data-s="${s[0]}">${s[1]}</button>`).join('')}</div>${body}`, 'Chủ đề', () => go(null));
+  app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => go(() => unitView(uid, b.dataset.s)));
+  if (sub === 'vocab') {
+    const draw = q => {
+      const list = u.vocab.filter(v => !q || norm(v.join(' ')).includes(norm(q)));
+      $('#vlist').innerHTML = list.map((v, i) => `<div class="vrow"><button class="spk" data-sp="${esc(v[0])}" aria-label="Nghe ${esc(v[0])}">${SPK}</button><span class="t">${esc(v[0])}</span><span class="m"><span>${esc(v[1])}</span> · <span class="mute">${esc(v[2])}</span></span></div>`).join('') || '<p class="mute">Không tìm thấy.</p>';
+      app.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => speak(b.dataset.sp));
+    };
+    draw(''); $('#q').oninput = e => draw(e.target.value);
+    $('#fc').onclick = () => go(() => flashcards(uid));
+  }
+  if (sub === 'read') $('#readall').onclick = () => speak(u.reading.text.join(' '));
+  app.querySelectorAll('[data-e]').forEach(b => b.onclick = () => go(() => runEx(uid, b.dataset.e)));
+}
+
+/* ---------- làm bài tập ---------- */
+function runEx(uid, eid) {
+  const u = U.find(x => x.id === uid), e = u.ex.find(x => x.id === eid);
+  const back = () => go(() => unitView(uid, 'ex'));
+  if (e.type === 'match') return runMatch(u, e, back);
+  const items = e.items; let i = 0, right = 0; const wrongs = [];
+  const finish = () => {
+    const pct = Math.round(right / items.length * 100);
+    const r = S.ex[e.id] ??= { best: 0, n: 0 }; r.best = Math.max(r.best, pct); r.last = pct; r.n++; r.at = dayStr(); save(); markDay();
+    setHTML(`<div class="card result"><div class="big">${pct}%</div><p>Đúng ${right}/${items.length} câu · ${esc(e.title)}</p>
+      <div class="actions" style="justify-content:center"><button class="btn" id="again">Làm lại</button><button class="btn ghost" id="next">Bài tiếp theo</button></div></div>
+      ${wrongs.length ? `<h3 style="margin:22px 0 10px">Câu sai cần xem lại</h3><ol class="wrong">${wrongs.map(w => `<li>${w}</li>`).join('')}</ol>` : ''}`, esc(u.vi), back);
+    $('#again').onclick = () => go(() => runEx(uid, eid));
+    const ni = u.ex.indexOf(e) + 1;
+    $('#next').onclick = ni < u.ex.length ? () => go(() => runEx(uid, u.ex[ni].id)) : back;
+  };
+  const step = () => {
+    if (i >= items.length) return finish();
+    const it = items[i];
+    const head = `<div class="prog"><span class="small mute">${i + 1}/${items.length}</span><div class="bar"><i style="width:${i / items.length * 100}%"></i></div></div>
+      <span class="tag">${esc(e.title)}</span> <span class="mute small">${esc(e.vi)}</span>`;
+    let flagged = false;
+    const done = (ok, explain, wrongText) => {
+      if (ok) right++; else { wrongs.push(wrongText); }
+      const fb = document.createElement('div');
+      fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+      fb.innerHTML = `<b>${ok ? 'Chính xác!' : 'Chưa đúng.'}</b>${explain}`;
+      app.querySelector('.qbox').append(fb);
+      const nb = $('#nx'); nb.textContent = i + 1 < items.length ? 'Câu tiếp' : 'Xem kết quả'; nb.disabled = false; nb.onclick = () => { i++; step(); };
+      $('#ck')?.remove(); nb.focus();
+    };
+    let html = '', wire;
+    if (e.type === 'mcq' || e.type === 'tf' || e.type === 'err') {
+      let q, opts, a, ex, chk;
+      if (e.type === 'mcq') { [q, opts, a, ex, chk] = it; }
+      if (e.type === 'tf') { q = it[0]; opts = ['True', 'False']; a = it[1] ? 0 : 1; ex = it[2]; }
+      if (e.type === 'err') {
+        const parts = []; q = esc(it[0]).replace(/\{([A-D]):([^}]*)\}/g, (m, k, w) => { parts.push(w); return `<u>${w}</u><sup>${k}</sup>`; });
+        opts = parts; a = it[1]; ex = `Sửa: <b>${esc(parts[a])}</b> → <b>${esc(it[2])}</b>. ${esc(it[3])}`; chk = it[4];
+      }
+      const qhtml = e.type === 'mcq' ? q : (e.type === 'tf' ? esc(q) : q);
+      html = `<div class="q ${e.type === 'err' ? 'err' : ''}">${qhtml} ${chk ? CHK : ''}</div><div class="opts">${opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${e.type === 'tf' ? (k ? 'F' : 'T') : LETTERS[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+      wire = () => app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        if (flagged) return; flagged = true;
+        const k = +b.dataset.k, ok = k === a;
+        app.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.k === a) x.classList.add('ok'); });
+        if (!ok) { b.classList.add('bad'); flagWrong(opts[a] + ' ' + (e.type === 'tf' ? q : '')); }
+        else if (e.type === 'mcq') flagRight(opts[a]);
+        done(ok, ' ' + (e.type === 'mcq' ? esc(ex) : ex), `${qhtml.replace(/<sup>.*?<\/sup>/g, '')}<br><span class="mute small">Đáp án: ${esc(opts[a])}</span>`);
+      });
+    } else if (e.type === 'fill' || e.type === 'split') {
+      const isS = e.type === 'split';
+      const q = isS ? it[0].replace(it[1], `<b>${it[1]}</b>`) : esc(it[0]).replace('___', '<b style="color:var(--acc)">_____</b>');
+      const acc = isS ? [it[2]] : it[1], hint = isS ? 'Ví dụ: arthr/o/scopy' : it[2], ex = isS ? it[3] : it[3], chk = isS ? false : it[4];
+      html = `<div class="q">${isS ? 'Tách <b>' + esc(it[1]) + '</b> thành các phần:<br><span class="mute small">' + esc(it[0]) + '</span>' : q} ${chk ? CHK : ''}</div>
+        <input class="input" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${isS ? 'vd: my/o/plasty' : 'Nhập đáp án'}" aria-label="Đáp án">
+        <p class="small mute" id="hint" hidden>Gợi ý: ${esc(hint)}</p>`;
+      wire = () => {
+        const inp = $('#ans'); inp.focus();
+        const check = () => {
+          const v = inp.value; if (!v.trim() || flagged) return; flagged = true;
+          const ok = isS ? splitOk(v, it[2]) : acc.some(x => norm(x) === norm(v));
+          inp.classList.add(ok ? 'ok' : 'bad'); inp.disabled = true;
+          if (!ok) flagWrong(acc[0] + ' ' + (isS ? it[1] : '')); else flagRight(isS ? it[1] : acc[0]);
+          done(ok, ` Đáp án: <b>${esc(acc.join(' / '))}</b>. ${esc(ex)}`, `${isS ? esc(it[1]) : esc(it[0])}<br><span class="mute small">Bạn trả lời: ${esc(v)} · Đáp án: ${esc(acc[0])}</span>`);
+        };
+        inp.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); flagged ? $('#nx').click() : check(); } };
+        $('#ck').onclick = check;
+        $('#hb').onclick = () => { $('#hint').hidden = false; };
+      };
+    } else if (e.type === 'order') {
+      const words = it[0].split(/\s+/); const picked = [];
+      const pool = shuffle(words.map((w, k) => ({ w, k })));
+      html = `<div class="q">Sắp xếp các từ thành câu đúng:</div><div class="slot" id="slot" aria-label="Câu của bạn"></div><div class="chips" id="pool"></div>`;
+      wire = () => {
+        const draw = () => {
+          $('#slot').innerHTML = picked.map((p, n) => `<button class="chip" data-n="${n}">${esc(p.w)}</button>`).join('') || '<span class="mute small">Chạm vào từ bên dưới…</span>';
+          $('#pool').innerHTML = pool.map(p => `<button class="chip ${picked.includes(p) ? 'used' : ''}" data-k="${p.k}">${esc(p.w)}</button>`).join('');
+          if (flagged) return;
+          app.querySelectorAll('#slot .chip').forEach(b => b.onclick = () => { picked.splice(+b.dataset.n, 1); draw(); });
+          app.querySelectorAll('#pool .chip').forEach(b => b.onclick = () => { const p = pool.find(x => x.k === +b.dataset.k); if (!picked.includes(p)) { picked.push(p); draw(); } });
+        };
+        draw();
+        $('#ck').onclick = () => {
+          if (picked.length < words.length || flagged) return; flagged = true;
+          const ok = norm(picked.map(p => p.w).join(' ')) === norm(it[1]);
+          draw();
+          done(ok, ` Câu đúng: <b>${esc(it[1])}</b>`, `${esc(it[1])}<br><span class="mute small">Bạn xếp: ${esc(picked.map(p => p.w).join(' '))}</span>`);
+        };
+        $('#hb').remove();
+      };
+    }
+    const needCheck = ['fill', 'split', 'order'].includes(e.type);
+    setHTML(`${head}<div class="qbox" style="margin-top:12px">${html}</div>
+      <div class="actions">${needCheck ? '<button class="btn" id="ck">Kiểm tra</button><button class="btn ghost" id="hb">Gợi ý</button>' : ''}<button class="btn ${needCheck ? 'ghost' : ''}" id="nx" disabled>Câu tiếp</button></div>`, esc(u.vi), back);
+    wire();
+  };
+  step();
+}
+function flagRight(text) { const k = norm(text); if (VMAP[text]) grade(text, true); else { const v = ALLV.find(v => norm(v.t) === k); if (v && S.cards[v.t]) grade(v.t, true); } }
+function splitOk(v, ans) {
+  const canon = s => s.toLowerCase().replace(/\s+/g, '').replace(/^-|-$/g, '').split('/').filter(p => p && p !== 'o').map(p => p.replace(/^-/, '').replace(/o$/, ''));
+  const a = canon(v), b = canon(ans);
+  return a.length === b.length && a.every((p, k) => p === b[k]);
+}
+
+function runMatch(u, e, back) {
+  const pairs = e.pairs.map((p, k) => ({ l: p[0], r: p[1], k }));
+  const L = shuffle(pairs), R = shuffle(pairs);
+  let sel = null, done = new Set(), miss = 0; const missed = new Set();
+  const draw = () => {
+    setHTML(`<div class="prog"><span class="small mute">${done.size}/${pairs.length}</span><div class="bar"><i style="width:${done.size / pairs.length * 100}%"></i></div></div>
+      <span class="tag">${esc(e.title)}</span> <span class="mute small">${esc(e.vi)}. Chạm một ô bên trái rồi chọn ô tương ứng bên phải.</span>
+      <div class="pairs" style="margin-top:14px"><div class="col">${L.map(p => `<button class="pc ${done.has(p.k) ? 'done' : ''} ${sel === p.k ? 'sel' : ''}" data-l="${p.k}" ${done.has(p.k) ? 'disabled' : ''}>${esc(p.l)}</button>`).join('')}</div>
+      <div class="col">${R.map(p => `<button class="pc ${done.has(p.k) ? 'done' : ''}" data-r="${p.k}" ${done.has(p.k) ? 'disabled' : ''}>${esc(p.r)}</button>`).join('')}</div></div>`, esc(u.vi), back);
+    app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { sel = +b.dataset.l; draw(); });
+    app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+      if (sel == null) { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 350); return; }
+      const k = +b.dataset.r;
+      if (k === sel) { done.add(k); if (!missed.has(k)) flagRight(pairs[k].l); sel = null; if (done.size === pairs.length) return finish(); draw(); }
+      else { miss++; missed.add(sel); flagWrong(pairs[sel].l + ' ' + pairs[sel].r); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 350); }
+    });
+  };
+  const finish = () => {
+    const pct = Math.round((pairs.length - missed.size) / pairs.length * 100);
+    const r = S.ex[e.id] ??= { best: 0, n: 0 }; r.best = Math.max(r.best, pct); r.last = pct; r.n++; r.at = dayStr(); save(); markDay();
+    setHTML(`<div class="card result"><div class="big">${pct}%</div><p>Nối đúng ngay lần đầu ${pairs.length - missed.size}/${pairs.length} cặp · ${miss} lần chọn sai</p>
+      <div class="actions" style="justify-content:center"><button class="btn" id="again">Làm lại</button><button class="btn ghost" id="bk">Về danh sách bài</button></div></div>
+      ${missed.size ? `<h3 style="margin:22px 0 10px">Cặp cần xem lại</h3><ol class="wrong">${[...missed].map(k => `<li><b>${esc(pairs[k].l)}</b> → ${esc(pairs[k].r)}</li>`).join('')}</ol>` : ''}`, esc(u.vi), back);
+    $('#again').onclick = () => go(() => runMatch(u, e, back)); $('#bk').onclick = back;
+  };
+  draw();
+}
+
+/* ---------- tab Luyện tập ---------- */
+let pickU = null;
+function practice() {
+  const d = due(pickU).length;
+  setHTML(`<h2 style="font-size:clamp(26px,5vw,36px)">Luyện tập</h2>
+    <div class="seg">${[[null, 'Tất cả chủ đề'], ...U.map(u => [u.id, u.vi])].map(([id, n]) => `<button aria-pressed="${pickU === id}" data-p="${id ?? ''}">${esc(n)}</button>`).join('')}</div>
+    <div class="games">
+      <button class="game hot" id="g-rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><h3>Ôn tập hôm nay</h3><span class="mute">${d ? d + ' từ đến hạn ôn' : 'Chưa có từ nào đến hạn. Làm bài hoặc học flashcard để thêm từ.'}</span></button>
+      <button class="game" id="g-fc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="14" height="16" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><h3>Flashcard</h3><span class="mute">Lật thẻ, nghe phát âm, tự đánh giá nhớ hay chưa.</span></button>
+      <button class="game" id="g-build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="8" rx="1.5"/><rect x="16" y="8" width="6" height="8" rx="1.5"/></svg><h3>Ghép từ</h3><span class="mute">Ghép tiền tố, gốc từ, hậu tố thành thuật ngữ đúng.</span></button>
+      <button class="game" id="g-match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><h3>Nối nhanh</h3><span class="mute">Nối thuật ngữ với nghĩa tiếng Việt, tính giờ.${S.best[pickU ?? 'all'] ? ' Kỷ lục: ' + S.best[pickU ?? 'all'] + ' giây.' : ''}</span></button>
+    </div>`);
+  app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pickU = b.dataset.p || null; render(); });
+  $('#g-rev').onclick = () => go(() => flashcards(pickU, true));
+  $('#g-fc').onclick = () => go(() => flashcards(pickU));
+  $('#g-build').onclick = () => go(() => builder(pickU));
+  $('#g-match').onclick = () => go(() => speedMatch(pickU));
+}
+const vocabOf = uid => ALLV.filter(v => !uid || v.u === uid);
+
+function flashcards(uid, reviewOnly) {
+  const back = () => { view = null; if (tab() !== 'luyen-tap' && !reviewOnly) go(() => unitView(uid, 'vocab')); else render(); };
+  let deck = reviewOnly ? shuffle(due(uid)).map(t => VMAP[t]) : shuffle(vocabOf(uid)).slice(0, 20);
+  if (!deck.length) { setHTML(`<div class="card result"><h2>Không có từ nào cần ôn</h2><p class="mute">Từ bạn làm sai trong bài tập hoặc chọn "Chưa nhớ" sẽ xuất hiện ở đây đúng hạn ôn.</p><button class="btn" id="b2">Học flashcard mới</button></div>`, 'Quay lại', back); $('#b2').onclick = () => go(() => flashcards(uid)); return; }
+  let i = 0, known = 0;
+  const step = () => {
+    if (i >= deck.length) {
+      setHTML(`<div class="card result"><div class="big">${known}/${deck.length}</div><p>từ đã nhớ trong lượt này</p><div class="actions" style="justify-content:center"><button class="btn" id="again">Lượt mới</button></div></div>`, 'Quay lại', back);
+      $('#again').onclick = () => go(() => flashcards(uid, reviewOnly)); return;
+    }
+    const c = deck[i], st = S.cards[c.t];
+    setHTML(`<div class="prog"><span class="small mute">${i + 1}/${deck.length}</span><div class="bar"><i style="width:${i / deck.length * 100}%"></i></div></div>
+      <span class="tag">${reviewOnly ? 'Ôn tập' : 'Flashcard'}</span> ${st ? `<span class="mute small">sai ${st.w} lần</span>` : ''}
+      <div class="fc" id="fc"><div class="in">
+        <div class="face"><span class="term">${esc(c.t)}</span><span class="mute">Chạm để lật thẻ</span></div>
+        <div class="face bk2"><span class="term" style="font-size:24px">${esc(c.t)}</span><span>${esc(c.m)}</span><span class="vi">${esc(c.v)}</span></div>
+      </div></div>
+      <div class="actions"><button class="btn ghost" id="sp">${SPK.replace('<svg', '<svg width="18" height="18" style="vertical-align:-3px"')} Nghe</button><button class="btn ghost" id="no" disabled>Chưa nhớ</button><button class="btn" id="yes" disabled>Đã nhớ</button></div>`, 'Quay lại', back);
+    const fc = $('#fc');
+    const flip = () => { fc.classList.toggle('flip'); $('#no').disabled = $('#yes').disabled = false; };
+    fc.onclick = flip; fc.tabIndex = 0; fc.onkeydown = ev => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); flip(); } };
+    $('#sp').onclick = () => speak(c.t);
+    $('#no').onclick = () => { grade(c.t, false); i++; step(); };
+    $('#yes').onclick = () => { grade(c.t, true); known++; i++; step(); };
+  };
+  step();
+}
+
+function builder(uid) {
+  const back = () => { view = null; render(); };
+  const pool = U.filter(u => !uid || u.id === uid).flatMap(u => u.build);
+  const allParts = [...new Set(pool.flatMap(b => b[1]))];
+  const rounds = shuffle(pool).slice(0, 8); let i = 0, right = 0;
+  const step = () => {
+    if (i >= rounds.length) {
+      setHTML(`<div class="card result"><div class="big">${right}/${rounds.length}</div><p>thuật ngữ ghép đúng</p><div class="actions" style="justify-content:center"><button class="btn" id="again">Chơi lại</button></div></div>`, 'Luyện tập', back);
+      $('#again').onclick = () => go(() => builder(uid)); return;
+    }
+    const [term, parts, def, vi] = rounds[i];
+    const chips = shuffle([...parts, ...shuffle(allParts.filter(p => !parts.includes(p))).slice(0, Math.max(4, 7 - parts.length))]).map((p, k) => ({ p, k }));
+    const picked = []; let doneR = false;
+    const draw = () => {
+      setHTML(`<div class="prog"><span class="small mute">${i + 1}/${rounds.length}</span><div class="bar"><i style="width:${i / rounds.length * 100}%"></i></div></div>
+        <span class="tag">Ghép từ</span><div class="q" style="margin-top:12px"><b>${esc(def)}</b><br><span class="mute">${esc(vi)}</span></div>
+        <div class="slot" id="slot">${picked.map((c, n) => `<button class="chip" data-n="${n}">${esc(c.p)}</button>`).join('') || '<span class="mute small">Chọn các phần theo đúng thứ tự…</span>'}</div>
+        <div class="chips">${chips.map(c => `<button class="chip ${picked.includes(c) ? 'used' : ''}" data-k="${c.k}">${esc(c.p)}</button>`).join('')}</div>
+        <div id="fbx"></div>
+        <div class="actions"><button class="btn" id="ck" ${doneR ? 'hidden' : ''}>Kiểm tra</button><button class="btn ${doneR ? '' : 'ghost'}" id="nx" ${doneR ? '' : 'disabled'}>Tiếp</button></div>`, 'Luyện tập', back);
+      if (!doneR) {
+        app.querySelectorAll('#slot .chip').forEach(b => b.onclick = () => { picked.splice(+b.dataset.n, 1); draw(); });
+        app.querySelectorAll('.chips .chip').forEach(b => b.onclick = () => { const c = chips.find(x => x.k === +b.dataset.k); if (!picked.includes(c)) { picked.push(c); draw(); } });
+      }
+      $('#ck').onclick = () => {
+        if (!picked.length) return;
+        const ok = picked.map(c => c.p).join('|') === parts.join('|');
+        doneR = true; if (ok) right++;
+        if (VMAP[term]) grade(term, ok); else markDay();
+        draw();
+        $('#fbx').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Chính xác!' : 'Chưa đúng.'}</b><span style="font-size:22px;font-weight:800">${esc(term)}</span> = ${parts.map(esc).join(' + ')} <button class="spk" style="display:inline-grid;vertical-align:middle;width:36px;height:36px" id="spb" aria-label="Nghe">${SPK}</button></div>`;
+        $('#spb').onclick = () => speak(term);
+      };
+      $('#nx').onclick = () => { i++; step(); };
+    };
+    draw();
+  };
+  step();
+}
+
+function speedMatch(uid) {
+  const back = () => { clearInterval(tm); view = null; render(); };
+  const items = shuffle(vocabOf(uid).filter(v => !/^-|\/|,/.test(v.t))).slice(0, 6);
+  const R = shuffle(items); let sel = null; const done = new Set(); let errs = 0; const t0 = Date.now(); let tm;
+  const draw = () => {
+    setHTML(`<div class="prog"><span class="tag">Nối nhanh</span><div class="bar"><i style="width:${done.size / items.length * 100}%"></i></div><span class="timer" id="tmr">0s</span></div>
+      <p class="mute small" style="margin:0 0 12px">Chọn thuật ngữ, rồi chọn nghĩa tiếng Việt. Mỗi lần sai cộng 3 giây.</p>
+      <div class="pairs"><div class="col">${items.map((v, k) => `<button class="pc ${done.has(v.t) ? 'done' : ''} ${sel === v.t ? 'sel' : ''}" data-l="${k}" ${done.has(v.t) ? 'disabled' : ''}><b>${esc(v.t)}</b></button>`).join('')}</div>
+      <div class="col">${R.map((v, k) => `<button class="pc ${done.has(v.t) ? 'done' : ''}" data-r="${k}" ${done.has(v.t) ? 'disabled' : ''}>${esc(v.v)}</button>`).join('')}</div></div>`, 'Luyện tập', back);
+    tick();
+    app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { sel = items[+b.dataset.l].t; speak(sel); draw(); });
+    app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+      if (!sel) return;
+      const v = R[+b.dataset.r];
+      if (v.t === sel) { done.add(sel); sel = null; if (done.size === items.length) return finish(); draw(); }
+      else { errs++; grade(sel, false); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 350); }
+    });
+  };
+  const secs = () => Math.round((Date.now() - t0) / 1000) + errs * 3;
+  const tick = () => { const el = $('#tmr'); if (el) el.textContent = secs() + 's'; };
+  tm = setInterval(tick, 500);
+  const finish = () => {
+    clearInterval(tm); const s = secs(), k = uid ?? 'all'; const rec = !S.best[k] || s < S.best[k];
+    if (rec) S.best[k] = s; save(); markDay();
+    setHTML(`<div class="card result"><div class="big">${s}s</div><p>${rec ? 'Kỷ lục mới!' : 'Kỷ lục: ' + S.best[k] + ' giây'} · ${errs} lần sai</p><div class="actions" style="justify-content:center"><button class="btn" id="again">Chơi lại</button></div></div>`, 'Luyện tập', back);
+    $('#again').onclick = () => go(() => speedMatch(uid));
+  };
+  draw();
+}
+
+/* ---------- tab Viết ---------- */
+function writingList() {
+  setHTML(`<h2 style="font-size:clamp(26px,5vw,36px)">Luyện viết</h2>
+    <p class="mute" style="margin-top:4px">Viết bài, app đếm số chữ và đánh dấu thuật ngữ bạn đã dùng. Sau khi nộp, so bài với bài mẫu và tự chấm theo 4 tiêu chí.</p>
+    ${U.map(u => `<div class="sec-h"><h2 style="font-size:19px">${esc(u.vi)}</h2></div><div class="grid">${u.writing.map(w => {
+      const h = S.writing.filter(x => x.id === w.id); const last = h[h.length - 1];
+      return `<button class="card" style="text-align:left;display:grid;gap:6px" data-w="${u.id}|${w.id}"><span class="tag">${esc(w.kind)}</span><b>${esc(w.title)}</b><span class="mute small">${esc(w.src)} · ${w.min}–${w.max} từ</span>${last ? `<span class="small" style="color:var(--ok)">Đã viết ${h.length} lần · tự chấm gần nhất ${last.score}/10</span>` : S.drafts[w.id] ? '<span class="small" style="color:var(--acc)">Có bản nháp</span>' : ''}</button>`;
+    }).join('')}</div>`).join('')}`);
+  app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const [uid, wid] = b.dataset.w.split('|'); go(() => writeView(uid, wid)); });
+}
+const countWords = s => (s.trim().match(/[A-Za-zÀ-ỹ0-9'’-]+/g) || []).length;
+const usedTerm = (txt, t) => new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/s$/, '') , 'i').test(txt);
+function writeView(uid, wid) {
+  const u = U.find(x => x.id === uid), w = u.writing.find(x => x.id === wid);
+  const back = () => go(null);
+  setHTML(`<span class="tag">${esc(w.kind)}</span> <span class="mute small">${esc(w.src)}</span>
+    <h2 style="font-size:clamp(22px,4vw,30px);margin:10px 0">${esc(w.title)}</h2>
+    <div class="card prompt">${esc(w.prompt)}</div>
+    <p class="small" style="margin:14px 0 6px"><b>Thuật ngữ nên dùng:</b></p><div class="terms" id="terms"></div>
+    <textarea class="wr" id="wr-${w.id}" placeholder="Viết bài của bạn bằng tiếng Anh…" aria-label="Bài viết"></textarea>
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:6px" class="small"><span id="wc"></span><span class="mute">Bản nháp được lưu tự động</span></div>
+    <div class="actions"><button class="btn" id="submit">Nộp bài và xem bài mẫu</button></div>`, 'Danh sách đề', back);
+  const ta = $('#wr-' + w.id); ta.value = S.drafts[w.id] || '';
+  const upd = () => {
+    const n = countWords(ta.value);
+    $('#wc').innerHTML = `<b style="color:${n < w.min ? 'var(--bad)' : n > w.max ? 'var(--acc)' : 'var(--ok)'}">${n} từ</b> <span class="mute">/ yêu cầu ${w.min}–${w.max}</span>`;
+    $('#terms').innerHTML = w.terms.map(t => `<span class="tag ${usedTerm(ta.value, t) ? 'on' : ''}">${usedTerm(ta.value, t) ? '✓ ' : ''}${esc(t)}</span>`).join('');
+    $('#submit').disabled = n < 5;
+  };
+  ta.oninput = () => { S.drafts[w.id] = ta.value; save(); upd(); };
+  upd();
+  $('#submit').onclick = () => go(() => reviewView(u, w, ta.value));
+}
+function reviewView(u, w, text) {
+  const crit = [['Nội dung', 'Trả lời đủ các ý của đề'], ['Ngữ pháp', 'Câu đúng ngữ pháp, chia động từ đúng'], ['Thuật ngữ', 'Dùng đúng thuật ngữ chuyên ngành'], ['Mạch lạc', 'Ý sắp xếp rõ ràng, có từ nối']];
+  const sc = [0, 0, 0, 0];
+  const hl = s => { let h = esc(s); w.terms.forEach(t => { h = h.replace(new RegExp('\\b(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/s$/, '') + '\\w*)', 'gi'), '<mark>$1</mark>'); }); return h; };
+  const used = w.terms.filter(t => usedTerm(text, t)).length;
+  setHTML(`<h2 style="font-size:clamp(22px,4vw,30px);margin-bottom:6px">So sánh với bài mẫu</h2>
+    <p class="mute" style="margin-top:0">${countWords(text)} từ · dùng ${used}/${w.terms.length} thuật ngữ gợi ý. Thuật ngữ được tô xanh.</p>
+    <div class="cmp"><div><h3 style="margin-bottom:8px">Bài của bạn</h3><div class="card">${hl(text)}</div></div>
+    <div><h3 style="margin-bottom:8px">Bài mẫu ${CHK}</h3><div class="card">${hl(w.model)}</div></div></div>
+    <h3 style="margin:24px 0 10px">Tự chấm điểm</h3>
+    <div class="rub card">${crit.map((c, k) => `<div class="r"><span><b>${c[0]}</b> <span class="mute small">${c[1]}</span></span><div class="sc">${[1, 2, 3, 4, 5].map(n => `<button aria-pressed="false" data-c="${k}" data-n="${n}" aria-label="${c[0]} ${n} điểm">${n}</button>`).join('')}</div></div>`).join('')}
+    <p style="margin:0">Tổng: <b id="tot" style="font-size:22px;color:var(--teal)">–</b> <span class="mute">/ 10</span></p></div>
+    <div class="actions"><button class="btn" id="sv" disabled>Lưu kết quả</button><button class="btn ghost" id="ed">Sửa lại bài</button></div>`, 'Bài viết', () => go(() => writeView(u.id, w.id)));
+  app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+    const k = +b.dataset.c; sc[k] = +b.dataset.n;
+    app.querySelectorAll(`[data-c="${k}"]`).forEach(x => x.setAttribute('aria-pressed', +x.dataset.n === sc[k]));
+    const all = sc.every(Boolean); $('#tot').textContent = all ? (sc.reduce((a, c) => a + c, 0) / 2).toFixed(1).replace('.0', '') : '–'; $('#sv').disabled = !all;
+  });
+  $('#ed').onclick = () => go(() => writeView(u.id, w.id));
+  $('#sv').onclick = () => {
+    S.writing.push({ id: w.id, u: u.id, title: w.title, at: dayStr(), words: countWords(text), sc: sc.slice(), score: +(sc.reduce((a, c) => a + c, 0) / 2).toFixed(1), text });
+    delete S.drafts[w.id]; save(); markDay();
+    $('#sv').textContent = 'Đã lưu'; $('#sv').disabled = true;
+    setTimeout(() => { location.hash = '#tien-do'; }, 500);
+  };
+}
+
+/* ---------- tab Tiến độ ---------- */
+function progress() {
+  const cards = Object.entries(S.cards).filter(([t]) => VMAP[t]);
+  const hard = cards.filter(([, c]) => c.w > 0).sort((a, b) => b[1].w - a[1].w).slice(0, 15);
+  const tot = cards.reduce((a, [, c]) => a + c.r + c.w, 0), ok = cards.reduce((a, [, c]) => a + c.r, 0);
+  const last14 = [...Array(14)].map((_, k) => { const d = new Date(); d.setDate(d.getDate() - 13 + k); return dayStr(d); });
+  setHTML(`<h2 style="font-size:clamp(26px,5vw,36px)">Tiến độ của bạn</h2>
+    <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:16px 0">
+      <div class="stat"><b>${streak()}</b><span>ngày liên tiếp</span></div>
+      <div class="stat"><b>${S.days.length}</b><span>ngày đã học</span></div>
+      <div class="stat"><b>${cards.filter(([, c]) => c.b >= 2).length}</b><span>từ đã thuộc / ${ALLV.length}</span></div>
+      <div class="stat"><b>${tot ? Math.round(ok / tot * 100) + '%' : '–'}</b><span>tỉ lệ nhớ từ</span></div>
+    </div>
+    <div class="card"><b>14 ngày gần đây</b><div style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:10px">${last14.map(d => `<div title="${d}" style="aspect-ratio:1;border-radius:6px;background:${S.days.includes(d) ? 'var(--teal)' : 'var(--line)'}"></div>`).join('')}</div></div>
+    <div class="sec-h"><h2>Theo chủ đề</h2></div>
+    ${U.map(u => `<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(u.vi)}</b><span class="mute small">${unitPct(u)}% đã làm${unitAvg(u) != null ? ' · TB ' + unitAvg(u) + '%' : ''}</span></div>
+      <div style="margin-top:10px;display:grid;gap:6px">${u.ex.map(e => { const r = S.ex[e.id]; return `<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:8px;align-items:center" class="small"><span>${esc(e.title)}</span><div class="bar"><i style="width:${r ? r.best : 0}%;background:${r && r.best < 80 ? 'var(--bad)' : 'var(--teal)'}"></i></div><b style="text-align:right">${r ? r.best + '%' : '–'}</b></div>`; }).join('')}</div></div>`).join('')}
+    <div class="sec-h"><h2>Từ hay sai</h2>${hard.length ? '<button class="btn ghost" id="revhard">Ôn ngay</button>' : ''}</div>
+    ${hard.length ? `<div class="card"><table class="stack"><thead><tr><th>Từ</th><th>Nghĩa</th><th>Sai</th><th>Ôn lại</th></tr></thead><tbody>${hard.map(([t, c]) => `<tr><td><b>${esc(t)}</b></td><td>${esc(VMAP[t].v)}</td><td>${c.w}</td><td>${c.due <= dayStr() ? '<span style="color:var(--acc);font-weight:600">hôm nay</span>' : esc(c.due.split('-').reverse().slice(0, 2).join('/'))}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mute">Chưa có. Từ bạn làm sai sẽ được ghi lại ở đây.</p>'}
+    <div class="sec-h"><h2>Bài viết</h2></div>
+    ${S.writing.length ? `<div class="card"><table class="stack"><thead><tr><th>Ngày</th><th>Đề</th><th>Số từ</th><th>Tự chấm</th></tr></thead><tbody>${S.writing.slice().reverse().map(x => `<tr><td>${esc(x.at.split('-').reverse().join('/'))}</td><td>${esc(x.title)}</td><td>${x.words}</td><td><b>${x.score}/10</b></td></tr>`).join('')}</tbody></table></div>` : '<p class="mute">Chưa có bài viết nào.</p>'}
+    <details class="note"><summary>Xóa toàn bộ tiến độ</summary><p>Tiến độ chỉ lưu trên trình duyệt này. Xóa sẽ không khôi phục được.</p><button class="btn ghost" id="reset">Xóa tiến độ</button></details>`);
+  $('#revhard')?.addEventListener('click', () => { hard.forEach(([t]) => { S.cards[t].due = dayStr(); }); save(); go(() => flashcards(null, true)); });
+  $('#reset').onclick = e => { if (e.target.dataset.sure) { S = { ex: {}, cards: {}, days: [], writing: [], drafts: {}, best: {} }; save(); render(); drawStreak(); } else { e.target.dataset.sure = 1; e.target.textContent = 'Chạm lần nữa để xác nhận'; } };
+}
+
+/* ---------- khởi động ---------- */
+try { window.speechSynthesis?.getVoices(); } catch (e) {}
+drawStreak(); render();
+}
+</script>
+</body>
+</html>
