@@ -1,0 +1,10 @@
+{
+  "name": "Tiếng Anh Y khoa",
+  "short_name": "Y khoa",
+  "lang": "vi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f5ec",
+  "theme_color": "#fdfbf5",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
