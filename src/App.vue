@@ -51,7 +51,7 @@ const active = to => route.path === to || route.path.startsWith(to + '/');
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg><span>{{ account.email ? 'Tài khoản' : 'Đăng nhập' }}</span>
     </RouterLink>
   </div></header>
-  <nav v-if="!bare" class="tabs">
+  <nav v-if="!bare" class="tabs" :style="{ '--i': tabs.findIndex(t => active(t.to)) }">
     <RouterLink v-for="t in tabs" :key="t.to" :to="t.to" :aria-current="active(t.to) ? 'page' : null">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" v-html="t.icon"></svg>{{ t.label }}
     </RouterLink>

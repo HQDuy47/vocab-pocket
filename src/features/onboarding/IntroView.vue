@@ -15,7 +15,7 @@ const next = () => at.value < COUNT - 1 ? track.value.scrollTo({ left: (at.value
 </script>
 
 <template>
-  <div class="intro">
+  <div class="welcome">
     <button class="skip" type="button" @click="login">Bỏ qua</button>
     <div ref="track" class="slides" tabindex="0" role="group" aria-label="Giới thiệu, 3 màn" @scroll.passive="onScroll">
       <section>

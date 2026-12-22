@@ -8,27 +8,32 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(97% 0.012 95); --color-paper-2: oklch(94.5% 0.018 95); --color-paper-3: oklch(91% 0.022 95);
-  --color-ink: oklch(20% 0.014 255); --color-ink-2: oklch(29% 0.014 255); --color-muted: oklch(47% 0.014 255);
-  --color-rule: oklch(87% 0.016 95);
+  --color-paper: oklch(97.5% 0.005 265); --color-paper-2: oklch(45% 0.02 265 / 0.07); --color-paper-3: oklch(45% 0.02 265 / 0.13);
+  --color-ink: oklch(20% 0.014 255); --color-ink-2: oklch(29% 0.014 255); --color-muted: oklch(43% 0.02 265);
+  --color-rule: oklch(45% 0.02 265 / 0.16);
   --color-accent: oklch(87% 0.175 96); --color-accent-deep: oklch(72% 0.16 92); --color-accent-ink: oklch(20% 0.014 255);
   --color-accent-2: oklch(50% 0.17 250); --color-accent-3: oklch(70% 0.2 22);
   --color-mint: oklch(82% 0.15 152); --color-mint-deep: oklch(48% 0.12 155); --color-focus: oklch(50% 0.17 250);
-  --color-card: oklch(98.8% 0.007 95); --color-edge: oklch(83% 0.04 88); --color-fringe: oklch(99.2% 0.006 95);
+  --color-card: oklch(100% 0 0); --color-edge: oklch(45% 0.02 265 / 0.3); --color-fringe: oklch(99.2% 0.006 95);
   --color-kraft: oklch(63% 0.085 62); --color-sand: oklch(77% 0.1 76); --color-sugar: oklch(89% 0.035 236);
   --color-hill-1: oklch(94.5% 0.03 118); --color-hill-2: oklch(91.5% 0.045 135); --color-leaf: oklch(64% 0.15 150);
-  --font-display: "Be Vietnam Pro", ui-rounded, ui-sans-serif, sans-serif; --font-body: var(--font-display);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif; --font-body: var(--font-display);
   --font-outlier: "Geist Mono", ui-monospace, monospace;
-  --radius-card: 24px; --radius-stock: 16px; --radius-input: 14px; --radius-pill: 999px; --rule-hair: 1px;
-  --shadow-card: 0 1px 2px oklch(20% 0.014 255 / 0.06), 0 12px 28px -14px oklch(20% 0.014 255 / 0.22);
-  --shadow-paper: drop-shadow(0 0 0.6px oklch(20% 0.014 255 / 0.32)) drop-shadow(1.5px 2.5px 1.5px oklch(20% 0.014 255 / 0.1)) drop-shadow(6px 14px 16px oklch(20% 0.014 255 / 0.13));
-  --tracking-display: -0.03em; --display-weight: 600;
+  --radius-card: 28px; --radius-stock: 20px; --radius-input: 16px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: var(--rim), 0 10px 30px -12px oklch(30% 0.05 265 / 0.18);
+  --tracking-display: -0.022em; --display-weight: 700;
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
   /* app roles: right, wrong, flagged; text-safe on paper */
   --color-ok: var(--color-mint-deep); --color-ok-bg: oklch(93% 0.06 152);
   --color-bad: oklch(50% 0.17 27); --color-bad-bg: oklch(94% 0.04 27);
   --color-flag: var(--color-bad); --color-sugar-edge: oklch(80% 0.05 236);
-  --shadow-lift: 0 1px 2px oklch(20% 0.014 255 / 0.06), 0 18px 32px -14px oklch(20% 0.014 255 / 0.3);
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
-  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012 .09' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .35 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)'/%3E%3C/svg%3E");
+  --shadow-lift: var(--rim), 0 20px 44px -14px oklch(30% 0.05 265 / 0.28);
+  /* liquid glass: --glass goes with --blur on floating controls; --surface is the unblurred content card */
+  --glass: linear-gradient(180deg, oklch(100% 0 0 / 0.62), oklch(100% 0 0 / 0.38)); --surface: oklch(100% 0 0 / 0.66); --blur: blur(18px) saturate(185%);
+  --rim: inset 0 1px 0.5px oklch(100% 0 0 / 0.95), inset 0 0 0 1px oklch(100% 0 0 / 0.5), inset 0 -1px 1px oklch(45% 0.03 265 / 0.08), 0 0 0 0.5px oklch(30% 0.03 265 / 0.12);
+  --shadow-float: var(--rim), 0 2px 6px oklch(30% 0.05 265 / 0.08), 0 12px 32px -6px oklch(30% 0.05 265 / 0.24);
+  --tint: linear-gradient(170deg, oklch(92% 0.15 101), oklch(85% 0.172 91));
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --glass: oklch(100% 0 0); --surface: oklch(100% 0 0); --blur: none; }
 }
