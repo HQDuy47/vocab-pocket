@@ -16,10 +16,10 @@ test('loads units and builds the vocabulary lookups', async () => {
   expect(c.vocabOf(UNITS[1].id)).toHaveLength(UNITS[1].vocab.length);
 });
 
-test('reports a failed request or an HTML page as an error, and can retry', async () => {
+test('reports a failed request, an HTML page or an empty table as an error, and can retry', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
-  const get = vi.spyOn(api, 'get').mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({ data: '<!doctype html>' }).mockResolvedValueOnce({ data: UNITS });
+  const get = vi.spyOn(api, 'get').mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({ data: '<!doctype html>' }).mockResolvedValueOnce({ data: [] }).mockResolvedValueOnce({ data: UNITS });
   const c = useContentStore();
-  for (const want of ['error', 'error', 'ready']) { await c.load(); expect(c.status).toBe(want); }
-  expect(get).toHaveBeenCalledTimes(3);
+  for (const want of ['error', 'error', 'error', 'ready']) { await c.load(); expect(c.status).toBe(want); }
+  expect(get).toHaveBeenCalledTimes(4);
 });

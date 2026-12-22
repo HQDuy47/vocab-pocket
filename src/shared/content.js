@@ -13,8 +13,9 @@ export const useContentStore = defineStore('content', () => {
   async function load() {
     status.value = 'loading';
     try {
-      const { data } = await api.get('/units.json');
-      if (!Array.isArray(data)) throw new Error('units: expected an array'); // sai URL thường trả về trang HTML với mã 200
+      const { data } = await api.get('/units?select=*&order=position');
+      // sai URL trả về trang HTML, thiếu policy RLS trả về []: cả hai đều là mã 200
+      if (!Array.isArray(data) || !data.length) throw new Error('units: expected a non-empty array');
       units.value = data;
       status.value = 'ready';
     } catch (e) {
