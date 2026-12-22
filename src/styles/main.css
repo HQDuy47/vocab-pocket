@@ -44,7 +44,7 @@ dialog.sheet { width: min(100% - 2 * var(--space-md), 448px); margin: auto auto 
   background: var(--grain), var(--color-card); color: var(--color-ink); box-shadow: var(--shadow-lift); }
 dialog.sheet[open] { animation: sheet-in var(--dur-long) var(--ease-out); }
 dialog.sheet::backdrop { background: oklch(20% 0.014 255 / 0.4); }
-dialog.sheet ol { margin: var(--space-md) 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs); }
+dialog.sheet :is(ol, ul) { margin: var(--space-md) 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs); }
 dialog.sheet .ico { display: inline; vertical-align: -3px; color: var(--color-accent-2); }
 dialog.sheet .btn { width: 100%; margin-top: var(--space-md); }
 @keyframes sheet-in { from { translate: 0 40px; opacity: 0; } }
@@ -290,6 +290,35 @@ details.note p { margin: var(--space-xs) 0; }
 .acc-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-md); overflow-wrap: anywhere; }
 a.btn { text-decoration: none; }
 
+/* ---------- first run: intro and login, full screen ---------- */
+#app:has(> .bare) { padding-bottom: 0; }
+main.bare { display: grid; min-height: 100dvh; padding-top: calc(var(--space-md) + env(safe-area-inset-top)); padding-bottom: calc(var(--space-lg) + env(safe-area-inset-bottom)); }
+.intro { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: var(--space-md); min-width: 0; }
+.skip { justify-self: end; min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; color: var(--color-muted); font-weight: 600; cursor: pointer; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.slides::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: no-preference) { .slides { scroll-behavior: smooth; } }
+.slides section { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; gap: var(--space-sm); min-width: 0; }
+.slides h2 { font-size: var(--text-3xl); margin-top: var(--space-sm); }
+.art { flex: 1; min-height: 220px; display: grid; align-content: center; gap: var(--space-md); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--grain), var(--fibre), var(--color-accent); color: var(--color-accent-ink); }
+.art .dx { margin: 0; }
+.art .dx .pt { flex-basis: 110px; background: var(--grain), var(--color-card); }
+.art .sum { font-size: var(--text-lg); }
+.art .sum b { font-size: var(--text-3xl); letter-spacing: var(--tracking-display); display: block; }
+.art :is(ol, ul) { list-style: none; margin: 0; padding: 0; }
+.gaps { display: grid; gap: var(--space-xs); }
+.gaps li { padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); background: var(--grain), var(--color-card); font-weight: 600; width: 100%; }
+.gaps li:nth-child(1) { width: 40%; } .gaps li:nth-child(2) { width: 50%; } .gaps li:nth-child(3) { width: 62%; } .gaps li:nth-child(4) { width: 78%; }
+.names { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.names li { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-stock); background: var(--grain), var(--color-card); font-size: var(--text-lg); font-weight: 600; }
+.dots { display: flex; justify-content: center; gap: var(--space-xs); }
+.dots i { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-edge); transition: width var(--dur-short) var(--ease-snap); }
+.dots i.on { width: 24px; background: var(--color-ink); }
+@media (max-height: 40rem) { .intro { gap: var(--space-xs); } .slides h2 { font-size: var(--text-2xl); margin-top: 0; } .art { min-height: 0; padding: var(--space-sm) var(--space-md); } .gaps { gap: var(--space-2xs); } .gaps li { padding-block: var(--space-3xs); } .names li { padding-block: var(--space-2xs); } }
+.login { align-self: center; min-width: 0; }
+.login > .btn { width: 100%; }
+.or { margin: var(--space-md) 0; text-align: center; }
+
 /* ---------- anatomy labelling ---------- */
 .ana { display: grid; gap: var(--space-md); }
 /* phone: question first, diagram fills the rest of the screen */
@@ -383,6 +412,7 @@ a.btn { text-decoration: none; }
   nav.tabs a:hover { background: var(--color-paper-2); color: var(--color-ink); }
   nav.tabs a[aria-current=page] { background: var(--grain), var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 3px 0 0 var(--color-accent-deep); }
   main.wrap { grid-column: 2; grid-row: 2; width: 100%; max-width: 1040px; margin: 0 auto; padding: var(--space-lg) var(--space-xl) var(--space-2xl); }
+  main.bare { grid-column: 1 / -1; grid-row: 1 / -1; max-width: 480px; }
   .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
   .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
