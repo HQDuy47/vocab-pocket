@@ -8,7 +8,7 @@ import { fx } from './shared/fx.js';
 
 const content = useContentStore();
 content.load();
-useAccountStore(); // khôi phục phiên đăng nhập và bắt đầu đồng bộ
+const account = useAccountStore(); // khôi phục phiên đăng nhập và bắt đầu đồng bộ
 const { streak } = useProgressStore();
 const route = useRoute();
 const tabs = [
@@ -40,10 +40,13 @@ const active = to => route.path === to || route.path.startsWith(to + '/');
 <template>
   <header><div class="wrap">
     <h1>Tiếng Anh Y khoa<small>English in Medicine · sau đại học</small></h1>
-    <span class="pill" :class="{ bump }" title="Chuỗi ngày học" @animationend="bump = false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>{{ days }} ngày</span>
+    <span class="pill" :class="{ bump }" title="Chuỗi ngày học" @animationend="bump = false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>{{ days }}<span class="unit-word">ngày</span></span>
     <button v-if="!standalone && (installPrompt || ios)" class="install" type="button" @click="install" aria-label="Thêm vào màn hình chính">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Cài app</span>
     </button>
+    <RouterLink class="install acc" to="/tien-do/tai-khoan" :aria-label="account.email ? 'Tài khoản ' + account.email : 'Đăng nhập'">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg><span>{{ account.email ? 'Tài khoản' : 'Đăng nhập' }}</span>
+    </RouterLink>
   </div></header>
   <nav class="tabs">
     <RouterLink v-for="t in tabs" :key="t.to" :to="t.to" :aria-current="active(t.to) ? 'page' : null">

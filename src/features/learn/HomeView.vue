@@ -2,9 +2,11 @@
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useContentStore } from '../../shared/content.js';
+import { useAccountStore } from '../../shared/account.js';
 import { useProgressStore } from '../../shared/store.js';
 
 const { units } = useContentStore();
+const account = useAccountStore();
 const S = useProgressStore();
 const { due, streak, unitPct, unitAvg } = S;
 const router = useRouter();
@@ -29,6 +31,10 @@ const goToday = () => router.push(d.value ? '/luyen-tap/flashcard?review=1' : `/
       <div class="stat"><b>{{ Object.keys(S.ex).length }}</b><span>bài đã làm</span></div>
     </div>
   </section>
+  <div v-if="!account.email" class="card acc-row">
+    <span>Đăng nhập để lưu tiến độ và học tiếp trên máy khác.</span>
+    <RouterLink class="btn ghost" to="/tien-do/tai-khoan">Đăng nhập</RouterLink>
+  </div>
   <div class="sec-h"><h2>Chủ đề</h2><span class="mute small">{{ units.length }} chủ đề, ghép từ 2 giáo trình</span></div>
   <div class="grid">
     <button v-for="(u, i) in units" :key="u.id" class="card unit" @click="router.push(`/hoc/${u.id}/vocab`)">
@@ -40,5 +46,5 @@ const goToday = () => router.push(d.value ? '/luyen-tap/flashcard?review=1' : `/
       <span class="meta"><span>{{ unitPct(u) }}% đã làm</span><span v-if="unitAvg(u) != null">điểm TB {{ unitAvg(u) }}%</span></span>
     </button>
   </div>
-  <p class="note">Câu hỏi trích từ <i>English in Medicine: A Handbook for Health Professions</i> và <i>English in Medicine for Postgraduates</i> (ĐH Y Dược TP.HCM). Đáp án, lời giải thích và nghĩa tiếng Việt do người biên soạn app soạn, cần giáo viên kiểm tra. Tiến độ được lưu trên trình duyệt này, và trong tài khoản nếu bạn đăng nhập ở mục Tiến độ.</p>
+  <p class="note">Câu hỏi trích từ <i>English in Medicine: A Handbook for Health Professions</i> và <i>English in Medicine for Postgraduates</i> (ĐH Y Dược TP.HCM). Đáp án, lời giải thích và nghĩa tiếng Việt do người biên soạn app soạn, cần giáo viên kiểm tra. Tiến độ được lưu trên trình duyệt này, và trong tài khoản nếu bạn đăng nhập.</p>
 </template>
