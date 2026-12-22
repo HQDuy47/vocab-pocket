@@ -1,5 +1,6 @@
 <script setup>
-import { S } from '../../../shared/store.js';
+import { useProgressStore } from '../../../shared/store.js';
+const S = useProgressStore();
 defineProps({ unit: Object });
 const color = r => r ? (r.best >= 80 ? 'var(--color-ok)' : 'var(--color-bad)') : 'var(--color-muted)';
 </script>

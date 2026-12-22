@@ -1,5 +1,5 @@
 // Dữ liệu bài học – English in Medicine (cuốn hồng) + English in Medicine for Postgraduates (cuốn xanh)
-// Câu hỏi trích từ sách. Đáp án, lời giải thích, nghĩa tiếng Việt và bài mẫu do người biên soạn app soạn: cần giáo viên kiểm tra.
+// Câu hỏi trích từ sách. Đáp án, lời giải thích và nghĩa tiếng Việt do người biên soạn app soạn: cần giáo viên kiểm tra.
 // Thêm Unit mới: copy một khối trong UNITS và đổi nội dung. Không cần sửa code khác.
 //
 // Dạng bài:
@@ -209,20 +209,6 @@ export const UNITS = [
       ["Mitochondria", "These turn food particles and oxygen into energy, so that the cell can keep working."],
       ["Ribosomes", "These are organelles that make new proteins."]
     ]}
-  ],
-  writing: [
-    { id: "u1w1", kind: "Trả lời câu hỏi", title: "Molecules and cells – answer the questions", src: "Cuốn xanh – Chapter 1, Task 1",
-      prompt: "Answer the questions in full sentences:\n1. Give some examples of molecules found in the body.\n2. What do all cells have?\n3. What are proteins made up of?\n4. What is the function of nerve cells?\n5. Which cells are some of the largest in the body?",
-      min: 50, max: 120, terms: ["molecules", "nucleus", "organelles", "amino acids", "nerve cells", "egg cells"],
-      model: "1. Fat, sugar, water, carbon dioxide and oxygen are examples of molecules found in the body.\n2. All cells have a central control unit, or nucleus, and a variety of small parts called organelles.\n3. Proteins are made up of simpler chemicals called amino acids.\n4. Nerve cells carry messages around the brain to other parts of the body.\n5. Women's egg cells are some of the largest human cells; they are just big enough to be seen with the naked eye." },
-    { id: "u1w2", kind: "Định nghĩa thuật ngữ", title: "Define the specialized terms", src: "Cuốn xanh – Chapter 1, Task 3",
-      prompt: "Without looking at the definitions, write one sentence to define each term:\n1. Cell membrane\n2. Nucleus\n3. Ribosomes\n4. Cytoplasm\n5. Cilia",
-      min: 40, max: 120, terms: ["cell membrane", "nucleus", "ribosomes", "cytoplasm", "cilia", "protects", "controls", "proteins"],
-      model: "1. The cell membrane protects the cell, holds it together and controls the way substances pass into and out of the cell.\n2. The nucleus controls everything that happens in the cell using chemical signals and contains the instructions for making new cells.\n3. Ribosomes are organelles that make new proteins.\n4. Cytoplasm is mostly made of water with thin strands of protein running through it.\n5. Cilia are finger-like shapes that help the cell to move things like food particles towards it." },
-    { id: "u1w3", kind: "Viết tóm tắt", title: "Summary: the building blocks of the body", src: "Dựa trên bài đọc Chapter 1",
-      prompt: "Write a summary (80–120 words) of the reading 'Molecules and cells'. Explain the five building blocks of the body, what all cells have in common, and how cells make proteins.",
-      min: 80, max: 120, terms: ["molecules", "cells", "tissues", "organs", "organ systems", "nucleus", "organelles", "proteins", "amino acids"],
-      model: "The human body is built from five basic building blocks: molecules, cells, tissues, organs and organ systems. Molecules such as fat, sugar, water and oxygen form cells, cells form tissues, tissues form organs and organs form organ systems. Although body cells can look very different, most of them have the same parts: a central control unit called the nucleus and small parts called organelles. Cells produce proteins, which are made up of simpler chemicals called amino acids; by combining amino acids in different ways, cells can make thousands of different proteins. The body contains over 200 kinds of cells, each performing a different task." }
   ]
 },
 {
@@ -412,20 +398,6 @@ export const UNITS = [
       ["Blood vessels", "These are tube-like structures that maintain a continuous flow of blood throughout the body."],
       ["Sweat pores", "These are tiny openings on the surface of the skin."]
     ]}
-  ],
-  writing: [
-    { id: "u2w1", kind: "Trả lời câu hỏi", title: "The skin – answer the questions", src: "Cuốn xanh – Chapter 2, Task 1",
-      prompt: "Answer the questions in full sentences:\n1. What is the integument?\n2. Name two of its general functions.\n3. What do the following words mean: epidermis, dermis and hypodermis?\n4. What accessory structures does the integumentary system contain?\n5. Describe the size and weight of the skin of an average adult.",
-      min: 60, max: 140, terms: ["integument", "epidermis", "dermis", "hypodermis", "accessory structures", "largest organ"],
-      model: "1. The integument is the word used in the medical profession for skin; it is the outer covering of the body.\n2. It holds all of the parts of the body inside and prevents unwanted things from entering the body from outside.\n3. The epidermis is the top layer of the skin, the dermis is the middle layer and the hypodermis (fat) is the lowermost layer.\n4. It contains accessory structures such as blood vessels, nerves, nails, hair, oil glands and sweat glands.\n5. The skin is the body's largest organ: spread out, an adult's skin would cover about 1.8 m², and it makes up eight to ten percent of a person's body weight." },
-    { id: "u2w2", kind: "Định nghĩa thuật ngữ", title: "Define skin terms", src: "Dựa trên Unit 2 cuốn hồng",
-      prompt: "Write one sentence to define each term, using the word parts you have learnt:\n1. Onychomalacia\n2. Hypohidrosis\n3. Xeroderma\n4. Mycosis\n5. Rhinoplasty",
-      min: 40, max: 120, terms: ["softening", "nails", "perspiration", "dry", "fungus", "nose"],
-      model: "1. Onychomalacia is the abnormal softening of the nails.\n2. Hypohidrosis is an abnormal condition resulting in the diminished flow of perspiration.\n3. Xeroderma is excessive dryness of the skin.\n4. Mycosis is any disease caused by a fungus.\n5. Rhinoplasty is a plastic surgery procedure to change the shape or size of the nose." },
-    { id: "u2w3", kind: "Viết tóm tắt", title: "Summary: the integumentary system", src: "Dựa trên bài đọc Chapter 2",
-      prompt: "Write a paragraph (80–120 words) describing the integumentary system: its layers, its accessory structures and at least two of its functions (protection, temperature regulation, keeping the skin soft and moist…).",
-      min: 80, max: 120, terms: ["integument", "epidermis", "dermis", "hypodermis", "sweat glands", "sebaceous glands", "hair follicles", "melanin", "largest organ"],
-      model: "The integumentary system consists of the skin and its accessory structures. The skin, or integument, is the body's largest organ and has three layers: the thin outer epidermis, the middle dermis and the fatty hypodermis. Within these layers are accessory structures such as hair follicles, nails, nerves, blood vessels, sweat glands and sebaceous glands. The skin protects the body by holding its parts inside and preventing harmful things from entering. It also helps to regulate body temperature by releasing sweat and adjusting blood flow in the dermis. Sebum from the sebaceous glands keeps the skin soft and moist, while melanocytes produce melanin, which gives the skin its colour." }
   ]
 },
 {
@@ -609,20 +581,6 @@ export const UNITS = [
       ["bones allow movement, some allowing a wider range of movement than others", "Bones allow movement, some allowing a wider range of movement than others."],
       ["called osteocalcin, which bone cells release a hormone contributes to the sugar and fat regulation of blood deposition", "Bone cells release a hormone called osteocalcin, which contributes to the regulation of blood sugar and fat deposition."]
     ]}
-  ],
-  writing: [
-    { id: "u3w1", kind: "Trả lời câu hỏi", title: "The skeleton – answer the questions", src: "Cuốn xanh – Chapter 3, Task 1",
-      prompt: "Answer the questions in full sentences:\n1. What would happen if the body did not contain bones?\n2. What is the purpose of the bones that form the spine?\n3. What is one of the functions of the leg bones?\n4. How do bones facilitate movement and what do they provide protection for?\n5. What is stored and produced in bone?",
-      min: 60, max: 140, terms: ["support", "spine", "muscles", "ribs", "skull", "calcium", "blood cells"],
-      model: "1. Without bones, the body would lie flat, like a pool of liquid.\n2. The bones that form the spine allow a person to sit up straight.\n3. The leg bones support the weight of the body so that standing up is possible.\n4. Muscles are attached to bones, so when muscles move, bones move too. Bones protect the organs beneath them: the ribs protect the lungs and heart and the skull protects the brain.\n5. Calcium and fat are stored in bone, and blood cells are made there." },
-    { id: "u3w2", kind: "Định nghĩa thuật ngữ", title: "Define bone and joint terms", src: "Dựa trên Unit 3 cuốn hồng",
-      prompt: "Write one sentence to define each term, using the word parts you have learnt:\n1. Osteoporosis / Osteopenia\n2. Arthrodesis\n3. Chondritis\n4. Costectomy\n5. Lordosis",
-      min: 40, max: 120, terms: ["bone tissue", "joint", "cartilage", "rib", "spine", "inflammation"],
-      model: "1. Osteopenia is a deficiency of bone tissue.\n2. Arthrodesis is the surgical fusion of two bones to stiffen a joint.\n3. Chondritis is inflammation of cartilage.\n4. Costectomy is the surgical removal of a rib or ribs.\n5. Lordosis is an abnormal increase in the forward curvature of the lower or lumbar spine." },
-    { id: "u3w3", kind: "Viết tóm tắt", title: "Summary: the five functions of bones", src: "Dựa trên bài đọc Chapter 3",
-      prompt: "Write a paragraph (80–120 words) summarising the five functions of the skeleton. Give one example for each function.",
-      min: 80, max: 120, terms: ["support", "shape", "movement", "protect", "storage", "calcium", "blood cells", "skull", "ribs"],
-      model: "The skeleton has five main functions. Firstly, bones support the body and give it shape; for example, the spine allows us to sit up straight and the leg bones carry the body's weight. Secondly, they make movement possible, because muscles are attached to bones and pull on them when they contract. Thirdly, bones protect the organs beneath them: the ribs protect the heart and lungs, and the skull protects the brain. Fourthly, bone is a storage place for minerals such as calcium and for fat. Finally, blood cells are produced in the red bone marrow. Together, these functions show that bones are living, active organs." }
   ]
 }
 ];

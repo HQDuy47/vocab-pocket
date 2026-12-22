@@ -1,14 +1,17 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { streak } from './shared/store.js';
+import { useContentStore } from './shared/content.js';
+import { useProgressStore } from './shared/store.js';
 import { fx } from './shared/fx.js';
 
+const content = useContentStore();
+content.load();
+const { streak } = useProgressStore();
 const route = useRoute();
 const tabs = [
   { to: '/hoc', label: 'Học', icon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>' },
   { to: '/luyen-tap', label: 'Luyện tập', icon: '<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M8 10v4M6 12h4M15 11h.01M18 13h.01"/>' },
-  { to: '/viet', label: 'Viết', icon: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>' },
   { to: '/tien-do', label: 'Tiến độ', icon: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' },
 ];
 
@@ -56,6 +59,11 @@ const active = to => route.path === to || route.path.startsWith(to + '/');
     <form method="dialog"><button class="btn">Đã hiểu</button></form>
   </dialog>
   <main class="wrap" aria-live="polite">
-    <RouterView :key="route.fullPath" />
+    <p v-if="content.status === 'loading'" class="mute">Đang tải bài học…</p>
+    <template v-else-if="content.status === 'error'">
+      <p>Không tải được bài học. Kiểm tra kết nối mạng rồi thử lại.</p>
+      <div class="actions"><button class="btn" type="button" @click="content.load">Thử lại</button></div>
+    </template>
+    <RouterView v-else :key="route.fullPath" />
   </main>
 </template>

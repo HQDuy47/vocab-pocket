@@ -1,10 +1,11 @@
 <script setup>
-import { unitById } from '../../shared/store.js';
+import { useContentStore } from '../../shared/content.js';
 import BackButton from '../../shared/components/BackButton.vue';
 import VocabTab from './components/VocabTab.vue';
 import ReadingTab from './components/ReadingTab.vue';
 import ExerciseListTab from './components/ExerciseListTab.vue';
 
+const { unitById } = useContentStore();
 const props = defineProps({ uid: String, sub: { type: String, default: 'vocab' } });
 const u = unitById(props.uid);
 const subs = [['vocab', 'Từ vựng'], ['read', 'Bài đọc'], ['ex', 'Bài tập']];

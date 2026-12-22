@@ -1,12 +1,16 @@
 <script setup>
 import { ref, reactive, onUnmounted } from 'vue';
 import { shuffle, speak } from '../../shared/utils.js';
-import { S, vocabOf, grade, markDay } from '../../shared/store.js';
+import { useContentStore } from '../../shared/content.js';
+import { useProgressStore } from '../../shared/store.js';
 import { fx } from '../../shared/fx.js';
 import CountUp from '../../shared/components/CountUp.vue';
 import BackButton from '../../shared/components/BackButton.vue';
 import ProgressBar from '../../shared/components/ProgressBar.vue';
 
+const { vocabOf } = useContentStore();
+const S = useProgressStore();
+const { grade, markDay } = S;
 const props = defineProps({ uid: String });
 const key = props.uid ?? 'all';
 

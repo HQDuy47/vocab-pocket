@@ -1,10 +1,11 @@
 import { createApp } from 'vue';
+import { createPinia } from 'pinia';
 import App from './App.vue';
 import { router } from './router.js';
 import './styles/main.css';
 
 try { window.speechSynthesis?.getVoices(); } catch (e) {}
-createApp(App).use(router).mount('#app');
+createApp(App).use(createPinia()).use(router).mount('#app');
 
 // fetch every page's chunk while idle, so the first tap on a tab doesn't wait on the network
 const idle = window.requestIdleCallback || (f => setTimeout(f, 1500));

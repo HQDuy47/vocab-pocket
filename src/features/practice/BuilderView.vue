@@ -1,16 +1,18 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
-import { UNITS } from '../../data/units.js';
 import { shuffle, speak } from '../../shared/utils.js';
-import { VMAP, grade, markDay } from '../../shared/store.js';
+import { useContentStore } from '../../shared/content.js';
+import { useProgressStore } from '../../shared/store.js';
 import { fx } from '../../shared/fx.js';
 import CountUp from '../../shared/components/CountUp.vue';
 import BackButton from '../../shared/components/BackButton.vue';
 import ProgressBar from '../../shared/components/ProgressBar.vue';
 import SpeakIcon from '../../shared/components/SpeakIcon.vue';
 
+const { units, vocabMap } = useContentStore();
+const { grade, markDay } = useProgressStore();
 const props = defineProps({ uid: String });
-const pool = UNITS.filter(u => !props.uid || u.id === props.uid).flatMap(u => u.build);
+const pool = units.filter(u => !props.uid || u.id === props.uid).flatMap(u => u.build);
 const allParts = [...new Set(pool.flatMap(b => b[1]))];
 
 const rounds = ref([]), i = ref(0), right = ref(0);
@@ -34,7 +36,7 @@ function check() {
   const ok = picked.value.map(c => c.p).join('|') === parts.join('|');
   result.value = ok; if (ok) right.value++;
   ok ? fx.ok() : fx.bad();
-  if (VMAP[term]) grade(term, ok); else markDay();
+  if (vocabMap[term]) grade(term, ok); else markDay();
 }
 </script>
 

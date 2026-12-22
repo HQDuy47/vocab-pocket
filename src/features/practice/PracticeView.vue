@@ -1,15 +1,18 @@
 <script setup>
 import { useRouter } from 'vue-router';
-import { UNITS } from '../../data/units.js';
-import { S, due } from '../../shared/store.js';
+import { useContentStore } from '../../shared/content.js';
+import { useProgressStore } from '../../shared/store.js';
 
+const { units } = useContentStore();
+const S = useProgressStore();
+const { due } = S;
 const props = defineProps({ uid: String });
 const router = useRouter();
 const d = due(props.uid).length;
 const best = S.best[props.uid ?? 'all'];
 const q = props.uid ? `?u=${props.uid}` : '';
 const open = (path, extra = '') => router.push(`/luyen-tap/${path}${q}${extra && (q ? '&' : '?') + extra}`);
-const choices = [[null, 'Tất cả chủ đề'], ...UNITS.map(u => [u.id, u.vi])];
+const choices = [[null, 'Tất cả chủ đề'], ...units.map(u => [u.id, u.vi])];
 </script>
 
 <template>

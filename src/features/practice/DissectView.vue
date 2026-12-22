@@ -1,9 +1,9 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
-import { UNITS } from '../../data/units.js';
 import { PART_MEANINGS } from '../../data/parts.js';
 import { shuffle, speak } from '../../shared/utils.js';
-import { ALLV, VMAP, grade, markDay } from '../../shared/store.js';
+import { useContentStore } from '../../shared/content.js';
+import { useProgressStore } from '../../shared/store.js';
 import { fx } from '../../shared/fx.js';
 import { segments, cuts } from './lib/dissect.js';
 import BackButton from '../../shared/components/BackButton.vue';
@@ -11,10 +11,12 @@ import ProgressBar from '../../shared/components/ProgressBar.vue';
 import SpeakIcon from '../../shared/components/SpeakIcon.vue';
 import CountUp from '../../shared/components/CountUp.vue';
 
+const { units, allVocab, vocabMap } = useContentStore();
+const { grade, markDay } = useProgressStore();
 const props = defineProps({ uid: String });
-const pool = UNITS.filter(u => !props.uid || u.id === props.uid).flatMap(u => u.build);
+const pool = units.filter(u => !props.uid || u.id === props.uid).flatMap(u => u.build);
 const MEAN = { ...PART_MEANINGS };
-for (const v of ALLV) for (const f of v.t.split(/,\s*/)) MEAN[f.trim()] ??= v.v;
+for (const v of allVocab) for (const f of v.t.split(/,\s*/)) MEAN[f.trim()] ??= v.v;
 const KIND = { pre: 'tiền tố', root: 'gốc từ', suf: 'hậu tố' };
 
 const rounds = ref([]), i = ref(0), clean = ref(0);
@@ -51,7 +53,7 @@ function cut(g) {
   if (!done.value) return fx.ok();
   fx.ok(); speak(term.value);
   if (!wrong.value) clean.value++;
-  if (VMAP[term.value]) grade(term.value, !wrong.value); else markDay();
+  if (vocabMap[term.value]) grade(term.value, !wrong.value); else markDay();
 }
 // letters after each cut sit at the segment colour once the whole term is open
 const chClass = k => done.value ? segs.value[segOf.value[k]].kind : null;

@@ -1,10 +1,11 @@
 <script setup>
 import { ref } from 'vue';
-import { unitById } from '../../shared/store.js';
+import { useContentStore } from '../../shared/content.js';
 import BackButton from '../../shared/components/BackButton.vue';
 import MatchExercise from './components/MatchExercise.vue';
 import QuizExercise from './components/QuizExercise.vue';
 
+const { unitById } = useContentStore();
 const props = defineProps({ uid: String, eid: String });
 const u = unitById(props.uid);
 const e = u?.ex.find(x => x.id === props.eid);

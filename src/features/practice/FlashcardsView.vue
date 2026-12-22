@@ -2,16 +2,20 @@
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { shuffle, speak } from '../../shared/utils.js';
-import { S, VMAP, vocabOf, due, grade } from '../../shared/store.js';
+import { useContentStore } from '../../shared/content.js';
+import { useProgressStore } from '../../shared/store.js';
 import { fx } from '../../shared/fx.js';
 import CountUp from '../../shared/components/CountUp.vue';
 import BackButton from '../../shared/components/BackButton.vue';
 import ProgressBar from '../../shared/components/ProgressBar.vue';
 import SpeakIcon from '../../shared/components/SpeakIcon.vue';
 
+const { vocabMap, vocabOf } = useContentStore();
+const S = useProgressStore();
+const { due, grade } = S;
 const props = defineProps({ uid: String, review: Boolean });
 const router = useRouter();
-const newDeck = () => props.review ? shuffle(due(props.uid)).map(t => VMAP[t]) : shuffle(vocabOf(props.uid)).slice(0, 20);
+const newDeck = () => props.review ? shuffle(due(props.uid)).map(t => vocabMap[t]) : shuffle(vocabOf(props.uid)).slice(0, 20);
 const deck = ref(newDeck());
 const i = ref(0), known = ref(0), flipped = ref(false), seen = ref(false);
 const flip = () => { flipped.value = !flipped.value; seen.value = true; };

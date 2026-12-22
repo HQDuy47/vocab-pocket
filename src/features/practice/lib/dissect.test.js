@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { segments, cuts } from './dissect.js';
-import { UNITS } from '../../../data/units.js';
+import { UNITS } from '../../../../mock/units.js';
 
 describe('segments', () => {
   it('drops the combining vowel before a vowel', () => {

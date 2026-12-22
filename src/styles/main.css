@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · genre: playful · theme: Hum (deal 1/3, seed daily-study-tool-medical-29d5·6e9a2328·2026-12-21·r0) · redesign: full
- * nav: kept shell, a paper top bar and four tabs (bottom bar under 47.5rem) · signature: the flashcard as card stock, a cut sheet that flips · states: empty (no due words, no history), done (results)
+ * nav: kept shell, a paper top bar and three tabs (bottom bar under 47.5rem) · signature: the flashcard as card stock, a cut sheet that flips · states: empty (no due words, no history), done (results)
  * axes: light/rounded-sans/chromatic-yellow · posture: full-palette · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, an app keeps its shell and tabs; varied what leads each screen instead (the due count on a pear sheet, the card itself) */
 /* Hallmark · waive 12 · .btn only, the primary control · Hum declares the spring posture on its primary control */
@@ -47,7 +47,7 @@ dialog.sheet .btn { width: 100%; margin-top: var(--space-md); }
 @keyframes sheet-in { from { translate: 0 40px; opacity: 0; } }
 
 nav.tabs { will-change: transform; position: fixed; bottom: 0; left: 50%; translate: -50% 0; width: min(100%, var(--frame)); z-index: var(--z-sticky-nav);
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2xs);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xs);
   padding: var(--space-xs) var(--space-xs) calc(var(--space-xs) + env(safe-area-inset-bottom)); background: var(--grain), var(--color-card); border-top: var(--rule-hair) solid var(--color-rule);
   -webkit-user-select: none; user-select: none; }
 nav.tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2xs); min-height: 56px;
@@ -73,7 +73,7 @@ nav.tabs a svg { transition: background-color var(--dur-short) var(--ease-snap),
 nav.tabs a:active svg { scale: .9; }
 nav.tabs a[aria-current=page] svg { animation: tab-pop var(--dur-long) var(--ease-spring); }
 @keyframes tab-pop { from { scale: .6; } }
-.card, .unit, .opt, .game, .wcard, .stat { -webkit-tap-highlight-color: transparent; }
+.card, .unit, .opt, .game, .stat { -webkit-tap-highlight-color: transparent; }
 
 
 /* ---------- surfaces ---------- */
@@ -86,7 +86,6 @@ nav.tabs a[aria-current=page] svg { animation: tab-pop var(--dur-long) var(--eas
 .sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin: var(--space-xl) 0 var(--space-sm); }
 .sec-h h2 { font-size: var(--text-xl); }
 .note { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); max-width: 72ch; }
-mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); color: inherit; border-radius: 4px; padding: 0 var(--space-3xs); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .page-h { font-size: var(--text-2xl); margin-bottom: var(--space-xs); }
 
 /* ---------- controls: card stock ---------- */
@@ -118,7 +117,7 @@ mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); co
 .search, .input { width: 100%; min-height: 52px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-input);
   background: var(--color-card); color: var(--color-ink); font-size: var(--text-md); }
 .input { font-size: var(--text-lg); }
-.search:focus-visible, .input:focus-visible, textarea.wr:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -1px; }
+.search:focus-visible, .input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -1px; }
 .input.ok { border-color: var(--color-ok); background: var(--color-ok-bg); }
 .input.bad { border-color: var(--color-bad); background: var(--color-bad-bg); }
 .input:disabled { cursor: not-allowed; }
@@ -131,6 +130,7 @@ mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); co
 .today .btn { background: var(--grain), var(--color-ink); color: var(--color-paper); box-shadow: 0 var(--edge) 0 0 var(--color-ink-2); margin-top: auto; }
 .today svg.deco { position: absolute; right: -24px; bottom: -32px; width: 200px; color: var(--color-accent-deep); pointer-events: none; }
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+.hero .stat:first-child { grid-column: 1 / -1; }
 .stat { padding: var(--space-md); border-radius: var(--radius-card); background: var(--grain), var(--color-card); box-shadow: var(--shadow-card); }
 .stat b { display: block; font-size: var(--text-3xl); font-weight: 600; line-height: 1.1; letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
 .stat span { font-size: var(--text-sm); color: var(--color-muted); }
@@ -265,31 +265,6 @@ mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); co
 .fc .term { font-size: clamp(1.728rem, 7vw, 2.986rem); font-weight: 600; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; }
 .fc .bk2 .vi { font-size: var(--text-2xl); font-weight: 600; }
 
-/* ---------- writing ---------- */
-textarea.wr { width: 100%; min-height: 280px; padding: var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-input); background: var(--grain), var(--color-card);
-  color: var(--color-ink); font-size: var(--text-md); line-height: 1.65; resize: vertical; }
-.prompt { white-space: pre-line; }
-.terms { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-sm); }
-.terms .tag.on { background: var(--color-ok-bg); color: var(--color-ok); }
-.cmp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
-.cmp .card { white-space: pre-line; line-height: 1.65; }
-.cmp h3 { margin-bottom: var(--space-xs); font-size: var(--text-lg); }
-.rub { display: grid; gap: var(--space-md); }
-.rub .r { display: grid; gap: var(--space-xs); }
-.rub .sc { display: flex; gap: var(--space-xs); }
-.rub .sc button { flex: 1; min-height: 44px; border: 0; border-radius: var(--radius-input); background: var(--grain), var(--color-card); color: var(--color-ink); font: inherit; font-weight: 600;
-  cursor: pointer; box-shadow: inset 0 0 0 1px var(--color-rule), 0 3px 0 0 var(--color-edge); transition: translate var(--dur-micro) var(--ease-snap); }
-.rub .sc button:hover { translate: 0 -1px; }
-.rub .sc button:active { translate: 0 2px; }
-.rub .sc button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.rub .sc button[aria-pressed=true] { background: var(--color-ink); color: var(--color-paper); box-shadow: 0 3px 0 0 var(--color-ink-2); }
-.wcard { display: grid; gap: var(--space-xs); text-align: left; border: 0; color: inherit; font: inherit; cursor: pointer; transition: translate var(--dur-short) var(--ease-snap); }
-.wcard:hover { translate: 0 -3px; }
-.wcard:active { translate: 0 1px; }
-.wcard:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.wcard b { font-size: var(--text-lg); font-weight: 600; }
-.wcard .tag { justify-self: start; }
-
 /* ---------- progress ---------- */
 table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 th, td { padding: var(--space-sm) var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); text-align: left; }
@@ -374,7 +349,7 @@ details.note p { margin: var(--space-xs) 0; }
 
 /* touch screens keep :hover after a tap; drop the lift there so cards don't stay floating */
 @media (hover: none) {
-  .unit:hover:not(:active), .game:hover:not(:active), .wcard:hover:not(:active), .btn:hover:not(:active):not(:disabled), .seg button:hover:not(:active), .spk:hover:not(:active), .chip:hover:not(:active):not(:disabled), .pc:hover:not(:active):not(:disabled) { translate: none; }
+  .unit:hover:not(:active), .game:hover:not(:active), .btn:hover:not(:active):not(:disabled), .seg button:hover:not(:active), .spk:hover:not(:active), .chip:hover:not(:active):not(:disabled), .pc:hover:not(:active):not(:disabled) { translate: none; }
   .unit:hover:not(:active) { box-shadow: var(--shadow-card); }
   .btn:hover:not(:active):not(:disabled) { --edge: 5px; }
   .opt:hover:not(:active):not(:disabled) { translate: none; box-shadow: inset 0 0 0 1px var(--color-rule), 0 4px 0 0 var(--color-edge); }
@@ -397,7 +372,6 @@ details.note p { margin: var(--space-xs) 0; }
   nav.tabs a[aria-current=page] { background: var(--grain), var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 3px 0 0 var(--color-accent-deep); }
   main.wrap { grid-column: 2; grid-row: 2; width: 100%; max-width: 1040px; margin: 0 auto; padding: var(--space-lg) var(--space-xl) var(--space-2xl); }
   .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-  .cmp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ana { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }

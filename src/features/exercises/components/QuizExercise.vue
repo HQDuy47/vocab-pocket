@@ -1,12 +1,13 @@
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue';
 import { esc, shuffle, norm } from '../../../shared/utils.js';
-import { flagWrong, flagRight, saveExResult } from '../../../shared/store.js';
+import { useProgressStore } from '../../../shared/store.js';
 import ProgressBar from '../../../shared/components/ProgressBar.vue';
 import { fx } from '../../../shared/fx.js';
 import CountUp from '../../../shared/components/CountUp.vue';
 import { toQuestion } from '../lib/questions.js';
 
+const { flagWrong, flagRight, saveExResult } = useProgressStore();
 const props = defineProps({ ex: Object, next: String });
 defineEmits(['again']);
 

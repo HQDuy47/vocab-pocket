@@ -1,13 +1,16 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { shuffle, speak } from '../../shared/utils.js';
-import { VMAP, grade } from '../../shared/store.js';
+import { useContentStore } from '../../shared/content.js';
+import { useProgressStore } from '../../shared/store.js';
 import { fx } from '../../shared/fx.js';
 import { DIAGRAMS } from './anatomy.js';
 import BackButton from '../../shared/components/BackButton.vue';
 import ProgressBar from '../../shared/components/ProgressBar.vue';
 import CountUp from '../../shared/components/CountUp.vue';
 
+const { vocabMap } = useContentStore();
+const { grade } = useProgressStore();
 const props = defineProps({ uid: String });
 const forUnit = DIAGRAMS.filter(d => d.units.includes(props.uid));
 const avail = forUnit.length ? forUnit : DIAGRAMS;
@@ -17,7 +20,7 @@ const queue = ref([]), qi = ref(0), found = ref(new Set()), missed = ref(new Set
 const shake = ref(null), last = ref(null), sel = ref(null), pct = ref(null);
 const target = computed(() => queue.value[qi.value]);
 const lit = computed(() => new Set([...found.value, sel.value]));
-const info = t => VMAP[t] || { t, m: '', v: '' };
+const info = t => vocabMap[t] || { t, m: '', v: '' };
 
 function start(d = dg.value) {
   dg.value = d;
@@ -35,7 +38,7 @@ function tap(p) {
     return;
   }
   found.value = new Set(found.value).add(p.t);
-  if (VMAP[p.t]) grade(p.t, !missed.value.has(p.t));
+  if (vocabMap[p.t]) grade(p.t, !missed.value.has(p.t));
   speak(p.t); last.value = p.t;
   if (++qi.value < queue.value.length) return fx.ok();
   pct.value = Math.round((queue.value.length - missed.value.size) / queue.value.length * 100);

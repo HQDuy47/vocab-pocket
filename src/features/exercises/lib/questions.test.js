@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { splitOk, toQuestion } from './questions.js';
-import { UNITS } from '../../../data/units.js';
+import { UNITS } from '../../../../mock/units.js';
 
 describe('splitOk', () => {
   it('accepts the combining vowel written or omitted', () => {

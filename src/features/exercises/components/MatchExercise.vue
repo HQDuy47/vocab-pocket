@@ -1,11 +1,12 @@
 <script setup>
 import { ref, reactive } from 'vue';
 import { shuffle } from '../../../shared/utils.js';
-import { flagWrong, flagRight, saveExResult } from '../../../shared/store.js';
+import { useProgressStore } from '../../../shared/store.js';
 import { fx } from '../../../shared/fx.js';
 import CountUp from '../../../shared/components/CountUp.vue';
 import ProgressBar from '../../../shared/components/ProgressBar.vue';
 
+const { flagWrong, flagRight, saveExResult } = useProgressStore();
 const props = defineProps({ ex: Object, list: String });
 defineEmits(['again']);
 
