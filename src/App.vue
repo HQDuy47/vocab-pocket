@@ -2,11 +2,13 @@
 import { ref, computed, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useContentStore } from './shared/content.js';
+import { useAccountStore } from './shared/account.js';
 import { useProgressStore } from './shared/store.js';
 import { fx } from './shared/fx.js';
 
 const content = useContentStore();
 content.load();
+useAccountStore(); // khôi phục phiên đăng nhập và bắt đầu đồng bộ
 const { streak } = useProgressStore();
 const route = useRoute();
 const tabs = [

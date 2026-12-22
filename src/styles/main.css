@@ -278,6 +278,15 @@ details.note summary { cursor: pointer; min-height: 44px; display: inline-flex; 
 details.note summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 details.note p { margin: var(--space-xs) 0; }
 
+/* ---------- account ---------- */
+.account { display: grid; gap: var(--space-xs); max-width: 30rem; margin-top: var(--space-md); }
+.account p { margin: 0; overflow-wrap: anywhere; }
+.account label { font-weight: 600; }
+.account .input + label { margin-top: var(--space-xs); }
+.form-err { color: var(--color-bad); font-weight: 600; }
+.acc-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-md); overflow-wrap: anywhere; }
+a.btn { text-decoration: none; }
+
 /* ---------- anatomy labelling ---------- */
 .ana { display: grid; gap: var(--space-md); }
 /* phone: question first, diagram fills the rest of the screen */

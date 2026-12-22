@@ -3,9 +3,11 @@ import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { dayStr } from '../../shared/utils.js';
 import { useContentStore } from '../../shared/content.js';
+import { useAccountStore } from '../../shared/account.js';
 import { useProgressStore } from '../../shared/store.js';
 
 const { units, allVocab, vocabMap } = useContentStore();
+const account = useAccountStore();
 const S = useProgressStore();
 const { streak, unitPct, unitAvg, resetProgress } = S;
 const router = useRouter();
@@ -24,6 +26,10 @@ function reset() { if (sure.value) { resetProgress(); sure.value = false; } else
 
 <template>
   <h2 class="page-h">Tiến độ của bạn</h2>
+  <div class="card acc-row">
+    <span>{{ !account.email ? 'Đăng nhập để học tiếp trên máy khác.' : account.status === 'error' ? 'Chưa đồng bộ được với tài khoản.' : account.email }}</span>
+    <RouterLink class="btn ghost" to="/tien-do/tai-khoan">{{ account.email ? 'Tài khoản' : 'Đăng nhập' }}</RouterLink>
+  </div>
   <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:var(--space-md) 0">
     <div class="stat"><b>{{ streak() }}</b><span>ngày liên tiếp</span></div>
     <div class="stat"><b>{{ S.days.length }}</b><span>ngày đã học</span></div>
@@ -60,7 +66,7 @@ function reset() { if (sure.value) { resetProgress(); sure.value = false; } else
 
   <details class="note">
     <summary>Xóa toàn bộ tiến độ</summary>
-    <p>Tiến độ chỉ lưu trên trình duyệt này. Xóa sẽ không khôi phục được.</p>
+    <p>{{ account.email ? 'Tiến độ sẽ bị xóa khỏi tài khoản và mọi máy đang đăng nhập.' : 'Tiến độ chỉ lưu trên trình duyệt này.' }} Xóa sẽ không khôi phục được.</p>
     <button class="btn ghost" @click="reset">{{ sure ? 'Chạm lần nữa để xác nhận' : 'Xóa tiến độ' }}</button>
   </details>
 </template>

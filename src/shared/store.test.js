@@ -10,7 +10,7 @@ const KEY = 'medeng.v1', term = UNITS[0].vocab[0][0];
 let disk;
 beforeEach(() => {
   disk = {};
-  vi.stubGlobal('localStorage', { getItem: k => disk[k] ?? null, setItem: (k, v) => { disk[k] = v; } });
+  vi.stubGlobal('localStorage', { getItem: k => disk[k] ?? null, setItem: (k, v) => { disk[k] = v; }, removeItem: k => { delete disk[k]; } });
   setActivePinia(createPinia());
   useContentStore().units = UNITS;
 });
@@ -42,5 +42,5 @@ test('reset clears saved progress', async () => {
   const s = useProgressStore();
   s.resetProgress();
   await nextTick();
-  expect(JSON.parse(disk[KEY])).toEqual({ ex: {}, cards: {}, days: [], writing: [], drafts: {}, best: {} });
+  expect(JSON.parse(disk[KEY])).toEqual({ ex: {}, cards: {}, days: [], writing: [], drafts: {}, best: {}, reset: 0 });
 });

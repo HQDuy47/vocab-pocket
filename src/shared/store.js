@@ -2,22 +2,44 @@
 import { reactive, toRefs, watch } from 'vue';
 import { defineStore } from 'pinia';
 import { useContentStore } from './content.js';
+import { fresh, mergeProgress, same } from './merge.js';
 import { dayStr, addDays, norm } from './utils.js';
 
 const KEY = 'medeng.v1'; // giữ key cũ để không mất tiến độ của bản HTML
+const USER_KEY = 'medeng.uid';
 const INTERVALS = [0, 1, 2, 4, 8, 16, 32];
-// writing, drafts: bài của tính năng luyện viết đã bỏ; giữ lại để không mất bài đã lưu và để nút xóa tiến độ vẫn xóa được
-const fresh = () => ({ ex: {}, cards: {}, days: [], writing: [], drafts: {}, best: {} });
 const keyWords = t => t.split(/,\s*/).map(s => s.trim().toLowerCase()).filter(Boolean);
 
 export const useProgressStore = defineStore('progress', () => {
   const content = useContentStore();
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  const S = reactive({ ...fresh(), ...saved });
-  watch(S, () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, { deep: true });
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  // mỗi tài khoản có bản lưu riêng trên máy, để hai người dùng chung máy không lẫn tiến độ
+  const keyOf = uid => uid ? `${KEY}.${uid}` : KEY;
+  let user = null;
+  try { user = localStorage.getItem(USER_KEY); } catch (e) {}
+  const S = reactive({ ...fresh(), ...read(keyOf(user)) });
+  const save = () => { try { localStorage.setItem(keyOf(user), JSON.stringify(S)); return true; } catch (e) { return false; } };
+  watch(S, save, { deep: true });
 
-  const resetProgress = () => Object.assign(S, fresh());
+  function switchUser(uid) {
+    if (uid === user) return;
+    save();
+    user = uid;
+    try { uid ? localStorage.setItem(USER_KEY, uid) : localStorage.removeItem(USER_KEY); } catch (e) {}
+    Object.assign(S, fresh(), read(keyOf(uid)));
+  }
+  // gộp bản trên tài khoản, và phần đã học trước khi đăng nhập, vào máy này; trả về bản cần lưu lên tài khoản
+  function absorb(remote) {
+    let m = mergeProgress(S, remote);
+    const guest = user && read(KEY);
+    if (guest) m = mergeProgress(m, { ...guest, reset: m.reset });
+    m = JSON.parse(JSON.stringify(m));
+    if (!same(m, S)) Object.assign(S, JSON.parse(JSON.stringify(m)));
+    if (save() && guest) localStorage.removeItem(KEY);
+    return m;
+  }
+
+  const resetProgress = () => Object.assign(S, fresh(), { reset: user ? Math.max(Date.now(), S.reset + 1) : 0 });
   const markDay = () => { const t = dayStr(); if (!S.days.includes(t)) S.days.push(t); };
   function streak() {
     const set = new Set(S.days); let n = 0; const d = new Date();
@@ -62,5 +84,5 @@ export const useProgressStore = defineStore('progress', () => {
     return a.length ? Math.round(a.reduce((p, c) => p + c, 0) / a.length) : null;
   }
 
-  return { ...toRefs(S), resetProgress, markDay, streak, grade, due, flagWrong, flagRight, saveExResult, unitPct, unitAvg };
+  return { ...toRefs(S), switchUser, absorb, resetProgress, markDay, streak, grade, due, flagWrong, flagRight, saveExResult, unitPct, unitAvg };
 });

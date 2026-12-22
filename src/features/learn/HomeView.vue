@@ -1,4 +1,5 @@
 <script setup>
+import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useContentStore } from '../../shared/content.js';
 import { useProgressStore } from '../../shared/store.js';
@@ -7,11 +8,11 @@ const { units } = useContentStore();
 const S = useProgressStore();
 const { due, streak, unitPct, unitAvg } = S;
 const router = useRouter();
-const d = due().length;
-const learned = Object.values(S.cards).filter(c => c.b >= 2).length;
-const started = Object.keys(S.cards).length > 0;
-const next = units.find(u => unitPct(u) < 100) || units[0];
-const goToday = () => router.push(d ? '/luyen-tap/flashcard?review=1' : `/hoc/${next.id}/vocab`);
+const d = computed(() => due().length);
+const learned = computed(() => Object.values(S.cards).filter(c => c.b >= 2).length);
+const started = computed(() => Object.keys(S.cards).length > 0);
+const next = computed(() => units.find(u => unitPct(u) < 100) || units[0]);
+const goToday = () => router.push(d.value ? '/luyen-tap/flashcard?review=1' : `/hoc/${next.value.id}/vocab`);
 </script>
 
 <template>
@@ -39,5 +40,5 @@ const goToday = () => router.push(d ? '/luyen-tap/flashcard?review=1' : `/hoc/${
       <span class="meta"><span>{{ unitPct(u) }}% đã làm</span><span v-if="unitAvg(u) != null">điểm TB {{ unitAvg(u) }}%</span></span>
     </button>
   </div>
-  <p class="note">Câu hỏi trích từ <i>English in Medicine: A Handbook for Health Professions</i> và <i>English in Medicine for Postgraduates</i> (ĐH Y Dược TP.HCM). Đáp án, lời giải thích và nghĩa tiếng Việt do người biên soạn app soạn, cần giáo viên kiểm tra. Tiến độ được lưu trên trình duyệt này.</p>
+  <p class="note">Câu hỏi trích từ <i>English in Medicine: A Handbook for Health Professions</i> và <i>English in Medicine for Postgraduates</i> (ĐH Y Dược TP.HCM). Đáp án, lời giải thích và nghĩa tiếng Việt do người biên soạn app soạn, cần giáo viên kiểm tra. Tiến độ được lưu trên trình duyệt này, và trong tài khoản nếu bạn đăng nhập ở mục Tiến độ.</p>
 </template>
