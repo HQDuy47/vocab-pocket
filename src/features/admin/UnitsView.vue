@@ -20,17 +20,20 @@ const list = computed(() => {
 </script>
 
 <template>
-  <div class="sec-h"><h2>Bài học</h2><RouterLink class="btn" to="/quan-tri/bai-hoc/moi">Thêm bài học</RouterLink></div>
+  <div class="abar"><h1>Bài học</h1><RouterLink class="btn" to="/quan-tri/bai-hoc/moi">Thêm bài học</RouterLink></div>
   <Skeleton v-if="content.status === 'loading'" />
   <template v-else-if="content.status === 'error'">
     <p>Không tải được bài học.</p>
     <div class="actions"><button class="btn ghost" type="button" @click="load">Thử lại</button></div>
   </template>
   <p v-if="failed" class="form-err" role="alert">Không tải được các bản nháp. Tải lại trang để thử lại.</p>
-  <div v-if="content.status === 'ready'" class="card" style="padding:var(--space-2xs)">
-    <button v-for="{ u, tag } in list" :key="u.id" class="exrow" type="button" @click="$router.push(`/quan-tri/bai-hoc/${u.id}`)">
-      <span class="ti"><b>{{ u.position }}. {{ u.vi || 'Chưa đặt tên' }}</b> <span v-if="tag" class="tag">{{ tag }}</span><br><span class="mute small">{{ u.title }}</span></span>
-      <span class="mute small">{{ u.vocab.length }} từ, {{ u.ex.length }} bài tập</span>
-    </button>
-  </div>
+  <div v-if="content.status === 'ready'" class="card grid-t"><table>
+    <thead><tr><th>Thứ tự</th><th>Bài học</th><th>Từ vựng</th><th>Bài tập</th><th>Trạng thái</th></tr></thead>
+    <tbody><tr v-for="{ u, tag } in list" :key="u.id" class="go" @click="$router.push(`/quan-tri/bai-hoc/${u.id}`)">
+      <td>{{ u.position }}</td>
+      <td class="main"><RouterLink :to="`/quan-tri/bai-hoc/${u.id}`" @click.stop>{{ u.vi || 'Chưa đặt tên' }}</RouterLink><br><span class="mute">{{ u.title }}</span></td>
+      <td>{{ u.vocab.length }}</td><td>{{ u.ex.length }}</td>
+      <td><span class="tag" :class="{ live: !tag }">{{ tag || 'Đã đăng' }}</span></td>
+    </tr></tbody>
+  </table></div>
 </template>

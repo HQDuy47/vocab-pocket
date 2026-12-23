@@ -17,26 +17,35 @@ async function check() {
   if (account.email === email) state.value = next;
 }
 watch(() => account.email, check, { immediate: true });
-const tabs = [['/quan-tri/bai-hoc', 'Bài học'], ['/quan-tri/nguoi-dung', 'Người dùng']];
+const tabs = [
+  { to: '/quan-tri/bai-hoc', label: 'Bài học', icon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>' },
+  { to: '/quan-tri/nguoi-dung', label: 'Người dùng', icon: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.1.8 3.5 2.8 3.5 5.4"/>' },
+];
 </script>
 
 <template>
-  <div class="admin">
-    <div class="sec-h"><h1>Quản trị</h1><RouterLink to="/hoc">Về app học</RouterLink></div>
-    <LoginForm v-if="!account.email" />
-    <Skeleton v-else-if="state === 'checking'" label="Đang kiểm tra quyền…" />
-    <p v-else-if="state === 'denied'">Tài khoản {{ account.email }} không có quyền quản trị.</p>
-    <template v-else-if="state === 'error'">
-      <p>Không kiểm tra được quyền quản trị. Kiểm tra mạng và chắc chắn đã chạy supabase/admin.sql.</p>
-      <div class="actions"><button class="btn" type="button" @click="check">Thử lại</button></div>
-    </template>
-    <template v-else>
-      <nav class="seg" aria-label="Quản trị">
-        <RouterLink v-for="[to, label] in tabs" :key="to" :to="to" custom v-slot="{ navigate }">
-          <button type="button" :aria-pressed="route.path.startsWith(to)" @click="navigate">{{ label }}</button>
+  <div class="admin" :class="{ gate: !account.email || state !== 'ok' }">
+    <aside v-if="account.email && state === 'ok'">
+      <div class="brand"><img src="/icon.svg" alt="" width="32" height="32"><b>Quản trị</b></div>
+      <nav aria-label="Quản trị">
+        <RouterLink v-for="t in tabs" :key="t.to" :to="t.to" :aria-current="route.path.startsWith(t.to) ? 'page' : null">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" v-html="t.icon"></svg>{{ t.label }}
         </RouterLink>
       </nav>
-      <RouterView />
-    </template>
+      <div class="who"><span class="small mute">{{ account.email }}</span><RouterLink class="small" to="/hoc">Về app học</RouterLink></div>
+    </aside>
+    <div class="body">
+      <LoginForm v-if="!account.email" />
+      <Skeleton v-else-if="state === 'checking'" label="Đang kiểm tra quyền…" />
+      <template v-else-if="state === 'denied'">
+        <p>Tài khoản {{ account.email }} không có quyền quản trị.</p>
+        <div class="actions"><RouterLink class="btn" to="/hoc">Về app học</RouterLink></div>
+      </template>
+      <template v-else-if="state === 'error'">
+        <p>Không kiểm tra được quyền quản trị. Kiểm tra mạng và chắc chắn đã chạy supabase/admin.sql.</p>
+        <div class="actions"><button class="btn" type="button" @click="check">Thử lại</button></div>
+      </template>
+      <RouterView v-else />
+    </div>
   </div>
 </template>
