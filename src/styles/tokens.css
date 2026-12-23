@@ -8,7 +8,7 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(97.5% 0.005 265); --color-paper-2: oklch(45% 0.02 265 / 0.07); --color-paper-3: oklch(45% 0.02 265 / 0.13);
+  --color-paper: oklch(96% 0.004 265); --color-paper-2: oklch(45% 0.02 265 / 0.07); --color-paper-3: oklch(45% 0.02 265 / 0.13);
   --color-ink: oklch(20% 0.014 255); --color-ink-2: oklch(29% 0.014 255); --color-muted: oklch(43% 0.02 265);
   --color-rule: oklch(45% 0.02 265 / 0.16);
   --color-accent: oklch(87% 0.175 96); --color-accent-deep: oklch(72% 0.16 92); --color-accent-ink: oklch(20% 0.014 255);
@@ -29,7 +29,7 @@
   --color-flag: var(--color-bad); --color-sugar-edge: oklch(80% 0.05 236);
   --shadow-lift: var(--rim), 0 20px 44px -14px oklch(30% 0.05 265 / 0.28);
   /* liquid glass: --glass goes with --blur on floating controls; --surface is the unblurred content card */
-  --glass: linear-gradient(180deg, oklch(100% 0 0 / 0.62), oklch(100% 0 0 / 0.38)); --surface: oklch(100% 0 0 / 0.66); --blur: blur(18px) saturate(185%);
+  --glass: linear-gradient(180deg, oklch(100% 0 0 / 0.62), oklch(100% 0 0 / 0.38)); --surface: oklch(100% 0 0 / 0.82); --blur: blur(18px) saturate(185%);
   --rim: inset 0 1px 0.5px oklch(100% 0 0 / 0.95), inset 0 0 0 1px oklch(100% 0 0 / 0.5), inset 0 -1px 1px oklch(45% 0.03 265 / 0.08), 0 0 0 0.5px oklch(30% 0.03 265 / 0.12);
   --shadow-float: var(--rim), 0 2px 6px oklch(30% 0.05 265 / 0.08), 0 12px 32px -6px oklch(30% 0.05 265 / 0.24);
   --tint: linear-gradient(170deg, oklch(92% 0.15 101), oklch(85% 0.172 91));
