@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useAccountStore } from '../../shared/account.js';
+import Skeleton from '../../shared/components/Skeleton.vue';
 import LoginForm from '../account/components/LoginForm.vue';
 import { checkAdmin } from './api.js';
 
@@ -23,7 +24,7 @@ const tabs = [['/quan-tri/bai-hoc', 'Bài học'], ['/quan-tri/nguoi-dung', 'Ng�
   <div class="admin">
     <div class="sec-h"><h1>Quản trị</h1><RouterLink to="/hoc">Về app học</RouterLink></div>
     <LoginForm v-if="!account.email" />
-    <p v-else-if="state === 'checking'" class="mute">Đang kiểm tra quyền…</p>
+    <Skeleton v-else-if="state === 'checking'" label="Đang kiểm tra quyền…" />
     <p v-else-if="state === 'denied'">Tài khoản {{ account.email }} không có quyền quản trị.</p>
     <template v-else-if="state === 'error'">
       <p>Không kiểm tra được quyền quản trị. Kiểm tra mạng và chắc chắn đã chạy supabase/admin.sql.</p>

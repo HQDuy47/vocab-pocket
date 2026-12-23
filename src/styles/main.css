@@ -377,6 +377,16 @@ main.bare { display: grid; min-height: 100dvh; padding-top: calc(var(--space-md)
 .dx .pt.root { background: color-mix(in oklab, var(--color-accent) 55%, var(--color-card)); }
 .dx .pt.suf { background: var(--color-ok-bg); } .dx .pt.suf b { color: var(--color-ok); }
 
+/* ---------- loading skeleton ---------- */
+.skel { display: grid; gap: var(--space-md); margin-top: var(--space-md); }
+.skel > div { display: grid; gap: var(--space-xs); }
+.skel.card > div { padding: var(--space-xs); }
+.skel i { height: 14px; border-radius: var(--radius-pill); background: var(--color-paper-3); }
+.skel i:first-of-type { width: 45%; height: 20px; }
+.skel i:last-of-type { width: 75%; }
+@media (prefers-reduced-motion: no-preference) { .skel i { animation: skel 1.2s ease-in-out infinite alternate; } }
+@keyframes skel { to { opacity: .45; } }
+
 /* ---------- admin ---------- */
 .admin { min-width: 0; }
 .admin > .sec-h { margin-top: 0; }

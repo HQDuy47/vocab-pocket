@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref } from 'vue';
 import { onBeforeRouteLeave, useRouter } from 'vue-router';
 import { useContentStore } from '../../shared/content.js';
 import BackButton from '../../shared/components/BackButton.vue';
+import Skeleton from '../../shared/components/Skeleton.vue';
 import RowsEditor from './components/RowsEditor.vue';
 import { deleteDraft, deleteUnit, getDraft, getUnit, publishUnit, saveDraft } from './api.js';
 import { COLS, TYPES, cleanUnit, newExercise, newUnit, rowsOf, unitProblems } from './lib/unit.js';
@@ -53,7 +54,7 @@ onBeforeUnmount(() => removeEventListener('beforeunload', warn));
 
 <template>
   <BackButton label="Bài học" to="/quan-tri/bai-hoc" />
-  <p v-if="state === 'loading'" class="mute">Đang tải…</p>
+  <Skeleton v-if="state === 'loading'" cards :count="4" />
   <p v-else-if="state === 'missing'" class="mute">Không tìm thấy bài học.</p>
   <template v-else-if="state === 'error'">
     <p>Không tải được bài học.</p>

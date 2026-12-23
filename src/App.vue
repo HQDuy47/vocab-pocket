@@ -6,6 +6,7 @@ import { isWelcomed } from './shared/welcome.js';
 import { useAccountStore } from './shared/account.js';
 import { useProgressStore } from './shared/store.js';
 import { fx } from './shared/fx.js';
+import Skeleton from './shared/components/Skeleton.vue';
 
 const content = useContentStore();
 content.load();
@@ -68,7 +69,7 @@ const active = to => route.path === to || route.path.startsWith(to + '/');
   </dialog>
   <main class="wrap" :class="{ bare }" aria-live="polite">
     <RouterView v-if="bare" />
-    <p v-else-if="content.status === 'loading'" class="mute">Đang tải bài học…</p>
+    <Skeleton v-else-if="content.status === 'loading'" cards label="Đang tải bài học…" />
     <template v-else-if="content.status === 'error'">
       <p>Không tải được bài học. Kiểm tra kết nối mạng rồi thử lại.</p>
       <div class="actions"><button class="btn" type="button" @click="content.load">Thử lại</button></div>

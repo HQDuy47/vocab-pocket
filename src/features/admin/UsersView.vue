@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useAccountStore } from '../../shared/account.js';
+import Skeleton from '../../shared/components/Skeleton.vue';
 import { deleteUser, listUsers, setAdmin, setLocked, setPassword } from './api.js';
 
 const users = ref(null), q = ref(''), error = ref(''), busy = ref(false), sure = ref(null), issued = ref(null);
@@ -52,6 +53,6 @@ async function resetPassword(u) {
     </table><p v-if="!shown.length" class="mute">Không tìm thấy.</p></div>
     <p class="note">Xóa sẽ mất cả tài khoản lẫn tiến độ, không khôi phục được. Tài khoản bị khóa có thể vẫn dùng được đến khi phiên hiện tại hết hạn, thường trong vòng 1 giờ.</p>
   </template>
-  <p v-else-if="busy" class="mute">Đang tải…</p>
+  <Skeleton v-else-if="busy" :count="5" />
   <div v-else class="actions"><button class="btn" type="button" @click="load">Thử lại</button></div>
 </template>

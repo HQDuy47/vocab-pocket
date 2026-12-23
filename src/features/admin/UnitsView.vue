@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useContentStore } from '../../shared/content.js';
+import Skeleton from '../../shared/components/Skeleton.vue';
 import { listDrafts } from './api.js';
 const content = useContentStore();
 const drafts = ref([]), failed = ref(false);
@@ -20,7 +21,7 @@ const list = computed(() => {
 
 <template>
   <div class="sec-h"><h2>Bài học</h2><RouterLink class="btn" to="/quan-tri/bai-hoc/moi">Thêm bài học</RouterLink></div>
-  <p v-if="content.status === 'loading'" class="mute">Đang tải…</p>
+  <Skeleton v-if="content.status === 'loading'" />
   <template v-else-if="content.status === 'error'">
     <p>Không tải được bài học.</p>
     <div class="actions"><button class="btn ghost" type="button" @click="load">Thử lại</button></div>
