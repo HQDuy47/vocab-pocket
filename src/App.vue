@@ -6,6 +6,7 @@ import { isWelcomed } from './shared/welcome.js';
 import { useAccountStore } from './shared/account.js';
 import { useProgressStore } from './shared/store.js';
 import { fx } from './shared/fx.js';
+import UpdateNotice from './shared/components/UpdateNotice.vue';
 import Skeleton from './shared/components/Skeleton.vue';
 
 const content = useContentStore();
@@ -57,6 +58,7 @@ const active = to => route.path === to || route.path.startsWith(to + '/');
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" v-html="t.icon"></svg>{{ t.label }}
     </RouterLink>
   </nav>
+  <UpdateNotice />
   <dialog ref="iosHelp" class="sheet" @click.self="iosHelp.close()">
     <h2>Thêm vào màn hình chính</h2>
     <ol>
