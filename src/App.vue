@@ -7,6 +7,7 @@ import { useAccountStore } from './shared/account.js';
 import { useProgressStore } from './shared/store.js';
 import { fx } from './shared/fx.js';
 import UpdateNotice from './shared/components/UpdateNotice.vue';
+import ScrollNav from './shared/components/ScrollNav.vue';
 import Skeleton from './shared/components/Skeleton.vue';
 
 const content = useContentStore();
@@ -78,4 +79,5 @@ const active = to => route.path === to || route.path.startsWith(to + '/');
     </template>
     <RouterView v-else :key="route.fullPath" />
   </main>
+  <ScrollNav v-if="!bare" />
 </template>

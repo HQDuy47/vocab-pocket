@@ -5,7 +5,7 @@ import Skeleton from '../../shared/components/Skeleton.vue';
 import TestRunner from './components/TestRunner.vue';
 import { loadTest } from './lib/test.js';
 
-const props = defineProps({ id: String });
+const props = defineProps({ id: String, part: String });
 const test = ref(null), state = ref('loading'); // loading | ready | missing | error
 async function load() {
   state.value = 'loading';
@@ -23,5 +23,5 @@ load();
     <p>Không tải được bài test. Kiểm tra mạng rồi thử lại.</p>
     <div class="actions"><button class="btn" @click="load">Thử lại</button></div>
   </template>
-  <TestRunner v-else :test="test" />
+  <TestRunner v-else :test="test" :part="part" />
 </template>

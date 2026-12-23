@@ -15,7 +15,10 @@ const newerCard = (a, b) => {
   const x = a.last ?? '', y = b.last ?? '';
   return x !== y ? (x > y ? a : b) : (b.r + b.w > a.r + a.w ? b : a);
 };
-const mergeEx = (a, b) => ({ ...((b.at ?? '') > (a.at ?? '') ? b : a), best: Math.max(a.best, b.best), n: Math.max(a.n, b.n) });
+const mergeEx = (a, b) => ({
+  ...((b.at ?? '') > (a.at ?? '') ? b : a), best: Math.max(a.best, b.best), n: Math.max(a.n, b.n),
+  ...((a.parts || b.parts) && { parts: mergeMap(a.parts ?? {}, b.parts ?? {}, (x, y) => y.n > x.n ? y : x) }),
+});
 
 export function mergeProgress(a, b) {
   a = { ...fresh(), ...a }; b = { ...fresh(), ...b };

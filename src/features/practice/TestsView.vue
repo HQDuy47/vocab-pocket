@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import { useProgressStore } from '../../shared/store.js';
 import BackButton from '../../shared/components/BackButton.vue';
 import Skeleton from '../../shared/components/Skeleton.vue';
-import { SIZE, countItems, loadAttempt, loadTests } from './lib/test.js';
+import { countItems, loadAttempt, loadTests } from './lib/test.js';
 
 const S = useProgressStore();
 const rows = ref([]), state = ref('loading'); // loading | ready | error
@@ -19,7 +19,7 @@ const status = t => t.at.done ? 'Đã nộp, bấm để xem lại' : Object.key
 <template>
   <BackButton label="Luyện tập" to="/luyen-tap" />
   <h2 class="page-h">Bài test</h2>
-  <p class="mute">Mỗi lượt rút ngẫu nhiên khoảng {{ SIZE }} câu trong đề. Nộp bài để xem điểm và đáp án. Bài làm dở được lưu trên máy này.</p>
+  <p class="mute">Làm cả đề hoặc luyện từng phần, mỗi lượt rút câu ngẫu nhiên. Nộp bài để xem điểm và đáp án. Bài làm dở được lưu trên máy này.</p>
   <Skeleton v-if="state === 'loading'" cards />
   <template v-else-if="state === 'error'">
     <p>Không tải được bài test. Kiểm tra mạng rồi thử lại.</p>
@@ -30,7 +30,7 @@ const status = t => t.at.done ? 'Đã nộp, bấm để xem lại' : Object.key
     <button v-for="t in rows" :key="t.id" class="game" @click="$router.push(`/luyen-tap/bai-test/${t.id}`)">
       <h3>{{ t.title }}</h3>
       <b>{{ t.vi }}</b>
-      <span class="mute">{{ Math.min(SIZE, t.total) }} câu mỗi lượt, rút từ {{ t.total }} câu{{ S.ex[t.id] ? '. Điểm cao nhất: ' + S.ex[t.id].best + '%' : '' }}</span>
+      <span class="mute">{{ t.total }} câu, {{ t.sections.filter(s => s.items.length).length }} phần{{ S.ex[t.id]?.n ? '. Điểm cao nhất: ' + S.ex[t.id].best + '%' : '' }}</span>
       <span v-if="status(t)" class="tag" style="align-self:start">{{ status(t) }}</span>
     </button>
   </div>

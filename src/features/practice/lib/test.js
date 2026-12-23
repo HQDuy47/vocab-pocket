@@ -28,24 +28,27 @@ function questionHtml(sec, q) {
 export const keyOf = (sec, it) => [sec.title, it[0], ...(optsOf(sec.type, it) ?? [])].join('|');
 export const questionsOf = sec => sec.items.map((it, i) => {
   const opts = optsOf(sec.type, it), accept = opts ? [opts[it[sec.type === 'mcq' ? 2 : 1]]] : it[1];
-  return { i, key: keyOf(sec, it), html: questionHtml(sec, it[0]), opts, accept, why: it[sec.type === 'mcq' ? 3 : 2] };
+  return { i, key: keyOf(sec, it), html: questionHtml(sec, it[0]), opts, accept, why: it[sec.type === 'mcq' ? 3 : 2],
+    flag: sec.type === 'err' ? '' : [...marks(it[0]), accept[0]].join(' ') }; // chữ để dò từ vựng cần ôn lại
 });
 export const answered = v => !!v?.trim();
 export const isRight = (q, v) => answered(v) && (q.opts ? v === q.accept[0] : q.accept.some(x => norm(x) === norm(v)));
 
-// Mỗi lượt rút ngẫu nhiên SIZE câu: phần nào cũng có mặt, phần nhiều câu được rút nhiều hơn.
+// Rút ngẫu nhiên size câu của cả đề hoặc của một phần: phần nào cũng có mặt nếu đủ chỗ, phần nhiều câu được rút nhiều hơn.
 export const SIZE = 20;
-export function drawKeys(test) {
-  const pools = test.sections.filter(s => s.items.length).map(s => ({ keys: shuffle(questionsOf(s).map(q => q.key)), n: 0 }));
+export function drawKeys(test, size = SIZE, part = '') {
+  const secs = test.sections.filter(s => s.items.length && (!part || s.title === part));
+  const pools = shuffle(secs.map(s => ({ keys: shuffle(questionsOf(s).map(q => q.key)), n: 0 })));
   const share = p => p.n === p.keys.length ? -1 : p.n ? p.keys.length / (p.n + 1) : Infinity;
-  for (let left = Math.min(SIZE, countItems(test)); left; left--) pools.reduce((a, b) => share(b) > share(a) ? b : a).n++;
+  for (let left = Math.min(size, countItems({ sections: secs })); left; left--) pools.reduce((a, b) => share(b) > share(a) ? b : a).n++;
   return pools.flatMap(p => p.keys.slice(0, p.n));
 }
 
-// Bài đang làm: pick = key các câu của lượt này, a = { key của câu: lựa chọn hoặc chữ đã gõ }
+// Bài đang làm: pick = key các câu của lượt này, a = { key của câu: lựa chọn hoặc chữ đã gõ },
+// part = tên phần nếu chỉ luyện một phần, redo = lượt làm lại câu sai, words = số từ vừa đưa vào ôn tập
 // shortcut: chỉ lưu trên máy này, đưa vào progress nếu cần làm tiếp trên máy khác
 const store = id => 'medeng.test.' + id;
-export const blankAttempt = () => ({ pick: [], a: {}, done: false });
+export const blankAttempt = () => ({ pick: [], a: {}, done: false, part: '', redo: false, words: 0 });
 export function loadAttempt(id) {
   try { const v = JSON.parse(localStorage.getItem(store(id))); if (v?.pick) return v; } catch (e) {}
   return blankAttempt();

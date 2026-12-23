@@ -78,11 +78,19 @@ export const useProgressStore = defineStore('progress', () => {
     r.best = Math.max(r.best, pct); r.last = pct; r.n++; r.at = dayStr();
     markDay();
   }
+  // bài test: pct = null khi chỉ luyện một phần, lúc đó n = 0 và chưa có điểm cả đề; parts = { tên phần: { r: đúng, n: đã trả lời } }, cộng dồn
+  function saveTestResult(id, pct, parts) {
+    if (pct != null) saveExResult(id, pct);
+    else { S.ex[id] ??= { best: 0, n: 0 }; S.ex[id].at = dayStr(); markDay(); }
+    const all = { ...S.ex[id].parts };
+    for (const k in parts) all[k] = { r: (all[k]?.r ?? 0) + parts[k].r, n: (all[k]?.n ?? 0) + parts[k].n };
+    S.ex[id].parts = all;
+  }
   const unitPct = u => Math.round(u.ex.filter(e => S.ex[e.id]).length / u.ex.length * 100);
   function unitAvg(u) {
     const a = u.ex.map(e => S.ex[e.id]?.best).filter(x => x != null);
     return a.length ? Math.round(a.reduce((p, c) => p + c, 0) / a.length) : null;
   }
 
-  return { ...toRefs(S), switchUser, absorb, resetProgress, markDay, streak, grade, due, flagWrong, flagRight, saveExResult, unitPct, unitAvg };
+  return { ...toRefs(S), switchUser, absorb, resetProgress, markDay, streak, grade, due, flagWrong, flagRight, saveExResult, saveTestResult, unitPct, unitAvg };
 });

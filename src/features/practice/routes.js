@@ -1,4 +1,4 @@
-// ?u=<unit id> lọc theo chủ đề; flashcard thêm ?review=1 để chỉ ôn từ đến hạn.
+// ?u=<unit id> lọc theo chủ đề; flashcard thêm ?review=1 để chỉ ôn từ đến hạn; bài test thêm ?phan=<tên phần> để chọn sẵn phần.
 const unitProp = r => ({ uid: r.query.u || null });
 export const practiceRoutes = [
   { path: '/luyen-tap', component: () => import('./PracticeView.vue'), props: unitProp },
@@ -8,5 +8,5 @@ export const practiceRoutes = [
   { path: '/luyen-tap/giai-phau', component: () => import('./AnatomyView.vue'), props: unitProp },
   { path: '/luyen-tap/noi-nhanh', component: () => import('./SpeedMatchView.vue'), props: unitProp },
   { path: '/luyen-tap/bai-test', component: () => import('./TestsView.vue') },
-  { path: '/luyen-tap/bai-test/:id', component: () => import('./TestView.vue'), props: true },
+  { path: '/luyen-tap/bai-test/:id', component: () => import('./TestView.vue'), props: r => ({ id: r.params.id, part: r.query.phan || '' }) },
 ];
