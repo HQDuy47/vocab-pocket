@@ -233,6 +233,23 @@ nav.tabs a[aria-current=page] svg { animation: tab-pop var(--dur-long) var(--eas
 .wrong-h { margin: var(--space-lg) 0 var(--space-sm); font-size: var(--text-lg); }
 
 /* ---------- practice ---------- */
+/* bài test */
+.opt.sel { background: var(--tint); box-shadow: inset 0 0 0 2px var(--color-accent-deep); }
+.test-secs { scroll-margin-top: 80px; }
+.test-secs small { opacity: .75; font-variant-numeric: tabular-nums; }
+.test-pass { margin: var(--space-md) 0; }
+.test-pass summary { cursor: pointer; min-height: 32px; font-weight: 600; }
+.test-pass p { margin: var(--space-xs) 0 0; max-width: 70ch; line-height: 1.7; }
+.page-h + .result { margin-top: var(--space-md); }
+.test-qs { display: grid; gap: var(--space-md); margin: var(--space-md) 0; padding: 0; list-style: none; }
+.test-qs .q { font-size: var(--text-lg); }
+.test-qs .opt { min-height: 48px; background: var(--color-paper-2); }
+.test-qs .opt.sel { background: var(--tint); }
+.test-qs .opt.ok { background: var(--color-ok-bg); }
+.test-qs .opt.bad { background: var(--color-bad-bg); }
+.test-only { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; }
+.gap { color: var(--color-muted); }
+@media (min-width: 40rem) { .test-qs .opts { grid-template-columns: 1fr 1fr; } }
 .games { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
 .game { display: flex; flex-direction: column; gap: var(--space-xs); min-height: 168px; padding: var(--space-lg); border: 0; border-radius: var(--radius-card); background: var(--surface);
   color: var(--color-ink); font: inherit; text-align: left; cursor: pointer; box-shadow: var(--shadow-card); transition: translate var(--dur-short) var(--ease-snap); }

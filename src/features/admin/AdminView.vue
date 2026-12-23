@@ -19,6 +19,7 @@ async function check() {
 watch(() => account.email, check, { immediate: true });
 const tabs = [
   { to: '/quan-tri/bai-hoc', label: 'Bài học', icon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>' },
+  { to: '/quan-tri/bai-test', label: 'Bài test', icon: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>' },
   { to: '/quan-tri/nguoi-dung', label: 'Người dùng', icon: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.1.8 3.5 2.8 3.5 5.4"/>' },
 ];
 </script>

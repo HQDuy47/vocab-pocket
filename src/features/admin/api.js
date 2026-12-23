@@ -38,3 +38,8 @@ export const saveDraft = unit => upsert('unit_drafts', { id: unit.id, data: unit
 export const deleteDraft = id => call('delete', one('unit_drafts', id));
 export async function publishUnit(unit) { await upsert('units', unit); await deleteDraft(unit.id); }
 export async function deleteUnit(id) { wrote(await call('delete', one('units', id), undefined, back)); await deleteDraft(id); }
+
+export const listTests = () => call('get', '/tests?select=*&order=position');
+export const getTest = async id => (await call('get', one('tests', id)))[0];
+export const saveTest = test => upsert('tests', test);
+export const deleteTest = async id => wrote(await call('delete', one('tests', id), undefined, back));

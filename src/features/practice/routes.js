@@ -7,4 +7,6 @@ export const practiceRoutes = [
   { path: '/luyen-tap/phau-thuat', component: () => import('./DissectView.vue'), props: unitProp },
   { path: '/luyen-tap/giai-phau', component: () => import('./AnatomyView.vue'), props: unitProp },
   { path: '/luyen-tap/noi-nhanh', component: () => import('./SpeedMatchView.vue'), props: unitProp },
+  { path: '/luyen-tap/bai-test', component: () => import('./TestsView.vue') },
+  { path: '/luyen-tap/bai-test/:id', component: () => import('./TestView.vue'), props: true },
 ];

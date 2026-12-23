@@ -4,7 +4,7 @@ import { toQuestion } from '../../exercises/lib/questions.js';
 import { segments } from '../../practice/lib/dissect.js';
 
 // type: bỏ trống = chữ, list = mỗi dòng một mục, index = chọn một trong pick(row), bool, chk = cờ "cần kiểm tra" ở cuối
-const text = (label, hint) => ({ label, hint }), opt = (label, hint) => ({ label, hint, optional: true });
+export const text = (label, hint) => ({ label, hint }), opt = (label, hint) => ({ label, hint, optional: true });
 const explain = opt('Giải thích'), chk = { label: 'Cần kiểm tra', type: 'chk' };
 export const COLS = {
   vocab: [text('Thuật ngữ'), text('Nghĩa tiếng Anh'), text('Nghĩa tiếng Việt')],
@@ -27,7 +27,7 @@ export const newId = prefix => prefix + Date.now().toString(36);
 export const newExercise = (uid, type) => ({ id: newId(uid + '-'), title: '', vi: '', type, [type === 'match' ? 'pairs' : 'items']: [blankRow(COLS[type])] });
 export const newUnit = position => ({ id: newId('u'), position, title: '', vi: '', src: '', color: '#0f766e', intro: null, examples: null, vocab: [], build: [], reading: { title: '', src: '', text: [] }, ex: [] });
 
-const lines = a => a.map(s => s.trim()).filter(Boolean);
+export const lines = a => a.map(s => s.trim()).filter(Boolean);
 function cleanRow(row, type) {
   const out = row.map(v => typeof v === 'string' ? v.trim() : Array.isArray(v) ? lines(v) : v);
   if (type === 'mcq') out[2] = out[1].indexOf((row[1][row[2]] ?? '').trim()); // bỏ dòng trống làm lệch số thứ tự đáp án
@@ -50,7 +50,7 @@ export function cleanUnit(u) {
 }
 
 const words = s => norm(s).split(' ').sort().join(' ');
-const RULES = {
+export const RULES = {
   build: r => segments(r[0], r[1]) ? null : 'các phần ghép lại không ra thuật ngữ',
   mcq: r => r[1].length < 2 || r[1].length > 4 ? 'cần 2 đến 4 lựa chọn' : new Set(r[1]).size < r[1].length ? 'có hai lựa chọn giống nhau' : r[1][r[2]] == null ? 'chưa chọn đáp án đúng' : null,
   fill: r => r[0].includes('___') ? null : 'câu hỏi thiếu chỗ trống ___',
@@ -61,11 +61,11 @@ const RULES = {
   },
   order: r => words(r[0]) === words(r[1]) ? null : 'các từ xáo trộn không khớp với câu đúng',
 };
-function rowProblems(rows, type, where) {
+export function rowProblems(rows, type, where, cols = COLS[type], rule = RULES[type]) {
   if (!rows.length) return [`${where}: chưa có dòng nào`];
   return rows.flatMap((r, i) => {
-    const missing = COLS[type].filter((c, k) => !c.optional && (c.type === 'list' ? !r[k].length : !c.type && !r[k])).map(c => c.label);
-    const p = missing.length ? 'thiếu ' + missing.join(', ') : RULES[type]?.(r);
+    const missing = cols.filter((c, k) => !c.optional && (c.type === 'list' ? !r[k].length : !c.type && !r[k])).map(c => c.label);
+    const p = missing.length ? 'thiếu ' + missing.join(', ') : rule?.(r);
     return p ? [`${where}, dòng ${i + 1}: ${p}`] : [];
   });
 }
