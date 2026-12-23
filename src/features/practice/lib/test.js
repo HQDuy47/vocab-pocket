@@ -27,8 +27,8 @@ function questionHtml(sec, q) {
 // Nhận ra câu theo nội dung, không theo số thứ tự, để admin sửa đề thì bài làm dở vẫn khớp đúng câu.
 export const keyOf = (sec, it) => [sec.title, it[0], ...(optsOf(sec.type, it) ?? [])].join('|');
 export const questionsOf = sec => sec.items.map((it, i) => {
-  const opts = optsOf(sec.type, it), accept = opts ? [opts[it.at(-1)]] : it[1];
-  return { i, key: keyOf(sec, it), html: questionHtml(sec, it[0]), opts, accept };
+  const opts = optsOf(sec.type, it), accept = opts ? [opts[it[sec.type === 'mcq' ? 2 : 1]]] : it[1];
+  return { i, key: keyOf(sec, it), html: questionHtml(sec, it[0]), opts, accept, why: it[sec.type === 'mcq' ? 3 : 2] };
 });
 export const answered = v => !!v?.trim();
 export const isRight = (q, v) => answered(v) && (q.opts ? v === q.accept[0] : q.accept.some(x => norm(x) === norm(v)));

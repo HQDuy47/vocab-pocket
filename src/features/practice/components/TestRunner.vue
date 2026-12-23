@@ -24,7 +24,7 @@ const nFilled = computed(() => qs.value.filter(q => answered(at.a[q.key])).lengt
 const nRight = computed(() => qs.value.filter(q => isRight(q, at.a[q.key])).length);
 const pct = computed(() => Math.round(nRight.value / (total.value || 1) * 100));
 
-const warn = ref(false), onlyWrong = ref(true);
+const warn = ref(false), onlyWrong = ref(false);
 const shown = computed(() => secs.value
   .map(s => ({ ...s, qs: s.qs.filter(q => !at.done || !onlyWrong.value || !isRight(q, at.a[q.key])) }))
   .filter(s => s.qs.length || s.type === 'text'));
@@ -42,7 +42,7 @@ function toFirstEmpty() {
 }
 function again() {
   Object.assign(at, { ...blankAttempt(), pick: drawKeys(test) });
-  onlyWrong.value = true;
+  onlyWrong.value = false;
   nextTick(() => window.scrollTo(0, 0));
 }
 function optClass(q, o) {
@@ -86,7 +86,10 @@ function optClass(q, o) {
         </div>
         <input v-else v-model="at.a[q.key]" class="input" :class="at.done && (isRight(q, at.a[q.key]) ? 'ok' : 'bad')" :disabled="at.done"
           autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án" :aria-labelledby="'t-' + q.n">
-        <p v-if="at.done && !isRight(q, at.a[q.key])" class="small">{{ answered(at.a[q.key]) ? 'Chưa đúng.' : 'Bạn bỏ trống câu này.' }} Đáp án: <b>{{ q.accept[0] }}</b></p>
+        <div v-if="at.done" class="fb" :class="isRight(q, at.a[q.key]) ? 'ok' : 'bad'">
+          <b>{{ isRight(q, at.a[q.key]) ? 'Chính xác!' : answered(at.a[q.key]) ? 'Chưa đúng.' : 'Bạn bỏ trống câu này.' }}</b>
+          <template v-if="!isRight(q, at.a[q.key])">Đáp án: <strong>{{ q.accept[0] }}</strong>. </template>{{ q.why }}
+        </div>
       </li>
     </ol>
   </section>

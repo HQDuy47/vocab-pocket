@@ -1,13 +1,13 @@
 // Mô tả cột, dọn và kiểm tra bài test trước khi lưu (định dạng: xem supabase/tests.sql).
 import { gapLine, isGap, keyOf, marks } from '../../practice/lib/test.js';
-import { RULES, blankRow, lines, newId, rowProblems, text } from './unit.js';
+import { RULES, blankRow, explain, lines, newId, rowProblems, text } from './unit.js';
 
 export const TYPES = { mcq: 'Trắc nghiệm', err: 'Tìm lỗi sai', fill: 'Tự điền', text: 'Tự luận, không chấm điểm' };
 const ask = text('Câu hỏi', 'Chỗ trống: ___  Gạch chân: {từ}  Theo đoạn văn: (1)');
 export const COLS = {
-  mcq: [ask, { label: 'Lựa chọn', type: 'list', hint: 'Mỗi dòng một lựa chọn, 2 đến 4 dòng' }, { label: 'Đáp án đúng', type: 'index', pick: r => r[1] }],
-  err: [text('Câu', 'Đánh dấu các phần: {từ} {từ} {từ} {từ}'), { label: 'Phần sai', type: 'index', pick: r => marks(r[0]) }],
-  fill: [ask, { label: 'Đáp án chấp nhận', type: 'list', hint: 'Mỗi dòng một đáp án' }],
+  mcq: [ask, { label: 'Lựa chọn', type: 'list', hint: 'Mỗi dòng một lựa chọn, 2 đến 4 dòng' }, { label: 'Đáp án đúng', type: 'index', pick: r => r[1] }, explain],
+  err: [text('Câu', 'Đánh dấu các phần: {từ} {từ} {từ} {từ}'), { label: 'Phần sai', type: 'index', pick: r => marks(r[0]) }, explain],
+  fill: [ask, { label: 'Đáp án chấp nhận', type: 'list', hint: 'Mỗi dòng một đáp án' }, explain],
 };
 export const newTest = position => ({ id: newId('test-'), position, title: '', vi: '', published: false, sections: [] });
 export const newSection = type => ({ title: '', vi: '', type, items: COLS[type] ? [blankRow(COLS[type])] : [] });

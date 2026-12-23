@@ -5,7 +5,7 @@ import { segments } from '../../practice/lib/dissect.js';
 
 // type: bỏ trống = chữ, list = mỗi dòng một mục, index = chọn một trong pick(row), bool, chk = cờ "cần kiểm tra" ở cuối
 export const text = (label, hint) => ({ label, hint }), opt = (label, hint) => ({ label, hint, optional: true });
-const explain = opt('Giải thích'), chk = { label: 'Cần kiểm tra', type: 'chk' };
+export const explain = opt('Giải thích'), chk = { label: 'Cần kiểm tra', type: 'chk' };
 export const COLS = {
   vocab: [text('Thuật ngữ'), text('Nghĩa tiếng Anh'), text('Nghĩa tiếng Việt')],
   build: [text('Thuật ngữ'), { label: 'Các phần', type: 'list', hint: 'Mỗi dòng một phần, vd: hyper- · glyc/o · -emia' }, text('Nghĩa tiếng Anh'), text('Nghĩa tiếng Việt')],
