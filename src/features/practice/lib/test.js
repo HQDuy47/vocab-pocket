@@ -1,6 +1,6 @@
 // Bài test (định dạng: xem supabase/tests.sql): tải đề, chấm điểm và lưu bài đang làm.
 import { api } from '../../../shared/api.js';
-import { esc, norm } from '../../../shared/utils.js';
+import { esc, norm, shuffle } from '../../../shared/utils.js';
 
 const COLS = 'select=id,title,vi,sections&published=is.true&order=position';
 async function get(query) {
@@ -33,12 +33,21 @@ export const questionsOf = sec => sec.items.map((it, i) => {
 export const answered = v => !!v?.trim();
 export const isRight = (q, v) => answered(v) && (q.opts ? v === q.accept[0] : q.accept.some(x => norm(x) === norm(v)));
 
-// Bài đang làm: a = { key của câu: lựa chọn hoặc chữ đã gõ }
+// Mỗi lượt rút ngẫu nhiên SIZE câu: phần nào cũng có mặt, phần nhiều câu được rút nhiều hơn.
+export const SIZE = 20;
+export function drawKeys(test) {
+  const pools = test.sections.filter(s => s.items.length).map(s => ({ keys: shuffle(questionsOf(s).map(q => q.key)), n: 0 }));
+  const share = p => p.n === p.keys.length ? -1 : p.n ? p.keys.length / (p.n + 1) : Infinity;
+  for (let left = Math.min(SIZE, countItems(test)); left; left--) pools.reduce((a, b) => share(b) > share(a) ? b : a).n++;
+  return pools.flatMap(p => p.keys.slice(0, p.n));
+}
+
+// Bài đang làm: pick = key các câu của lượt này, a = { key của câu: lựa chọn hoặc chữ đã gõ }
 // shortcut: chỉ lưu trên máy này, đưa vào progress nếu cần làm tiếp trên máy khác
 const store = id => 'medeng.test.' + id;
-const blank = () => ({ a: {}, sec: 0, done: false });
+export const blankAttempt = () => ({ pick: [], a: {}, done: false });
 export function loadAttempt(id) {
-  try { return { ...blank(), ...JSON.parse(localStorage.getItem(store(id))) }; } catch (e) { return blank(); }
+  try { const v = JSON.parse(localStorage.getItem(store(id))); if (v?.pick) return v; } catch (e) {}
+  return blankAttempt();
 }
 export function saveAttempt(id, v) { try { localStorage.setItem(store(id), JSON.stringify(v)); } catch (e) {} }
-export function clearAttempt(id) { try { localStorage.removeItem(store(id)); } catch (e) {} }

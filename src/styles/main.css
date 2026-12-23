@@ -235,8 +235,6 @@ nav.tabs a[aria-current=page] svg { animation: tab-pop var(--dur-long) var(--eas
 /* ---------- practice ---------- */
 /* bài test */
 .opt.sel { background: var(--tint); box-shadow: inset 0 0 0 2px var(--color-accent-deep); }
-.test-secs { scroll-margin-top: 80px; }
-.test-secs small { opacity: .75; font-variant-numeric: tabular-nums; }
 .test-pass { margin: var(--space-md) 0; }
 .test-pass summary { cursor: pointer; min-height: 32px; font-weight: 600; }
 .test-pass p { margin: var(--space-xs) 0 0; max-width: 70ch; line-height: 1.7; }
