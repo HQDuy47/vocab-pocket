@@ -26,13 +26,16 @@ export const useAccountStore = defineStore('account', () => {
     setTimeout(sync); // gọi thẳng hàm auth trong callback này sẽ bị treo
   });
 
+  async function authHeaders(id = uid) {
+    const { data: { session } } = await auth.getSession();
+    if (!session || session.user.id !== id) throw new Error('no session');
+    return { Authorization: `Bearer ${session.access_token}` };
+  }
   async function pullMergePush() {
     const id = uid;
     status.value = 'syncing';
     try {
-      const { data: { session } } = await auth.getSession();
-      if (session?.user.id !== id) throw new Error('no session');
-      const headers = { Authorization: `Bearer ${session.access_token}` };
+      const headers = await authHeaders(id);
       const { data: rows } = await api.get('/progress?select=data', { headers });
       if (!Array.isArray(rows)) throw new Error('progress: expected an array');
       if (uid !== id) return;
@@ -61,9 +64,10 @@ export const useAccountStore = defineStore('account', () => {
 
   const signIn = (email, password) => auth.signInWithPassword({ email, password });
   const signUp = (email, password) => auth.signUp({ email, password });
+  const changePassword = password => auth.updateUser({ password });
   async function signOut() {
     await sync(); // lỗi mạng cũng không mất: bản trên máy được giữ theo tài khoản, lần đăng nhập sau sẽ gộp lại
     return auth.signOut({ scope: 'local' });
   }
-  return { email, status, sync, signIn, signUp, signOut };
+  return { email, status, sync, authHeaders, signIn, signUp, changePassword, signOut };
 });

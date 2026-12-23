@@ -1,4 +1,4 @@
-// Bản gốc của bảng units, giờ chỉ dùng cho test. App đọc từ Supabase: sửa bài trong dashboard, sửa ở đây không có tác dụng.
+// Bản gốc của bảng units, giờ chỉ dùng cho test. App đọc từ Supabase: sửa bài ở trang quản trị (/#/quan-tri), sửa ở đây không có tác dụng.
 // Dữ liệu bài học – English in Medicine (cuốn hồng) + English in Medicine for Postgraduates (cuốn xanh)
 // Câu hỏi trích từ sách. Đáp án, lời giải thích và nghĩa tiếng Việt do người biên soạn app soạn: cần giáo viên kiểm tra.
 // Thêm Unit mới: thêm một dòng vào bảng units, các cột jsonb theo đúng định dạng dưới đây.

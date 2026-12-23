@@ -10,6 +10,7 @@ const MESSAGES = {
   email_exists: 'Email này đã có tài khoản. Hãy đăng nhập.',
   email_not_confirmed: 'Tài khoản chưa xác nhận email.',
   email_address_invalid: 'Địa chỉ email không hợp lệ.',
+  user_banned: 'Tài khoản này đã bị khóa.',
   weak_password: 'Mật khẩu quá yếu. Hãy đặt mật khẩu dài hơn.',
   signup_disabled: 'Hiện chưa mở đăng ký tài khoản mới.',
   over_request_rate_limit: 'Bạn thử quá nhiều lần. Đợi vài phút rồi thử lại.',
@@ -35,7 +36,7 @@ function toggle() { isNew.value = !isNew.value; error.value = notice.value = '';
     <input id="acc-email" v-model="email" class="input" type="email" autocomplete="username" required />
     <label for="acc-pw">Mật khẩu</label>
     <input id="acc-pw" v-model="password" class="input" type="password" :autocomplete="isNew ? 'new-password' : 'current-password'" :minlength="isNew ? 8 : null" required :aria-describedby="isNew ? 'acc-hint' : null" />
-    <p v-if="isNew" id="acc-hint" class="mute small">Ít nhất 8 ký tự. Hãy nhớ kỹ, vì app chưa có chức năng lấy lại mật khẩu.</p>
+    <p v-if="isNew" id="acc-hint" class="mute small">Ít nhất 8 ký tự. Hãy nhớ kỹ: nếu quên, bạn phải nhờ quản trị viên đặt lại.</p>
     <p v-if="error" class="form-err" role="alert">{{ error }}</p>
     <p v-if="notice" role="status">{{ notice }}</p>
     <div class="actions">

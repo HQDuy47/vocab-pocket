@@ -15,7 +15,7 @@ create table if not exists public.units (
   ex jsonb not null
 );
 
--- Ai cũng đọc được, không ai ghi được qua API; sửa bài trong dashboard.
+-- Ai cũng đọc được. Quyền ghi của admin nằm ở admin.sql: chạy lại file này thì phải chạy lại admin.sql sau đó.
 alter table public.units enable row level security;
 revoke all on table public.units from anon, authenticated;
 grant select on table public.units to anon, authenticated;
